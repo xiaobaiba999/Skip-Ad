@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "version": "7.9.6",
+    "updatedAt": "2026-11-20T22:10:00+08:00",
+    "totalApps": 233
+  },
+  "layers": {
+    "L1": {
+      "name": "规则与引擎自动化测试（JVM）",
+      "scope": "全部 232 款",
+      "suites": [
+        "AppCatalogTest"
+      ],
+      "covers": [
+        "包名识别/格式/唯一性",
+        "分类配额",
+        "订阅规则加载",
+        "订阅规则匹配",
+        "Activity 匹配",
+        "Window 匹配",
+        "节点选择器编译",
+        "文本选择器",
+        "广告语境判断",
+        "SafetyGuard",
+        "候选评分",
+        "任务状态管理",
+        "点击后状态转换",
+        "重试机制",
+        "反馈面板识别",
+        "引擎↔目录一致性（feed 名单全落座/内置订阅全落座）"
+      ],
+      "status": "v7.9.2 起持续运行"
+    },
+    "L2": {
+      "name": "页面结构与场景兼容性测试（JVM 仿真树）",
+      "scope": "按 UI 类型独立样本",
+      "uiTypes": [
+        "native-view",
+        "webview",
+        "compose",
+        "flutter",
+        "react-native",
+        "custom-draw",
+        "canvas",
+        "video-player",
+        "dialog",
+        "popupwindow",
+        "overlay",
+        "multi-window"
+      ],
+      "suite": "PageScenarioTest",
+      "assertions": 83,
+      "scenarioBehaviors": [
+        "节点树可访问性",
+        "内容延迟加载",
+        "关闭按钮延迟出现",
+        "候选消失",
+        "广告与反馈面板切换",
+        "页面内部导航",
+        "窗口切换任务终局",
+        "视频开屏画像调度契约"
+      ],
+      "status": "v7.9.3 起持续运行（12 类 UI 样本与 8 项场景行为全部建齐；无障碍事件驱动面以「事件到达前后两次扫描行为差」等价表达）",
+      "v795EvidenceLayer": {
+        "suite": "DecisionEvidenceTest",
+        "assertions": 82,
+        "covers": [
+          "最小结构化点击决策证据（候选来源/上下文四格/归一化几何/安全裁决）",
+          "隐私红线（白名单标签闸/有界环形缓冲/无树无位图）",
+          "点击结果六态闭环（dispatchGesture 成功 ≠ 广告关闭）",
+          "WebView 综合证据路径（真广告+ScrollView/Input/WebView——不取消安全门）",
+          "自适应轮询节拍（低证据降频 3s/终态 3s/标准 1.5s）",
+          "订阅证据链八格计数器"
+        ]
+      },
+      "v795MinimalWindowBatch": {
+        "suite": "MinimalWindowBatchTest",
+        "assertions": 32,
+        "covers": [
+          "≤60 节点无文本极简窗四角（TL/TR/BL/BR）",
+          "8 类交互图标（关闭/更多/返回/收藏/分享/设置/头像/普通按钮）×普通 UI 零出手",
+          "树极简兜底契约（设计行为——形态路径不挑 vid 语义）",
+          "中部边带 strongOnly（FAB 防线）",
+          "窗级门/时机闸（<300ms 零出手/超窗零出手）",
+          "vid 语义正信号（iv_skip 走跳过键路径）"
+        ]
+      }
+    },
+    "L3": {
+      "name": "真机实际应用测试",
+      "scope": "按优先级分批：第一批 50（l3-batch-1 已定义——不按列表前 50，12 类配额+特殊广告形态+引擎覆盖交叉）",
+      "batch1": "compatibility/l3_batch1.json（v7.9.5 定义：50 款 · 12/12 类 · video-splash 全收 6 · banner/rewarded/feedback 各 2 · 引擎四档覆盖 43/39/11/3）",
+      "device": "Xiaomi 2410DPN6CC / Android 17 / SDK 37（目录登记目标机；本机未连接）",
+      "recordFields": [
+        "app",
+        "package",
+        "appVersion",
+        "device",
+        "androidVersion",
+        "date",
+        "adType",
+        "uiFramework",
+        "observedAd",
+        "candidate",
+        "decision",
+        "clicked",
+        "verification",
+        "finalResult"
+      ],
+      "resultVocabulary": {
+        "VERIFIED_SUCCESS": "复验确认成功关闭（唯一成功证据=验证链）",
+        "MISS": "广告出现但未识别",
+        "FALSE_CLICK": "误触普通按钮",
+        "DUPLICATE_CLICK": "同任务重复动作",
+        "SAFE_BLOCK": "被 SafetyGuard 拒绝（宁漏勿误闸在岗）",
+        "NO_AD_OBSERVED": "观察期内未见广告（≠ SUCCESS）",
+        "NOT_INSTALLED": "设备未安装",
+        "CRASH": "目标应用崩溃",
+        "UNKNOWN": "无法归类（诚实占位）"
+      },
+      "samplesLibrary": "compatibility/samples/（v7.9.5 建库——失败样本沉淀与修复优先级 FALSE_CLICK > DUPLICATE_CLICK > MISS）",
+      "realDeviceTest": "NOT_AVAILABLE",
+      "status": "批次已定义、未执行（REAL_DEVICE_TEST = NOT_AVAILABLE——本环境无真机连接；绝不虚报执行结果，真机数据必须回传日志后录入）",
+      "v796Bug001Regression": {
+        "suite": "Bug001RegressionTest",
+        "assertions": 52,
+        "covers": [
+          "Bug#001（v7.9.6 代码审读实锤）：预算耗尽于复验时刻的终局三漏——不落 endedAt（2.2s 冷却闸被绕过 → 新任务重置预算 → 同一存活广告无限重试循环）+ 不记 MISS（六态把任务终局整类漏记）+ 终局无日志",
+          "修复：AdTaskCore.onVerifyStillStep 纯函数（终局三件套 FAILED+endedAt=now+MISS 一次记账）+ 服务侧 taskOnScanOutcome 薄接线",
+          "S3 冷却闸闭环（无限重试循环结构性阻断）· S4 门语义取证（endedAt=0 即绕闸——防回退钉死）· S5 终态不重复记账 · S6 FEEDBACK 语义零变化 · S7 RETRY 仅首击复验计一次 · S8 六态计数端到端（RETRY=2·MISS=1·其余 0）"
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "应用覆盖数量": "已进入目录的应用数（当前 233）",
+    "规则测试数量": "实际执行的规则测试断言数（AppCatalogTest 输出）",
+    "页面场景数量": "已验证的 UI 场景数（L2 样本数）",
+    "真机测试数量": "真正安装并运行的应用数（当前 0）",
+    "广告样本数量": "实际观察到的广告样本数（当前 0）",
+    "成功关闭数量": "复验确认的成功关闭数（当前 0）",
+    "漏检数量": "确认漏检广告数（当前 0）",
+    "误触数量": "误点非广告关闭目标数（当前 0）",
+    "重复点击数量": "同任务重复动作数（当前 0）",
+    "安全拦截数量": "被 SafetyGuard 拒绝的候选数（当前 0）",
+    "未验证数量": "无真实测试证据的应用数（当前 233 = 全量——L1 通过≠真机验证）",
+    "口径": [
+      "广告关闭成功率 = 确认成功关闭数 / 实际执行且符合条件的广告样本数",
+      "漏检率 = 确认漏检广告数 / 实际观察到的广告样本数",
+      "误触率 = 错误点击次数 / 自动点击次数",
+      "规则匹配成功 ≠ 广告关闭成功；应用数量 ≠ 广告样本数量；自动化断言 ≠ 真机兼容性测试"
+    ]
+  }
+}

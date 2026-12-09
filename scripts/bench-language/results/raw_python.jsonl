@@ -1,0 +1,9 @@
+{"lang": "python", "compile_us": 120, "sel_sink": 731, "match_linear_first1000_ns": 7099, "match_linear_ns": 9641.1, "match_optimized_ns": 5576.7, "hits": 20000, "sink": 485562, "rss_kb": 13048}
+{"lang": "python", "compile_us": 121, "sel_sink": 731, "match_linear_first1000_ns": 6954, "match_linear_ns": 9525.4, "match_optimized_ns": 5781.7, "hits": 20000, "sink": 485562, "rss_kb": 13136}
+{"lang": "python", "compile_us": 119, "sel_sink": 731, "match_linear_first1000_ns": 7149, "match_linear_ns": 9552.5, "match_optimized_ns": 5609.5, "hits": 20000, "sink": 485562, "rss_kb": 13172}
+{"lang": "python", "compile_us": 119, "sel_sink": 731, "match_linear_first1000_ns": 6947, "match_linear_ns": 9501.9, "match_optimized_ns": 5560.9, "hits": 20000, "sink": 485562, "rss_kb": 13108}
+{"lang": "python", "compile_us": 118, "sel_sink": 731, "match_linear_first1000_ns": 6949, "match_linear_ns": 9707.2, "match_optimized_ns": 5542.7, "hits": 20000, "sink": 485562, "rss_kb": 13044}
+{"lang": "python", "compile_us": 119, "sel_sink": 731, "match_linear_first1000_ns": 6868, "match_linear_ns": 9556.2, "match_optimized_ns": 5546.6, "hits": 20000, "sink": 485562, "rss_kb": 13056}
+{"lang": "python", "compile_us": 118, "sel_sink": 731, "match_linear_first1000_ns": 6842, "match_linear_ns": 10190.2, "match_optimized_ns": 5779.3, "hits": 20000, "sink": 485562, "rss_kb": 13000}
+{"lang": "python", "compile_us": 160, "sel_sink": 731, "match_linear_first1000_ns": 7083, "match_linear_ns": 9588.9, "match_optimized_ns": 5567.8, "hits": 20000, "sink": 485562, "rss_kb": 13060}
+{"lang": "python", "compile_us": 122, "sel_sink": 731, "match_linear_first1000_ns": 6934, "match_linear_ns": 9729.7, "match_optimized_ns": 5580.4, "hits": 20000, "sink": 485562, "rss_kb": 13124}

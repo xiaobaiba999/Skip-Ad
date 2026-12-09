@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>开屏卫士</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- v2.1.15 毛玻璃背景装饰层（fixed 视口级渐变光斑——卡片半透明 +
+       backdrop-filter 模糊的「底」；零图片零脚本，纯 CSS 渐变，静态零
+       每帧开销。不支持 backdrop-filter 的老 WebView 由 @supports 回退
+       不透明白卡，视觉语义不丢） -->
+  <div class="glass-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" id="brand-logo"></span>
+      <span class="brand-name">开屏卫士</span>
+    </div>
+    <span class="ver-chip" id="ver-chip">v?</span>
+  </header>
+
+  <!-- v8.2.0：新版本顶部通知横幅容器（app.js 发现新版本时滑入）——静默
+       检查走异步桥，进入卫士零卡顿。v2.1.2：横幅只留「知道了」按钮，点击后
+       同版本默认不再推送（处置钉持久化）；下载统一从「版本」页发起。
+       v7.0.0 的双提示教训不重演：横幅与开屏提示互斥，且只在确有新版本时出现。 -->
+  <!-- v2.1.22：顶部横幅容器（#upd-banner-wrap）退役——版本通知提醒升级为
+       AutoUpdateProject 式居中弹窗（app.js showUpdateBanner 动态挂载
+       #upd-dialog，弹窗内 [立即更新] 直达版本页下载 + 原生通知栏进度）。 -->
+
+  <main id="main">
+
+    <!-- ───────── 首页（v2.1.15：应用白名单迁「功能」、弹窗广告屏蔽开关
+         迁「功能」（默认开启）、跳过触发提示迁「功能」——首页只留守护状态
+         与全局开关）───────── -->
+    <section class="page active" id="page-home">
+
+      <div class="battery-banner" id="battery-banner" style="display:none">
+        <span>加入电池白名单，守护更稳</span>
+        <button class="link-btn" id="btn-battery">去设置</button>
+      </div>
+
+      <!-- 守护状态 -->
+      <div class="hero-card" id="hero-card">
+        <div class="hero-mascot" id="hero-mascot"></div>
+        <div class="hero-status">
+          <div class="hero-title" id="hero-title">检查中</div>
+          <div class="hero-sub" id="hero-sub">无障碍跳过服务</div>
+        </div>
+        <div class="hero-actions" id="hero-actions">
+          <button class="btn btn-primary btn-block" id="btn-enable">开启服务</button>
+          <button class="btn btn-primary btn-block" id="btn-revive" style="display:none">一键恢复</button>
+          <button class="btn btn-primary btn-block" id="btn-resume" style="display:none">恢复防护</button>
+          <button class="btn btn-ghost btn-block" id="btn-pause" style="display:none">暂停防护</button>
+          <div class="hero-tip" id="hero-tip">开启一次，持续守护</div>
+        </div>
+      </div>
+
+      <!-- v5.8.0 保活体检（简化版）：一行状态，只列待处理项——怎么简单怎么来 -->
+      <div class="card" id="ka-card" style="display:none">
+        <div class="row-between">
+          <div class="card-title">保活体检</div>
+          <span class="chip" id="ka-chip">体检中</span>
+        </div>
+        <div id="ka-list" style="margin-top:8px"></div>
+      </div>
+
+      <!-- 战绩 -->
+      <div class="card stats-card">
+        <div class="stat">
+          <div class="num" id="st-auto">0</div>
+          <div class="lbl">跳过广告</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="st-popup">0</div>
+          <div class="lbl">关闭弹窗</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="st-manual">0</div>
+          <div class="lbl">拦截应用</div>
+        </div>
+      </div>
+
+      <!-- 开关（v2.1.15：弹窗广告屏蔽开关迁「功能」模块（内置默认开启）——
+           首页不再显示；「跳过触发提示」已迁功能模块并更名「跳过广告触发
+           提示」） -->
+      <div class="card switch-card">
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">订阅自动同步</span>
+            <div class="sub-note" style="margin:2px 0 0">每日后台自动同步社区订阅规则——关闭后仍使用当前已导入规则</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-learning" checked><span class="slider"></span></label>
+        </div>
+        <!-- v2.1.23 订阅手动同步（反馈 #2363「订阅更新增加手动更新」）：立即
+             拉起一次原生订阅刷新（不等每日节拍），结果就地反馈。
+             v2.1.25 按钮重设计（用户指令「首页立即同步那个按钮有点丑」）：
+             弃用字体列表通用 df-use 小药丸（文案与行标题重复、贴边局促），
+             升格整宽品牌色动作钮——同步图标 + 文案 + 同步中旋转态，
+             与液态玻璃体系的弹簧按压语言一致。 -->
+        <div class="switch-row subs-sync-row">
+          <div>
+            <span class="sw-name">手动同步</span>
+            <div class="sub-note" style="margin:2px 0 0">不等每日自动节拍，马上拉取社区订阅最新规则</div>
+          </div>
+        </div>
+        <button type="button" class="sync-btn" id="subs-sync-btn" aria-live="polite">
+          <svg class="sync-btn-ic" viewBox="0 0 24 24" width="17" height="17" fill="none"
+               stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span class="sync-btn-label">立即同步</span>
+        </button>
+        <div class="sub-note" id="subs-sync-note" style="display:none;margin:8px 2px 0"></div>
+        <!-- v8.2.7 后台隐藏（12h 反馈 #1346/#1329/#1256 三位用户同名请求：防手滑清后台） -->
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">后台隐藏</span>
+            <div class="sub-note" style="margin:2px 0 0">在「最近任务」里隐藏卫士卡片——防手滑清掉后台；需要加锁的机型请先在最近任务加锁再开启</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-hide-recent"><span class="slider"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 功能（v2.1.15 新增：底栏「功能」Tab——垂直功能列，
+             一屏五行固定顺序（用户原话）：①应用白名单 ②反馈 ③规则
+             ④弹窗广告屏蔽（行内开关，默认开启）⑤跳过广告触发提示。
+             点击进入各功能模块内容（规则类功能下钻两层）───────── -->
+    <section class="page" id="page-features">
+      <div class="card feat-card">
+        <div class="card-title">功能</div>
+        <div class="feat-list" id="feat-list">
+          <!-- ① 应用白名单（自首页迁入） -->
+          <button type="button" class="feat-row" data-feat="page-feat-whitelist">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2 19 6v5.2c0 4.6-2.9 8-7 9.6-4.1-1.6-7-5-7-9.6V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 11.6 2.1 2.1 3.9-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">应用白名单</span><span class="feat-desc" id="feat-wl-desc">白名单内应用不扫描、不点击、不打扰</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+          <!-- ② 显示（v2.1.21 新增（用户指令「功能新增一个显示列表……材质风格/深色模式设置/字体样式和大小」）
+               ——下钻枢纽：材质风格（液态玻璃开关）/ 深色模式设置（日出日落·自定义时段·直接开启）/
+               字体样式和大小（示例文本 + 字体样式 + 大小粗细滑杆 + 字体管理）三个子模块） -->
+          <button type="button" class="feat-row" data-feat="page-feat-display">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="4.5" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20.5h6M12 17v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">显示</span><span class="feat-desc">材质风格 · 深色模式 · 字体样式和大小</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+          <!-- ③ 反馈（自底栏迁入 · v2.1.20 加层级（用户指令「反馈模块新增
+               一层：反馈：关于上次反馈的回复、意见反馈」）——由直达表单
+               改为下钻枢纽：反馈回复 + 意见反馈两个子页；v2.1.21 新增未读
+               回复小红点（用户指令「用户没看过的回复，反馈模块亮红点」）） -->
+          <button type="button" class="feat-row" data-feat="page-feat-feedback">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20.6 7.3 16.7 3.4a1.2 1.2 0 0 0-1.7 0L3.9 14.5a1.2 1.2 0 0 0-.3.6l-.9 4.6a1.2 1.2 0 0 0 1.4 1.4l4.6-.9a1.2 1.2 0 0 0 .6-.3L20.6 9a1.2 1.2 0 0 0 0-1.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m14.5 5.6 3.9 3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">反馈</span><span class="feat-desc">我们的回复 · 提交新反馈</span></span>
+            <i class="feat-unread" id="fbdot-feat" hidden aria-hidden="true">未读</i>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+          <!-- ④ 规则（自底栏迁入，四子模块枢纽） -->
+          <button type="button" class="feat-row" data-feat="page-feat-rules">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6.5h8.5M16.5 6.5H20M4 12h3.5M11.5 12H20M4 17.5h11.5M19.5 17.5H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="6.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">规则</span><span class="feat-desc">订阅规则分类 · 自定义规则 · 使用说明</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+          <!-- ⑤ 弹窗广告屏蔽（v2.1.15 自首页迁入：功能移入功能模块且内置
+               默认开启——开关在这里，默认 on；整行可点（≥44px 触控目标），
+               无下钻子页，行内开关替代 chevron） -->
+          <div class="feat-row feat-toggle" id="feat-popup-row">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-5.4l-4.1 3.2v-3.2H5A1.5 1.5 0 0 1 3.5 14V6A1.5 1.5 0 0 1 5 4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.5 8 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">弹窗广告屏蔽</span><span class="feat-desc">关闭各类应用内的弹窗广告，默认开启</span></span>
+            <label class="switch"><input type="checkbox" id="toggle-popup" checked><span class="slider"></span></label>
+          </div>
+          <!-- ⑥ 跳过广告触发提示（自首页迁入 + 自定义内容） -->
+          <button type="button" class="feat-row" data-feat="page-feat-toast">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8.6L7.6 20.2a.7.7 0 0 1-1.1-.6v-3.1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">跳过广告触发提示</span><span class="feat-desc">跳过成功后的底部提示，可开关、可自定义</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 版本（v7.15.7：底栏新增——当前版本与版本记录从「我的」抽出
+             独立成页，用户指令：卫士使用报告与引擎日志留在「我的」）───────── -->
+    <section class="page" id="page-version">
+
+      <div class="card">
+        <div class="row-between">
+          <div class="kv" style="padding:0"><span>当前版本</span><b id="ver-cur">--</b></div>
+          <button class="btn btn-ghost btn-sm" id="btn-check-update">检查更新</button>
+        </div>
+        <!-- v2.1.2：常驻橙色加速器提示框移除（用户实锤「占用下载的地方」——
+             它横在版本号与下载按钮之间）；检查失败时 app.js 会就地给出
+             分类原因与重试指引（v8.1.2 诚实失败口径），不再预占版面。 -->
+        <!-- v7.0.0：新版本功能描述就地渲染（≤5 条带序号——检查更新发现新版本时
+             当场显示下一版本的功能，不再只弹版本号） -->
+        <div class="page-notes" id="page-notes" style="display:none"></div>
+        <div class="progress-wrap" id="page-progress-wrap" style="display:none">
+          <div class="progress"><div class="progress-bar" id="page-bar"></div></div>
+          <div class="progress-text" id="page-progress-text">正在连接下载源…</div>
+        </div>
+        <button class="btn btn-primary btn-block" id="page-dl-btn" style="display:none;margin-top:10px">下载更新</button>
+        <div class="fb-result" id="page-dl-note" style="display:none"></div>
+        <!-- v2.1.22：下载期间系统通知栏同步显示进度（AutoUpdateProject 式
+             版本通知提醒——完成后点通知即可安装） -->
+        <div class="sub-note" id="page-dl-tip" style="display:none;margin-top:8px">下载时通知栏同步显示进度，完成后<b class="hl">点通知即可安装</b>（也可在下方按钮安装）</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">版本记录</div>
+        <!-- v6.1.0：版本描述言简意赅——1 个标题 + 1 个段落，历史版本归档 GitHub Releases -->
+        <div class="changelog" id="changelog"></div>
+        <div class="sub-note" style="margin-top:8px">历史版本归档 GitHub Releases（我的页「GitHub 仓库」可直达）</div>
+      </div>
+
+      <!-- v7.15.7：亮字承诺；v8.2.10 纠偏：v8.2.7 用户指令「把每周至少迭代一次
+           去除」时只改了开屏提示文案，本卡漏改——复发错误，永久修正为
+           「日志反馈直接驱动下一版」的周期无关表述（CLAUDE.md §十四）。 -->
+      <div class="card">
+        <div class="card-title">迭代节奏</div>
+        <div class="iter-promise">你上传的<b>日志和反馈</b>直接驱动<b>下一次版本的迭代与修复</b>——未命中样本越具体，补规则越快。</div>
+      </div>
+    </section>
+
+    <!-- ───────── 我的（v7.15.7：版本相关已迁「版本」页——卫士使用报告与引擎日志留在本页）───────── -->
+    <section class="page" id="page-me">
+
+      <!-- 卫士状态（v2.1.14 自帮助页迁入——帮助页整体移除（用户指令），
+           仅保留本卡；app.js renderHelpDynamic 沿用原 id 零改动） -->
+      <div class="card" id="help-status-card">
+        <div class="row-between">
+          <div class="card-title">卫士状态</div>
+          <span class="chip chip-green" id="help-status-chip">实时</span>
+        </div>
+        <div id="help-status"></div>
+      </div>
+
+
+      <!-- v7.1.0 卫士使用报告 · v2.1.15 六磁贴（用户指令「由 5 个矩形改
+           为 6 个矩形显示，新增一个矩形，对称一点更好看」）：新增「信息流
+           跳过」磁贴，六块等宽 2×3 对称网格——累计拦截/开屏秒跳/弹窗关闭/
+           信息流跳过/拦截应用/能耗估算 -->
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <div class="card-title">卫士使用报告</div>
+            <div class="sub-note" style="margin-top:4px">累计拦截 · 开屏秒跳 · 弹窗关闭 · 信息流跳过 · 拦截应用 · 能耗估算</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-report">刷新报告</button>
+        </div>
+        <div class="log-box report-box" id="report-body"></div>
+      </div>
+
+      <!-- v6.1.0 免打扰持久模式已取消（用户实锤：高级免打扰持久模式不能在安装时
+           实现、必须连电脑执行的活太麻烦——不要了）：一键恢复 + 前台看门狗 +
+           零触摸自愈已覆盖普通用户全部场景，ADB 极客入口整体移除。 -->
+
+      <div class="card">
+        <div class="row-between">
+          <div class="card-title">引擎日志</div>
+          <div class="btn-row" style="margin:0">
+            <button class="btn btn-ghost btn-sm" id="btn-refresh-log">刷新</button>
+            <button class="btn btn-primary btn-sm" id="btn-upload-log">上传日志</button>
+          </div>
+        </div>
+        <div class="log-tabs">
+          <button class="log-chip active" id="log-chip-latest" type="button">最新</button>
+          <button class="log-chip" id="log-chip-detail" type="button">详细</button>
+          <!-- v2.1.20（#2309）：最新页每条带规则身份，误报的那条可直接「禁用」 -->
+          <span class="log-tab-note">简洁=触发记录（误报那条可一键禁用） · 详细=引擎全链路（8.0.6 新增）</span>
+        </div>
+        <div class="log-box" id="real-log"></div>
+        <div class="fb-result" id="upload-log-result"></div>
+      </div>
+
+      <div class="card links-card">
+        <button class="link-row" id="link-repo">
+          <span>GitHub 仓库</span><span class="arrow">›</span>
+        </button>
+      </div>
+
+      <p class="foot-note">数据仅存本机 · 联网仅日志与更新 · 日志每 72 小时自动提交一次（也可手动上传）</p>
+    </section>
+
+    <!-- ═════════ 功能子页（非底栏页——由「功能」列表下钻进入，带返回头）═════════ -->
+
+    <!-- 应用白名单（v4.3.0 生于首页 · v2.1.15 迁入功能模块（用户指令）；
+         v7.15.6：默认只显示 5 款应用 + 展开全部；v8.0.6：搜索框 + 应用
+         图标 + 加载就绪态；
+         v2.1.19 仅名单内生效模式（反馈 #2242「有广告的软件很少，只想针对
+         特定的软件跳过广告，其他软件忽略」）：同一份名单两种模式——默认
+         名单内让路（不扫描不打扰）；开启后语义反转，名单内才参与跳过、
+         名单外一律忽略（更省电）。文案随 state.matchAllowMode 动态切换 -->
+    <section class="page feat-sub" id="page-feat-whitelist">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回功能">‹ 功能</button>
+        <span class="feat-title">应用白名单</span>
+      </div>
+      <div class="card" id="wl-card">
+        <div class="row-between">
+          <div>
+            <div class="card-title" id="wl-card-title">应用白名单</div>
+            <div class="sub-note" style="margin-top:4px" id="wl-card-note">白名单内应用不扫描、不点击、不打扰</div>
+          </div>
+          <span class="chip" id="wl-count">0</span>
+        </div>
+        <div class="switch-row" style="margin-top:8px">
+          <div>
+            <span class="sw-name">仅名单内生效</span>
+            <div class="sub-note" style="margin:2px 0 0" id="wl-allow-note">开启后只有名单内应用参与跳过广告，名单外一律忽略（有广告的软件少时推荐，更省电）</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-wl-allow"><span class="slider"></span></label>
+        </div>
+        <div class="wl-search-row"><input type="search" id="wl-search" class="wl-search" placeholder="搜索应用" aria-label="搜索应用" autocomplete="off"></div>
+        <div class="wl-list" id="wl-list"><div class="empty">加载中…</div></div>
+      </div>
+    </section>
+
+    <!-- 跳过广告触发提示（v2.1.1 生于首页开关（#2092）· v2.1.15 更名 +
+         迁入功能模块（用户指令）+ 新增自定义提示内容（反馈 #2195「可以让
+         跳过通知变成可自定义吗 做小一点 这样可以改成格言之类的」）+ 精简
+         小气泡开关（actionToastCompact，默认关——保留默认触发提示样式）：
+         不修改任何内容时始终是默认卫士提示样式（用户要求「保留默认的
+         触发提示」） -->
+    <section class="page feat-sub" id="page-feat-toast">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回功能">‹ 功能</button>
+        <span class="feat-title">跳过广告触发提示</span>
+      </div>
+
+      <div class="card switch-card">
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">跳过广告触发提示</span>
+            <div class="sub-note" style="margin:2px 0 0">跳过成功后底部弹提示——嫌打扰可关闭（<b class="hl">不影响跳过</b>）</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-action-toast" checked><span class="slider"></span></label>
+        </div>
+        <!-- v2.1.15 精简小气泡（反馈 #2195 后续）：开启后提示变小号单行
+             气泡，更省眼、适合格言显示；默认关——保留默认触发提示样式。
+             桥 setStateBool("actionToastCompact", v)，原生侧并行实现 -->
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">精简小气泡</span>
+            <div class="sub-note" style="margin:2px 0 0">开启后提示变为小号单行气泡，更省眼、适合格言显示（保存自定义内容后会<b class="hl">自动开启</b>；点「恢复默认」或留空保存时<b class="hl">同步关闭</b>，回到卫士大卡片）</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-toast-compact"><span class="slider"></span></label>
+        </div>
+        <!-- v2.1.23 经典提示样式（反馈 #2365「跳过弹窗没以前的那种好看了，
+             能不能加个开关自主选择」）：开启后触发提示（大卡与小气泡同步）
+             弃用液态玻璃材质、回经典纯色底——默认关。桥 setStateBool
+             ("actionToastClassic", v)，原生侧 AndroidToastUtils 并行实现 -->
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">经典提示样式</span>
+            <div class="sub-note" style="margin:2px 0 0">开启后跳过提示回<b class="hl">经典纯色底</b>（弃用玻璃材质，观感更朴素）——不喜欢玻璃质感可在此一键切换</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-toast-classic"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">自定义提示内容</div>
+        <div class="sub-note" style="margin-bottom:10px"><b class="hl">每行写一条，每次跳过广告随机显示一条</b>（最多 10 条，每条 20 字内显示最美观）；留空或点「恢复默认」= 回到卫士提示卡片（小气泡同步关闭）</div>
+        <!-- v2.1.16 输入框溢出修复（用户实锤截图：输入框右侧超出卡片边框直至
+             屏幕边缘）——与 v2.1.14 搜索行同款根因：.wl-search 的 flex:1/
+             min-width:0 必须在 flex 容器内才生效，直接放在卡片（block 容器）
+             里按固有宽度渲染，大字号（textZoom 跟随系统字体缩放）下溢出。
+             包一层 .wl-search-row（display:flex）后恒等于行宽，任何字号不溢出 -->
+        <!-- v2.1.17 多条自定义（#2195 追加「一次添加多个，每次随机显示」）：
+             input 改 textarea——每行一条（每条 ≤ 20 字、最多 10 条，归一化在
+             toastCustomSave 与原生 normalizeActionToastText 双侧同规则），
+             触发时随机选一条（ActionToastTemplate.pick）。maxlength=209=
+             10×20 字 + 9 个换行的理论上限。v2.1.16 的 .wl-search-row flex
+             包裹保持（溢出修复不回退），textarea 追加 resize:none/等宽规则。 -->
+        <div class="wl-search-row"><textarea class="wl-search wl-search-area" id="toast-custom-text" rows="3" maxlength="209" placeholder="每行一条，随机显示，如：&#10;今天也要好心情&#10;少看广告，多看世界" aria-label="自定义跳过提示文字（每行一条，随机显示）"></textarea></div>
+        <div class="sub-note" style="margin:8px 0 0">支持变量：<b class="hl">${1}</b>=规则名 · <b class="hl">${2}</b>=分组名 · <b class="hl">${3}</b>=累计跳过次数（不用变量则原样显示）；<b class="hl">保存后自动开启精简小气泡</b>（自定义文字按小气泡显示最美观，恢复默认时同步关闭）</div>
+        <div class="btn-row" style="margin-top:12px">
+          <button type="button" class="btn btn-primary btn-sm" id="toast-custom-save">保存</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="toast-custom-reset">恢复默认</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="toast-custom-preview">试一试</button>
+        </div>
+        <div class="fb-result" id="toast-custom-result" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- 规则（v2.1.4 生于底栏 Tab · v2.1.15 迁入功能模块并改为二级列表
+         （用户指令）：订阅规则分类 / 自定义规则 / 订阅规则分类使用说明 /
+         自定义规则使用说明 四个子模块；规则页底部说明文字去除（迁使用
+         说明子模块）） -->
+    <section class="page feat-sub" id="page-feat-rules">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回功能">‹ 功能</button>
+        <span class="feat-title">规则</span>
+      </div>
+      <div class="card feat-card">
+        <div class="card-title">规则</div>
+        <div class="feat-list">
+          <button type="button" class="feat-row" data-feat="page-rules">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6.5h8.5M16.5 6.5H20M4 12h3.5M11.5 12H20M4 17.5h11.5M19.5 17.5H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="6.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">订阅规则分类</span><span class="feat-desc">按分类批量开关 + 按应用精确开关</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="feat-row" data-feat="page-feat-crules">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4.5v11M8.5 12.5 12 16l3.5-3.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">自定义规则</span><span class="feat-desc">订阅没覆盖的按钮，自己补规则让卫士代点</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="feat-row" data-feat="page-feat-subsguide">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.6" r=".9" fill="currentColor"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">订阅规则分类使用说明</span><span class="feat-desc">每个分类是干什么的、该不该开</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="feat-row" data-feat="page-feat-crguide">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 3.8h9.2L19 7.6V20a.9.9 0 0 1-.9.9H6a.9.9 0 0 1-.9-.9V4.7a.9.9 0 0 1 .9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.8 3.8v4h4.2M8.7 12.4h6.6M8.7 16h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">自定义规则使用说明</span><span class="feat-desc">适合谁用、怎么用、保险丝</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 订阅规则分类（v2.1.12 起 + 按应用精确开关 v2.1.14 置顶；v2.1.15
+         使用说明折叠迁「订阅规则分类使用说明」子模块（用户指令「根据使用
+         说明生成对应说明，重要字体加粗和颜色」），本页只留开关本体） -->
+    <section class="page feat-sub" id="page-rules">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回规则">‹ 规则</button>
+        <span class="feat-title">订阅规则分类</span>
+      </div>
+
+      <!-- 按应用精确开关（v2.1.14 置顶 + 搜索行 flex 容器规则（v2.1.13
+           遗漏 .subs-cat-search-row 样式定义修复）） -->
+      <div class="card" id="subs-app-card">
+        <div class="row-between">
+          <div>
+            <div class="card-title">按应用精确开关</div>
+            <div class="sub-note" style="margin-top:4px">搜应用名或包名（如：哔哩哔哩 / 微信 / douyin）——精确到单个规则组</div>
+          </div>
+        </div>
+        <div class="subs-cat-search-row" style="margin-top:8px">
+          <input type="search" id="subs-app-search" class="wl-search" placeholder="搜索应用（如：哔哩哔哩 / 微信 / douyin）" aria-label="按应用搜索订阅规则" autocomplete="off">
+        </div>
+        <div id="subs-app-body"></div>
+      </div>
+
+      <!-- 订阅规则分类（v2.1.13 分组容器 + 两行制；功耗挂钩描述 v2.1.14） -->
+      <div class="card" id="subs-cat-card">
+        <div class="row-between">
+          <div>
+            <div class="card-title">订阅规则分类</div>
+            <div class="sub-note" style="margin-top:4px"><b class="hl">功耗与开启的订阅挂钩</b>：开的分类越多、代点越频繁、耗电越多——按需开启；<b class="hl">每个分类是干什么的</b>见「订阅规则分类使用说明」</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="subs-cat-refresh" type="button">刷新</button>
+        </div>
+        <div id="subs-cat-body"><div class="empty">加载中…</div></div>
+      </div>
+    </section>
+
+    <!-- 自定义规则（v2.1.5 GKD 快照选点入口 + #2148 五要素表单；v2.1.15
+         独立子模块页） -->
+    <section class="page feat-sub" id="page-feat-crules">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回规则">‹ 规则</button>
+        <span class="feat-title">自定义规则</span>
+      </div>
+      <div class="card" id="cr-card">
+        <div class="row-between">
+          <div>
+            <div class="card-title">自定义规则</div>
+            <div class="sub-note" style="margin-top:4px">订阅没覆盖的弹窗按钮，自己补规则让卫士代点（GKD 同源引擎）；<b class="hl">点规则右侧「删除」直接删除</b>（v2.1.21 改版：不再滑动）；怎么用见「自定义规则使用说明」</div>
+          </div>
+        </div>
+        <div class="cr-add-row">
+          <button class="btn btn-primary btn-sm" id="cr-add-snap" type="button">新增规则（拍屏选按钮）</button>
+          <button class="btn btn-ghost btn-sm" id="cr-add" type="button">手动填写</button>
+        </div>
+        <!-- v2.1.18 服务未运行警示（#2234 实锤：无障碍服务关着规则全不执行，
+             页面却无提示——被误报「自定义规则无效」的主根因）。app.js
+             renderCrSvcBanner 实况显隐：未运行=琥珀警示+去开启（与首页
+             开启服务同一动作链）；运行中隐藏 -->
+        <div class="cr-svc-warn" id="cr-svc-warn" style="display:none" role="alert">
+          <div class="cr-svc-warn-txt">无障碍服务未运行——所有规则（含自定义规则、订阅规则）都不会执行；开启后立即恢复自动跳过</div>
+          <button type="button" class="btn btn-primary btn-sm" id="cr-svc-enable">去开启</button>
+        </div>
+        <div class="cr-list" id="cr-list"><div class="empty">加载中…</div></div>
+      </div>
+    </section>
+
+    <!-- 订阅规则分类使用说明（v2.1.15 新增（用户指令「订阅规则说明的订阅
+         规则分类中每个可以开启的功能进行描述，让用户知道这个是用于什么的
+         确定是否开启」）——分类清单与典型应用提取自 id667 订阅真实数据
+         （assets/subscriptions/667.json5 v650：11 个分类、1014 款应用），
+         重要文字加粗 + 着色，层级化言简意赅） -->
+    <section class="page feat-sub" id="page-feat-subsguide">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回规则">‹ 规则</button>
+        <span class="feat-title">订阅规则分类使用说明</span>
+      </div>
+
+      <!-- 顶部醒目功耗提示（加粗 + 警示色——用户指令） -->
+      <div class="gd-power">⚠ 功耗与开启的订阅分类数量直接挂钩——按需开启，不用的分类建议关闭</div>
+
+      <div class="card guide-card">
+        <div class="gd-h">开关层级（谁管谁）</div>
+        <div class="sub-note" style="line-height:1.9;margin:0">
+          · <b class="gd-key">分类开关</b>（「订阅规则分类」页）：批量启停一整类——开一个分类 = 该分类下<b class="gd-key">所有规则组</b>一起生效<br>
+          · <b class="gd-key">按应用精确开关</b>（同页顶部搜索）：精确到<b class="gd-key">单个应用的某个规则组</b>，优先级最高——可只开某一组，或在整类开启后单独关掉某一组<br>
+          · <b class="gd-warn">应用白名单</b>（功能页）：让某个应用<b class="gd-warn">整体让路</b>——任何规则都不碰它（误点止损用）<br>
+          · 「恢复默认」= 回到订阅作者的设定（作者默认关的分类恢复后<b class="gd-warn">不再生效</b>）
+        </div>
+      </div>
+
+      <div class="card guide-card">
+        <div class="gd-h">分类一览（id667 订阅 · 11 类）</div>
+        <div class="gd-cat-list">
+          <div class="gd-cat"><span class="gd-cat-name">开屏广告</span><span class="sc-badge sc-badge-author-on">默认开</span><span class="gd-cat-desc">拦截<b class="gd-key">打开应用瞬间的开屏广告</b>（自动点「跳过」）——覆盖约 185 款应用（哔哩哔哩、抖音、京东…）。<b class="gd-key">功耗低</b>：只在应用打开的头几秒出手。<b class="gd-key">建议保持开启</b></span></div>
+          <div class="gd-cat"><span class="gd-cat-name">青少年模式</span><span class="sc-badge sc-badge-author-off">默认关</span><span class="gd-cat-desc">自动关闭「青少年模式」提醒弹窗——约 10 款应用（抖音、拼多多）。<b class="gd-key">功耗极低</b>。<b class="gd-warn">家里有孩子用青少年模式的不要开</b></span></div>
+          <div class="gd-cat"><span class="gd-cat-name">更新提示</span><span class="sc-badge sc-badge-author-off">默认关</span><span class="gd-cat-desc">自动关闭「发现新版本 / 立即更新」弹窗——约 239 款应用（WPS Office、百度网盘、哔哩哔哩）。<b class="gd-key">功耗低</b>。按需开启——不想被催更新的可开</span></div>
+          <div class="gd-cat"><span class="gd-cat-name">评价提示</span><span class="sc-badge sc-badge-author-off">默认关</span><span class="gd-cat-desc">自动关闭「求好评 / 打分」弹窗——约 69 款应用（美团、淘宝、饿了么）。<b class="gd-key">功耗低</b>。按需开启</span></div>
+          <div class="gd-cat"><span class="gd-cat-name">通知提示</span><span class="sc-badge sc-badge-author-off">默认关</span><span class="gd-cat-desc">自动关闭应用内「开启通知」引导弹窗（<b class="gd-key">不动系统通知设置</b>）——约 69 款应用（饿了么、学习通）。<b class="gd-key">功耗低</b>。按需开启</span></div>
+          <div class="gd-cat"><span class="gd-cat-name">权限提示</span><span class="sc-badge sc-badge-author-off">默认关</span><span class="gd-cat-desc">自动关闭「申请定位 / 相机」等权限引导弹窗——约 184 款应用（百度地图、哔哩哔哩、爱奇艺）。<b class="gd-warn">谨慎开启</b>：可能影响应用首次配置（需要授权时得自己去系统设置开）</span></div>
+          <div class="gd-cat"><span class="gd-cat-name">局部广告</span><span class="sc-badge sc-badge-author-off">默认关</span><span class="gd-cat-desc">页面里嵌着的横幅 / 卡片 / 悬浮小广告——约 303 款应用（百度贴吧、抖音、饿了么）。<b class="gd-warn">功耗中</b>：页面每次变化都要比对。按需开启</span></div>
+          <div class="gd-cat"><span class="gd-cat-name">全屏广告</span><span class="sc-badge sc-badge-author-off">默认关</span><span class="gd-cat-desc">突然弹出的全屏插屏广告——约 551 款应用（爱奇艺、番茄免费小说、百度地图）。<b class="gd-warn">功耗中</b>。<b class="gd-key">免费阅读 / 工具类应用弹窗多，值得开</b></span></div>
+          <div class="gd-cat"><span class="gd-cat-name">分段广告</span><span class="sc-badge sc-badge-author-off">默认关</span><span class="gd-cat-desc">视频 / 内容中间插的分段（中插）广告——约 125 款应用（腾讯视频、网易云音乐、快手）。<b class="gd-warn">功耗中</b>：视频界面切换频繁、扫描更勤。<b class="gd-key">常看视频再开</b></span></div>
+          <div class="gd-cat"><span class="gd-cat-name">功能类</span><span class="sc-badge sc-badge-author-off">默认关</span><span class="gd-cat-desc">非广告处理——自动滑过引导页、自动返回等辅助动作，约 212 款应用（哔哩哔哩、抖音、高德地图）。<b class="gd-warn">执行后目标留在屏上属正常</b>（比如滑过一页引导）。按需开启</span></div>
+          <div class="gd-cat"><span class="gd-cat-name">其他</span><span class="sc-badge sc-badge-author-off">默认关</span><span class="gd-cat-desc">不属于以上分类的杂项规则——约 58 款应用（微博、网易云音乐）。<b class="gd-warn">建议保持关闭</b>（用途不明，误点风险未知）</span></div>
+        </div>
+        <div class="sub-note" style="margin-top:10px">应用数为当前内置 id667 订阅（v650）的约数，订阅每日自动更新会有小幅增减。</div>
+      </div>
+
+      <div class="card guide-card">
+        <div class="gd-h">使用要点</div>
+        <div class="sub-note" style="line-height:1.9;margin:0">
+          · 出现误点：<b class="gd-warn">关掉对应分类</b>，或把应用加入「应用白名单」<b class="gd-warn">立即止损</b><br>
+          · 只想开某一个应用：用「按应用精确开关」搜到它<b class="gd-key">单独处理</b>，不用开整个分类<br>
+          · 开得越多越费电：<b class="gd-key">只开真正需要的分类</b>，其余保持关闭
+        </div>
+      </div>
+    </section>
+
+    <!-- 自定义规则使用说明（v2.1.15：自原规则页底部说明卡改写迁入（用户
+         指令「规则模块底部的规则描述文字去除，根据使用说明生成对应说明」）
+         ——覆盖：两种新增方式 / 五要素 / 快照流程 / 规则测试 / 保险丝 /
+         快照管理；重要文字加粗 + 着色，层级化言简意赅 -->
+    <section class="page feat-sub" id="page-feat-crguide">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回规则">‹ 规则</button>
+        <span class="feat-title">自定义规则使用说明</span>
+      </div>
+
+      <div class="card guide-card">
+        <div class="gd-h">适合谁用</div>
+        <div class="sub-note" style="line-height:1.9;margin:0">
+          · 某 App 的开屏 / 弹窗广告<b class="gd-key">一直没被自动跳过</b>（订阅规则还没覆盖到它）<br>
+          · 想让卫士自动点掉特定按钮：如「允许」「我知道了」「下次再说」「暂不升级」<br>
+          · <b class="gd-key">不想写代码</b>——只需认得按钮上的文字，填进表单就能生效
+        </div>
+      </div>
+
+      <div class="card guide-card">
+        <div class="gd-h">两种新增方式</div>
+        <div class="sub-note" style="line-height:1.9;margin:0">
+          ① <b class="gd-key">拍屏选按钮（推荐，GKD 同款）</b>——到广告页按<b class="gd-key">音量下键</b>拍一张屏幕快照 → 回卫士选快照 → 在文字清单里<b class="gd-key">点一下目标按钮</b> → 确认保存（包名和按钮文字已自动填好）<br>
+          ② <b class="gd-key">手动填写</b>——打开「手动填写」表单，只需填<b class="gd-key">要点点的按钮文字</b>就能用，其余都可选
+        </div>
+      </div>
+
+      <div class="card guide-card">
+        <div class="gd-h">表单五要素</div>
+        <div class="sub-note" style="line-height:1.9;margin:0">
+          · <b class="gd-key">备注</b>：随便写（可空），方便自己认<br>
+          · <b class="gd-key">包名</b>：指定只在该应用里生效；<b class="gd-key">留空 = 所有应用</b><br>
+          · <b class="gd-key">前置文字</b>（可空）：如「即将离开微信」——填了以后只有先看见这行字才会去点，<b class="gd-warn">防误触</b><br>
+          · <b class="gd-key">按钮文字</b>（必填）：屏幕上要自动点掉的按钮写的是什么<br>
+          · <b class="gd-key">完全一致</b>（默认勾选）：「允许」绝不误点「不允许」；按钮带倒计时字样（如「允许（3s）」）时再取消勾选改包含匹配（v2.1.18 起包含匹配<b class="gd-key">自动限定按钮长度</b>，正文里的长句不会被误点）
+        </div>
+      </div>
+
+      <div class="card guide-card">
+        <div class="gd-h">快照流程与管理</div>
+        <div class="sub-note" style="line-height:1.9;margin:0">
+          · <b class="gd-key">音量下键拍屏</b>（需先一键开启，音量不会减小）→ <b class="gd-key">快照列表</b>选一张 → <b class="gd-key">选文字节点</b> → <b class="gd-key">自动生成规则</b>（表单已预填，确认即保存生效）<br>
+          · 快照<b class="gd-key">左滑可删除</b>，已按它创建的规则<b class="gd-key">不受影响</b>；自定义规则列表改用<b class="gd-key">右侧删除按钮</b>（v2.1.21）
+        </div>
+      </div>
+
+      <div class="card guide-card">
+        <div class="gd-h">规则测试与保险丝</div>
+        <div class="sub-note" style="line-height:1.9;margin:0">
+          · 保存前点<b class="gd-key">「试一试」</b>：对着快照逐条求值，<b class="gd-key">命中 / 未命中 / 前置锁死</b>一目了然——把「为什么没命中」从猜测变成一眼看穿<br>
+          · 保险丝：同一规则两次点击<b class="gd-warn">至少间隔 2 秒</b>（0.5–60 秒可调）、单页面<b class="gd-warn">最多出手 6 次</b>（1–50 次可调，切页自动复位）——<b class="gd-key">规则写错也不会失控乱点、不耗电</b><br>
+          · 规则保存<b class="gd-key">立即生效</b>：屏幕出现目标按钮卫士 1 秒内代点；可随时停用 / 编辑 / 删除，不影响订阅规则
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 显示模块（v2.1.21 新增 · 用户指令「在卫士上实现液态玻璃的风格，
+         功能新增一个显示列表……1 材质风格（液态玻璃开关）/ 2 深色模式设置
+         （日出日落·自定义时间·直接开启三开关）/ 3 字体样式和大小（顶部示例
+         文本 → 字体样式 → 大小/粗细双滑杆实时预览 → 最下方字体管理：内置
+         免费字体 + 导入字体）」——参考 Kyant0/AndroidLiquidGlass ·
+         rdev/liquid-glass-react（液态玻璃视觉配方）与 dengcao/free-fonts
+         （免费可商用中文字体收录）═════════ -->
+    <section class="page feat-sub" id="page-feat-display">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回功能">‹ 功能</button>
+        <span class="feat-title">显示</span>
+      </div>
+      <div class="card feat-card">
+        <div class="card-title">显示</div>
+        <div class="feat-list">
+          <button type="button" class="feat-row" data-feat="page-display-material">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.5c1.8 2.4 3.2 4.2 3.2 6.2A3.2 3.2 0 0 1 12 13a3.2 3.2 0 0 1-3.2-3.3c0-2 1.4-3.8 3.2-6.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 14.5c-1 1.2-1.6 2.3-1.6 3.4A2.6 2.6 0 0 0 7.5 20.5h9a2.6 2.6 0 0 0 2.6-2.6c0-1.1-.6-2.2-1.6-3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">材质风格</span><span class="feat-desc">液态玻璃开关 · 通透度与磨砂感可调</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="feat-row" data-feat="page-display-dark">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 13.6A8.2 8.2 0 0 1 10.4 4 8.4 8.4 0 1 0 20 13.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">深色模式设置</span><span class="feat-desc">变暗适合夜晚：日出日落 / 自定义时段 / 直接开启</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="feat-row" data-feat="page-display-font">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 6.8V5h11v1.8M10.5 5v14M8.2 19h4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 12.2h5M18 12v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">字体样式和大小</span><span class="feat-desc">示例预览 · 大小粗细滑杆 · 内置免费字体与导入</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ① 材质风格：液态玻璃启停（默认开）+ 通透度/磨砂感双滑杆（v2.1.22
+         用户指令「根据 you-want/liquid-glass 与 Apple Liquid Glass 文档优化
+         实现，尽量模拟 APPLE 的丝滑效果还可以自己调节通透度磨砂感」）
+         ——关闭 = 回到 v2.1.20 经典毛玻璃风格（非纯色实底） -->
+    <section class="page feat-sub" id="page-display-material">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回显示">‹ 显示</button>
+        <span class="feat-title">材质风格</span>
+      </div>
+      <div class="card switch-card">
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">液态玻璃</span>
+            <div class="sub-note" style="margin:2px 0 0">界面呈液态玻璃质感——背景色彩透出、边缘高光描边、按压回弹如Apple 手感；可自定义<b class="hl">通透度与磨砂感</b>；关闭后回到<b class="hl">经典毛玻璃</b>风格（v2.1.20 同款）</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-glass" checked><span class="slider"></span></label>
+        </div>
+      </div>
+      <!-- 玻璃质感调节（液态玻璃开启时可见；拖动即时生效） -->
+      <div class="card" id="lg-tune-card">
+        <div class="card-title">玻璃质感调节</div>
+        <div class="df-slider">
+          <div class="df-slider-head"><span class="sw-name">通透度</span><b class="df-slider-val" id="lg-tint-val">适中</b></div>
+          <div class="df-slider-row">
+            <button type="button" class="df-step" id="lg-tint-minus" aria-label="通透度降低">−</button>
+            <input type="range" id="lg-tint" min="20" max="85" step="5" value="55" aria-label="通透度（越高越实、越低越透）">
+            <button type="button" class="df-step" id="lg-tint-plus" aria-label="通透度提高">+</button>
+          </div>
+        </div>
+        <div class="df-slider">
+          <div class="df-slider-head"><span class="sw-name">磨砂感</span><b class="df-slider-val" id="lg-frost-val">16px</b></div>
+          <div class="df-slider-row">
+            <button type="button" class="df-step" id="lg-frost-minus" aria-label="磨砂感降低">−</button>
+            <input type="range" id="lg-frost" min="4" max="30" step="1" value="16" aria-label="磨砂感（模糊强度）">
+            <button type="button" class="df-step" id="lg-frost-plus" aria-label="磨砂感提高">+</button>
+          </div>
+        </div>
+        <div class="sub-note" style="margin:10px 0 0">拖动<b class="hl">即时生效</b>：通透度越高卡面越实（文字对比越强），磨砂感越高背景越柔和；仅液态玻璃开启时生效</div>
+      </div>
+      <div class="card">
+        <div class="card-title">关于液态玻璃</div>
+        <div class="sub-note" style="line-height:1.9;margin:0">
+          · 视觉体系参考 <b class="hl">you-want/liquid-glass</b> 与 Apple 官方 <b class="hl">Liquid Glass</b> 技术文档：材质层（模糊+提饱和）·镜面层（45° 顶部提亮）·高光描边环·弹簧曲线丝滑手感，四层在 WebView 逐层复刻<br>
+          · 通透度与磨砂感可自定义（上方双滑杆），顶栏/底栏/弹窗同步联动<br>
+          · 液态玻璃与<b class="hl">深色模式</b>可叠加：暗色玻璃质感自动适配<br>
+          · 不支持模糊的老设备自动回退纯色卡片（视觉语义不丢）
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 深色模式设置：三开关（日出日落智能识别 / 自定义时段 / 直接开启）
+         ——互斥（开一关另）；日出日落按设备时区估算（无需定位权限） -->
+    <section class="page feat-sub" id="page-display-dark">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回显示">‹ 显示</button>
+        <span class="feat-title">深色模式设置</span>
+      </div>
+      <div class="card switch-card">
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">日出日落模式</span>
+            <div class="sub-note" style="margin:2px 0 0">智能识别当地日出日落时间，<b class="hl">日落后自动变暗、日出后自动恢复</b>；无需定位权限（按时区估算）<span id="dk-sun-note"></span></div>
+          </div>
+          <label class="switch sky"><input type="checkbox" id="toggle-dark-sun"><span class="slider"></span></label>
+        </div>
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">自定义时间</span>
+            <div class="sub-note" style="margin:2px 0 0">在设定时段内自动开启深色模式（可跨夜，如 19:00 → 07:00）</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-dark-custom"><span class="slider"></span></label>
+        </div>
+        <div class="dk-times" id="dk-times" style="display:none">
+          <div class="dk-time-row">
+            <label class="dk-time">开始<input type="time" id="dk-from" value="19:00" aria-label="深色模式开始时间"></label>
+            <span class="dk-arrow" aria-hidden="true">→</span>
+            <label class="dk-time">结束<input type="time" id="dk-to" value="07:00" aria-label="深色模式结束时间"></label>
+          </div>
+          <div class="sub-note" style="margin:6px 0 0">时段可跨夜：开始晚于结束 = 过午夜后到次日结束点恢复亮色</div>
+        </div>
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">直接开启深色模式</span>
+            <div class="sub-note" style="margin:2px 0 0">立即变暗，适合夜晚使用（三个开关同时只开一个）</div>
+          </div>
+          <label class="switch sky"><input type="checkbox" id="toggle-dark-on"><span class="slider"></span></label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">说明</div>
+        <div class="sub-note" style="line-height:1.9;margin:0">
+          · 深色模式只改变<b class="hl">卫士自身界面</b>（更暗、更适合夜晚），不修改系统设置<br>
+          · 日出日落模式无需任何权限：按设备<b class="hl">时区推算大致经纬度</b>后用天文算法估算（与真实位置可能有十几分钟偏差）<br>
+          · 三个开关互斥：打开任意一个会自动关掉其余两个；全部关闭 = 始终浅色
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 字体样式和大小：顶部示例文本 → 字体样式（芯片）→ 字体大小/
+         字体粗细双滑杆（拖动实时反映到示例与全界面）→ 最下方字体管理
+         （内置免费字体 + 导入字体；下载走 Gitee 国内源） -->
+    <section class="page feat-sub" id="page-display-font">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回显示">‹ 显示</button>
+        <span class="feat-title">字体样式和大小</span>
+      </div>
+
+      <!-- 示例文本（随字体/大小/粗细设置实时变化） -->
+      <div class="card">
+        <div class="row-between">
+          <div class="card-title" style="margin-bottom:0">示例文本</div>
+          <span class="chip" id="df-meta">标准 · 100%</span>
+        </div>
+        <div class="df-sample" id="df-sample">开屏卫士，守护每一秒清爽。</div>
+        <div class="df-sample-sub" id="df-sample-sub">The quick brown fox 0123456789 · 跳过广告</div>
+      </div>
+
+      <!-- 字体样式（默认 + 已就绪字体的实时预览芯片） -->
+      <div class="card">
+        <div class="card-title">字体样式</div>
+        <div class="df-chips" id="df-chips"><button type="button" class="df-chip active" data-font="">默认</button></div>
+        <div class="sub-note" style="margin:8px 0 0">已下载的字体按自身字形预览；更多字体在下方「字体管理」下载</div>
+      </div>
+
+      <!-- 大小 / 粗细双滑杆（实时预览；v2.1.22 用户指令「字体大小和字体粗细
+           的调节按钮要优化一下，然后还增加一键还原默认按钮」——步进按钮
+           ±精确调节 + 轨道填充 + 大触点，头部右侧一键还原默认） -->
+      <div class="card">
+        <div class="row-between" style="margin-bottom:6px">
+          <div class="card-title" style="margin-bottom:0">大小与粗细</div>
+          <button type="button" class="btn btn-ghost btn-sm" id="df-reset">还原默认</button>
+        </div>
+        <div class="df-slider">
+          <div class="df-slider-head"><span class="sw-name">字体大小</span><b class="df-slider-val" id="df-size-val">100%</b></div>
+          <div class="df-slider-row">
+            <button type="button" class="df-step" id="df-size-minus" aria-label="字体大小减小">−</button>
+            <input type="range" id="df-size" min="85" max="130" step="5" value="100" data-zero="100" aria-label="字体大小（百分比）">
+            <button type="button" class="df-step" id="df-size-plus" aria-label="字体大小增大">+</button>
+          </div>
+        </div>
+        <div class="df-slider">
+          <div class="df-slider-head"><span class="sw-name">字体粗细</span><b class="df-slider-val" id="df-weight-val">标准</b></div>
+          <div class="df-slider-row">
+            <button type="button" class="df-step" id="df-weight-minus" aria-label="字体粗细减小">−</button>
+            <input type="range" id="df-weight" min="300" max="700" step="100" value="400" data-zero="400" aria-label="字体粗细">
+            <button type="button" class="df-step" id="df-weight-plus" aria-label="字体粗细增大">+</button>
+          </div>
+        </div>
+        <div class="sub-note" style="margin:10px 0 0">拖动或点 ± <b class="hl">即时生效</b>（按住 ± 连续调节）：上方示例与全卫士界面同步变化；粗细对支持多字重的字体效果最准</div>
+      </div>
+
+      <!-- 字体管理：内置免费字体 + 导入字体 -->
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <div class="card-title">字体管理</div>
+            <div class="sub-note" style="margin-top:4px">内置<b class="hl">免费可商用</b>字体（开源授权可再分发）；下载走国内 Gitee 源，速度快</div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="df-import">导入字体</button>
+        </div>
+        <div class="df-font-list" id="df-font-list"><div class="empty">加载中…</div></div>
+        <div class="sub-note" style="margin-top:8px">导入支持 .ttf / .otf / .woff / .woff2（仅存本机）；「删除」可清理不再用的字体释放空间，正在使用的字体删除后自动恢复默认字体</div>
+      </div>
+    </section>
+
+    <!-- ═══ 反馈枢纽 + 回复页（v2.1.20 新增一层，用户指令：「对每个用户
+         反馈的回复能不能让其在反馈模块中显示，且反馈模块新增一层：反馈：
+         关于上次反馈的回复、意见反馈。这样做个层级让用户在卫士内就能
+         看见我们对其的回复」——枢纽页两行：①「反馈回复」（原名「关于
+         上次反馈的回复」，用户指令言简意赅化）＝拉取本设备 GitHub Issue
+         上的官方答复（按上传设备号归并，回复即我们维护者评论，进页拉取
+         + 手动刷新，进程内 5 分钟缓存，仅存本机）；②「意见反馈」（原有
+         表单原样保留）═══ -->
+    <section class="page feat-sub" id="page-feat-feedback">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回功能">‹ 功能</button>
+        <span class="feat-title">反馈</span>
+      </div>
+      <div class="card feat-card">
+        <div class="card-title">反馈</div>
+        <div class="feat-list">
+          <!-- ① 反馈回复（v2.1.20：我们的答复在卫士内可见） -->
+          <button type="button" class="feat-row" data-feat="page-feedback-replies">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-8.6L7.6 20.2a.7.7 0 0 1-1.1-.6v-3.1H4.5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M8.5 10h7M8.5 13h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">反馈回复</span><span class="feat-desc">我们对你提交过的每条反馈的答复，随时可查</span></span>
+            <i class="feat-unread" id="fbdot-hub" hidden aria-hidden="true">未读</i>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+          <!-- ② 意见反馈（原表单，自功能页直达改为枢纽下钻） -->
+          <button type="button" class="feat-row" data-feat="page-feedback">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 20.5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.3 3.7a2.1 2.1 0 0 1 3 3L8 18l-4.2 1.2L5 15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+            <span class="feat-txt"><span class="feat-name">意见反馈</span><span class="feat-desc">遇到问题或好想法，直接告诉我们</span></span>
+            <span class="feat-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 反馈回复（v2.1.20：卫士内可见我们的答复——数据源 GitHub Issue 评论，
+         按上传设备号归并；仅存本机 5 分钟缓存；手动刷新可强制重拉） -->
+    <section class="page feat-sub" id="page-feedback-replies">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回反馈">‹ 反馈</button>
+        <span class="feat-title">反馈回复</span>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <div class="card-title">我们的回复</div>
+            <div class="sub-note" style="margin-top:4px" id="fbr-device-note">你提交过的反馈及我们的答复（按上传设备号归并）</div>
+          </div>
+          <div class="btn-row" style="margin:0">
+            <button class="btn btn-ghost btn-sm" id="fbr-refresh">刷新</button>
+          </div>
+        </div>
+        <div class="fbr-list" id="fbr-body"><div class="empty">加载中…</div></div>
+        <div class="fb-result" id="fbr-status" style="display:none"></div>
+        <div class="sub-note" style="margin-top:8px">回复来自 GitHub Issue 维护者评论，仅显示与本设备相关的记录；进程内缓存 5 分钟，点「刷新」强制重拉。未收到回复前会显示「已收到，暂无回复」，无需重复提交。</div>
+      </div>
+    </section>
+
+    <!-- 反馈表单（v8.2.1 生于底栏一级 Tab · v2.1.15 迁入功能模块（用户指令）
+         ——v2.1.20 自功能页直达改为枢纽下钻页，内容原样保留；v8.2.10
+         诊断日志固定附带；标题可留空自动生成，相关应用自动预填） -->
+    <section class="page feat-sub" id="page-feedback">
+      <div class="feat-head">
+        <button type="button" class="feat-back" data-back aria-label="返回反馈">‹ 反馈</button>
+        <span class="feat-title">意见反馈</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">意见反馈</div>
+        <div class="sub-note" style="margin-bottom:10px">遇到问题或有好想法，直接告诉我们——每天都会看</div>
+        <!-- v2.1.26 双 Tab（用户指令「两个选项页：1 遇到问题，2 使用建议，
+             把添加图片或视频和手机号输入框去掉，其他全部保留实现」） -->
+        <div class="fb-tabs" role="tablist" aria-label="反馈类型">
+          <button type="button" class="fb-tab active" data-fb-tab="problem" role="tab" aria-selected="true" id="fb-tab-problem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="7.5" x2="12" y2="13"/><circle cx="12" cy="16.6" r="0.4" fill="currentColor"/></svg>
+            <span>遇到问题</span>
+          </button>
+          <button type="button" class="fb-tab" data-fb-tab="suggest" role="tab" aria-selected="false" id="fb-tab-suggest">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.4h6c0-1 .3-1.8 1-2.4A6.5 6.5 0 0 0 12 3z"/></svg>
+            <span>使用建议</span>
+          </button>
+        </div>
+
+        <!-- ① 遇到问题面板 -->
+        <div class="fb-panel" id="fb-panel-problem" role="tabpanel" aria-labelledby="fb-tab-problem">
+          <div class="fb-field-label">问题类型（必选）</div>
+          <div class="fb-chips" id="fb-type-chips"></div>
+          <!-- v8.3.0：类型即提示——选中类型后就地给最对口的引导 -->
+          <div class="fb-type-hint" id="fb-type-hint" style="display:none"></div>
+          <div class="fb-field-label">问题发生时间（必选）</div>
+          <div class="fb-chips" id="fb-time-chips"></div>
+          <input class="fb-input" id="fb-title" type="text" maxlength="40" placeholder="标题（可留空，自动生成；写一句更准，如：汽水音乐开屏没跳过）" />
+          <textarea class="fb-input fb-textarea" id="fb-desc" maxlength="600" placeholder="详细描述（可选）：什么时候出现？做过什么操作？"></textarea>
+          <!-- v8.3.0：应用选择器——datalist 原生自动补全（#1444 误附纠正） -->
+          <input class="fb-input" id="fb-app" type="text" maxlength="80" list="fb-app-list" placeholder="相关应用（可输入搜索选择，自动填最近跳过，可改）" />
+          <datalist id="fb-app-list"></datalist>
+          <!-- v8.2.10：诊断日志固定附带（用户指令）——静态徽标，提交最短两步 -->
+          <div class="fb-auto-log">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>已自动附带最近诊断日志（引擎摘要·失败原因·未命中样本）——帮我们更快定位</span>
+          </div>
+        </div>
+
+        <!-- ② 使用建议面板 -->
+        <div class="fb-panel" id="fb-panel-suggest" role="tabpanel" aria-labelledby="fb-tab-suggest" hidden>
+          <div class="fb-field-label">功能模块（必选）</div>
+          <div class="fb-chips" id="fb-module-chips"></div>
+          <textarea class="fb-input fb-textarea" id="fb-desc-s" maxlength="600" style="margin-top:10px" placeholder="你的建议（越具体越好）：在哪个页面、希望怎么用、期望的效果"></textarea>
+          <div class="fb-auto-log">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>已自动附带最近诊断日志与版本环境——帮我们更准评估可行性</span>
+          </div>
+        </div>
+
+        <!-- v2.1.3：提交正文由原生侧固定附带 版本/设备/系统/上传设备号——
+             此处亮给用户看（进入反馈页即时刷新，所见即所发） -->
+        <div class="fb-env" id="fb-env" style="display:none"></div>
+        <div class="fb-privacy">隐私说明：反馈附带引擎诊断摘要（版本/订阅来源/最近跳过结果/失败样本）；手机号/身份证/邮箱/IPv4 自动脱敏；不采集屏幕内容、不采集账号密码、不采集聊天内容。</div>
+        <button class="btn btn-primary btn-block" id="fb-submit" style="margin-top:12px">提交反馈</button>
+        <div class="fb-result" id="fb-result" style="display:none"></div>
+        <div class="fb-context" id="fb-context" style="display:none"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">反馈什么最有效</div>
+        <div class="sub-note" style="line-height:1.8">
+          广告没跳过：写清 App 名称 + 什么页面 + 是否每次都出现（有日志样本最快）<br>
+          跳过太慢：写清大约几秒才跳（正常应在 1 秒内）<br>
+          更新下载问题：写清失败提示原文（如「连接被重置」）<br>
+          误触误跳：写清在哪个 App 里误点了什么；也可直接在「我的 → 引擎日志」找到误报那条点「禁用」
+        </div>
+      </div>
+
+      <!-- v8.3.0：常见问题速答（#1786——高频问题就地速答） -->
+      <div class="card">
+        <div class="card-title">常见问题速答</div>
+        <div class="sub-note" style="line-height:1.9">
+          <b>网页里的广告能拦截吗？</b>——暂不能：卫士只处理应用内开屏/弹窗/信息流广告，浏览器网页内广告请装浏览器插件（如 uBlock）。<br>
+          <b>某应用误点/误跳了怎么办？</b>——两步：①「我的 → 引擎日志 → 最新」找到误报的那条，点右侧「禁用」直接停用该规则组（不知道是哪条规则也能精准止损）；②仍误触再把该应用加入「功能 → 应用白名单」（卫士在该应用内完全让路，规则修复后可移除）。<br>
+          <b>某应用广告没跳过？</b>——先确认它不在白名单里；仍不跳就选「广告没跳过」提交，日志会自动附带，我们转给规则源。<br>
+          <b>反馈后多久有回应？</b>——日志和反馈直接驱动下一版迭代：普遍问题通常在近几个版本内修复，可在「版本」页看更新记录；我们的答复会显示在「功能 → 反馈 → 反馈回复」。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部导航（v2.1.15 四 Tab：首页/功能/版本/我的（用户指令「底栏只
+       保留首页、功能、版本、我的」）——规则与反馈迁入「功能」模块） -->
+  <nav class="tabbar">
+    <button class="tabbtn active" data-page="home">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span>首页</span>
+    </button>
+    <!-- v2.1.15 功能 Tab（新增）：应用白名单 / 跳过广告触发提示 / 规则 / 意见反馈 -->
+    <!-- v2.1.22 功能 Tab 角标（反馈回复未读时亮脉冲红点——与行内「未读 N」
+         徽标构成两级通知动线，进回复页即消） -->
+    <button class="tabbtn" data-page="features">
+      <i class="tab-unread" id="tabdot-features" hidden aria-hidden="true"></i>
+      <svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>功能</span>
+    </button>
+    <button class="tabbtn" data-page="version">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M20.6 7.3 16.7 3.4a1.2 1.2 0 0 0-1.7 0L3.9 14.5a1.2 1.2 0 0 0-.3.6l-.9 4.6a1.2 1.2 0 0 0 1.4 1.4l4.6-.9a1.2 1.2 0 0 0 .6-.3L20.6 9a1.2 1.2 0 0 0 0-1.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m14.5 5.6 3.9 3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>版本</span>
+    </button>
+    <button class="tabbtn" data-page="me">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+</div>
+<!-- v7.0.0 界面初始化保险丝（内联零依赖）：app.js 5 秒内未完成初始化
+     （脚本早期崩溃/WebView 异常）时，把首页「检查中/加载中」占位换成
+     可操作指引——绝不出现「永久加载无反馈」的白屏态。 -->
+<script>
+setTimeout(function () {
+  if (window.__appBootOk) return;
+  var t = document.getElementById("hero-title");
+  var s = document.getElementById("hero-sub");
+  var p = document.getElementById("hero-tip");
+  var v = document.getElementById("ver-chip");
+  if (t) t.textContent = "界面初始化未完成";
+  if (s) s.textContent = "卫士正在自动恢复（v8.2.0 新增自愈，无需退出重进）";
+  if (p) p.textContent = "若 10 秒后仍未恢复：从最近任务划掉卫士后重开即可（数据不受影响）";
+  if (v && v.textContent === "v?") v.textContent = "…";
+}, 5000);
+</script>
+<script src="app.js"></script>
+</body>
+</html>

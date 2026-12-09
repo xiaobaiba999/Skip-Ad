@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Skip-Ad v3.5.0 全新绿色 Logo：翡翠渐变盾牌 + 深绿闪电 -->
+  <defs>
+    <linearGradient id="sg" x1="7" y1="5" x2="41" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34D399"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 3 L41 9 C41 26 35 39 24 45 C13 39 7 26 7 9 Z" fill="url(#sg)"/>
+  <path d="M27.5 10.5 L17.5 26 h5.5 L20 37.5 L30.5 20.5 h-5.5 Z" fill="#047857"/>
+  <path d="M24 3 L41 9 C41 12.5 40.6 15.7 40 18.7 C33 15.2 15 15.2 8 18.7 C7.4 15.7 7 12.5 7 9 Z" fill="#FFFFFF" fill-opacity="0.14"/>
+</svg>

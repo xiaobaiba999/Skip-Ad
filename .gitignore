@@ -1,0 +1,70 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+local-*
+.claude
+.z-ai-config
+*.log
+dev.log
+dev.out.log
+# v5.5.1（修复 v5.5.0 遗留）：裸 `test` 模式把 android-app/tests/com/zai/adshield/test/
+# 测试包整目录静默吞掉——v5.5.0 发版声明「RuleGovernorTest 77 + ComplianceGuardTest 47
+# 断言全绿」但两文件从未入库，git add 静默跳过即是此因（run-tests.sh 在新克隆环境必红）。
+# 收敛为仅忽略根级 test 临时目录，显式放行 android-app/tests 测试源码。
+/test
+!android-app/tests/
+prompt
+
+server.log
+# Skills directory
+/skills/
+# 临时工具产物
+tool-results/
+.zscripts/dev.pid
+
+# v5.5.0: Android 构建/测试编译中间产物
+android-app/build/
+android-app/build-tests/
+android-app/build-service-tests/
+reports/issue-parse-v820/fresh-window.json
+reports/issue-parse-v821/body-*.md
+fonts-dist/
