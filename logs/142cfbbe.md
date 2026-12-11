@@ -1,0 +1,142 @@
+<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"142cfbbe","model":"meizu MEIZU 21 Pro","android":"16","sdk":36,"ver":"2.1.32","code":96300,"ch":"72小时自动","at":"2026-12-11T22:25:07Z"} -->
+
+## 0. 批次历史（本设备上传事务日志，最近 1 次）
+| 时间 | 版本 | 动作 | 确认消失 | 未命中 | 失败 |
+|---|---|---|---|---|---|
+| 2026-12-12 06:25 | v2.1.32 | 2 | 1 | 53 | 0 |
+
+## 1. 基本环境
+- 应用: 开屏卫士 v2.1.32 (96300) · 通道 gkd
+- 设备: meizu MEIZU 21 Pro (meizu21Pro), Android 16 (SDK 36)
+- 上传设备号: 142cfbbe（安装内稳定随机标识，用于日志归并关联，非硬件标识）
+- 引擎状态: 无障碍服务运行中
+- 上传时前台应用: 
+- 进程本次启动: 无障碍事件 2657 · 规则扫描 3696 · 拦截总数(累计) 100
+- 上传通道: 72小时自动
+- 能耗估算: 3245 µWh（事件 2657×0.22 + 扫描 3696×0.72，系数估算非实测）
+
+## 2. 最新触发记录（最多 30 条）
+- [12-12 05:09:01] ⚡ 执行动作（豆包 · 更新提示-全局 · 规则）：clickNode · 成功 {"kind":"action_performed","message":"⚡ 执行动作（豆包 · 更新提示-全局 · 规则）：clickNode · 成功","actionType":"clickNode","result":true,"durationMs":14,"subsId":667,"subsVersion… · 🔁点击后广告疑似仍在
+- [12-12 04:45:03] 寻道大千(com.global.xddq.t3p) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-12 04:45:01] 寻道大千(com.global.xddq.t3p) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-11 22:42:04] 天天基金(com.eastmoney.android.fund) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-11 22:35:04] Oclean Care(com.yunding.noopsychebrush) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-11 13:16:08] See微博(com.caij.see) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-11 07:33:02] See微博(com.caij.see) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-10 22:10:07] Oclean Care(com.yunding.noopsychebrush) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-10 22:06:01] See微博(com.caij.see) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-10 18:26:29] 点淘(com.taobao.live) · 订阅#667 · 组[青少年模式-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-09 22:07:51] Oclean Care(com.yunding.noopsychebrush) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-09 09:15:59] See微博(com.caij.see) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-09 06:06:57] 途虎养车(cn.TuHu.android) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-08 22:23:47] Oclean Care(com.yunding.noopsychebrush) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-08 13:31:23] See微博(com.caij.see) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-08 09:20:28] 腾讯会议(com.tencent.wemeet.app) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-08 07:30:13] See微博(com.caij.see) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-08 06:03:49] 红旗智联(com.sunao.qm.qm_android) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-07 23:09:01] 千问(com.aliyun.tongyi) · 订阅#667 · 组[开屏广告-全局] · 规则1 · 结果未记录(旧版数据)
+- [12-07 23:08:57] 千问(com.aliyun.tongyi) · 订阅#667 · 组[开屏广告-全局] · 规则1 · 结果未记录(旧版数据)
+- [12-07 22:26:57] See微博(com.caij.see) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-07 22:16:39] Oclean Care(com.yunding.noopsychebrush) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-07 21:04:43] 京东(com.jingdong.app.mall) · 订阅#667 · 组[开屏广告] · 规则1 · 结果未记录(旧版数据)
+- [12-07 07:33:04] 喜马拉雅免费版(com.ximalaya.ting.lite) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-07 07:20:19] 喜马拉雅免费版(com.ximalaya.ting.lite) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-07 07:20:18] 喜马拉雅免费版(com.ximalaya.ting.lite) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-07 07:00:39] 喜马拉雅免费版(com.ximalaya.ting.lite) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-07 07:00:39] 喜马拉雅免费版(com.ximalaya.ting.lite) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-07 07:00:35] 喜马拉雅免费版(com.ximalaya.ting.lite) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-06 23:42:03] 颂拼豆(com.pixel.ibeads) · 订阅#667 · 组[开屏广告-全局] · 规则1 · 结果未记录(旧版数据)
+
+## 3. 详细执行记录（引擎日志最近 120 条，时间正序；表内保留最近 1200 条）
+- [12-12 04:45:12]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 04:45:46]ℹ️ ❔ 跳过结果未确认（com.global.xddq.t3p · 开屏广告 · 快速查询）：观察窗内无后续评估证据（页面可能已切换但无规则活动）· E1m-8ifk3 {"eventId":"E1m-8ifk3","appId":"com.global.xddq.t3p","activityId":"com.games37.h5gamessdk.activity.WebViewActivity","groupName":"开屏广告","ruleName":"快速查询","eviden…
+- [12-12 04:45:46]ℹ️ ❔ 跳过结果未确认（com.global.xddq.t3p · 开屏广告-全局 · 规则）：观察窗内无后续评估证据（页面可能已切换但无规则活动）· E1n-8ig1e {"eventId":"E1n-8ig1e","appId":"com.global.xddq.t3p","activityId":"com.games37.h5gamessdk.activity.WebViewActivity","groupName":"开屏广告-全局","ruleName":"","evidenc…
+- [12-12 04:45:57]ℹ️ 🧱 规则未参与评估（com.quark.browser）：已停用组[其他-设置默认浏览器提示/更新提示/全屏广告-弹窗广告 等4组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["其他-设置默认浏览器提示","更新提示","全屏广告-弹窗广告","局部广告"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 04:46:05]ℹ️ ❓ 规则未命中（com.quark.browser）：116 轮评估未命中 · 组[订阅86·开屏广告] · query_root_unavailable×4 · MatchDelay×4 · not_matched×108 ——上传日志可帮我们补规则 {"activityId":"com.ucpro.BrowserActivity","windowStartMs":1797021957273,"scans":116,"statuses":{"query_root_unavailable":4,"MatchDelay":4,"not_matched":108},"gr…
+- [12-12 04:46:07]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.quark.browser）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 04:46:16]ℹ️ 🧱 规则未参与评估（android）：已停用组[功能类-app无响应-关闭/功能类-VIVO-继续使用VPN] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-app无响应-关闭","功能类-VIVO-继续使用VPN"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 04:46:25]ℹ️ ❓ 规则未命中（com.android.packageinstaller）：296 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×241 · query_root_unavailable×3 · MatchDelay×7 · node_unavailable×45 · 样本[ {"activityId":"com.android.packageinstaller.FlymePackageInstallerActivity","windowStartMs":1797021977669,"scans":296,"statuses":{"not_matched":241,"query_root_u…
+- [12-12 04:46:33]ℹ️ ❓ 规则未命中（com.quark.browser）：32 轮评估未命中 · 组[订阅86·开屏广告] · not_matched×11 · node_unavailable×3 · MatchTimeout×18 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"com.ucpro.BrowserActivity","windowStartMs":1797021965571,"scans":32,"statuses":{"not_matched":11,"node_unavailable":3,"MatchTimeout":18},"groups"…
+- [12-12 04:46:41]ℹ️ ❓ 规则未命中（com.quark.browser）：63 轮评估未命中 · 组[订阅86·开屏广告] · query_root_unavailable×1 · not_matched×58 · MatchDelay×2 · query_child_unavailable×2 · 样本[字节SDK] ——上传日志可帮我们补规则 {"activityId":"com.ucpro.BrowserActivity","windowStartMs":1797021993094,"scans":63,"statuses":{"query_root_unavailable":1,"not_matched":58,"MatchDelay":2,"query…
+- [12-12 04:47:18]ℹ️ ❓ 规则未命中（com.global.xddq.t3p）：124 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×68 · MatchDelay×1 · query_root_unavailable×4 · node_unavailable×46 · query_child_u {"activityId":"org.cocos2dx.javascript.GameActivity","windowStartMs":1797022030521,"scans":124,"statuses":{"not_matched":68,"MatchDelay":1,"query_root_unavailab…
+- [12-12 04:47:54]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 04:49:21]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 04:51:41]ℹ️ ❓ 规则未命中（com.quark.browser）：21 轮评估未命中 · 组[订阅86·开屏广告] · not_matched×1 · query_child_unavailable×4 · MatchTimeout×16 · 样本[兜底查询] ——上传日志可帮我们补规则 {"activityId":"com.ucpro.BrowserActivity","windowStartMs":1797022001096,"scans":21,"statuses":{"not_matched":1,"query_child_unavailable":4,"MatchTimeout":16},"g…
+- [12-12 04:51:53]ℹ️ ❓ 规则未命中（com.quark.browser）：61 轮评估未命中 · 组[订阅86·开屏广告] · query_root_unavailable×5 · not_matched×47 · MatchDelay×2 · node_unavailable×7 · 样本[字节SDK] ——上传日志可帮我们补规则 {"activityId":"com.ucpro.BrowserActivity","windowStartMs":1797022301990,"scans":61,"statuses":{"query_root_unavailable":5,"not_matched":47,"MatchDelay":2,"node_…
+- [12-12 04:51:55]ℹ️ ❓ 规则未命中（com.global.xddq.t3p）：51 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·开屏广告-全局] · not_matched×17 · node_unavailable×16 · MatchTimeout×18 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"org.cocos2dx.javascript.GameActivity","windowStartMs":1797022038691,"scans":51,"statuses":{"not_matched":17,"node_unavailable":16,"MatchTimeout":…
+- [12-12 04:52:03]ℹ️ ❓ 规则未命中（com.global.xddq.t3p）：121 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×61 · MatchDelay×1 · node_unavailable×59 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"org.cocos2dx.javascript.GameActivity","windowStartMs":1797022315355,"scans":121,"statuses":{"not_matched":61,"MatchDelay":1,"node_unavailable":59…
+- [12-12 04:54:15]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 04:56:06]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 04:57:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 04:59:30]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:00:32]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:01:34]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:02:39]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
+- [12-12 05:02:47]ℹ️ ❓ 规则未命中（com.global.xddq.t3p）：59 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·开屏广告-全局] · not_matched×19 · node_unavailable×16 · MatchTimeout×24 · 样本[字节SDK] ——上传日志可帮我们补规则 {"activityId":"org.cocos2dx.javascript.GameActivity","windowStartMs":1797022323365,"scans":59,"statuses":{"not_matched":19,"node_unavailable":16,"MatchTimeout":…
+- [12-12 05:02:55]ℹ️ ❓ 规则未命中（com.global.xddq.t3p）：93 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×62 · MatchDelay×1 · query_root_unavailable×6 · node_unavailable×19 · query_child_un {"activityId":"org.cocos2dx.javascript.GameActivity","windowStartMs":1797022967792,"scans":93,"statuses":{"not_matched":62,"MatchDelay":1,"query_root_unavailabl…
+- [12-12 05:06:04]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:07:28]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:08:33]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:08:59]ℹ️ 🧱 规则未参与评估（com.larus.nova）：已停用组[功能类-自动创建新对话/全屏广告] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动创建新对话","全屏广告"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 05:09:01]ℹ️ ⚡ 执行动作（豆包 · 更新提示-全局 · 规则）：clickNode · 成功 {"kind":"action_performed","message":"⚡ 执行动作（豆包 · 更新提示-全局 · 规则）：clickNode · 成功","actionType":"clickNode","result":true,"durationMs":14,"subsId":667,"subsVersion…
+- [12-12 05:09:02]⚠️ 🔁 点击后广告疑似仍在（com.larus.nova · 更新提示-全局 · 规则）：成功点击后 1s 内规则仍持续命中评估 3 轮 · E1o-9da10 ——可能点击未生效或广告未关闭，上传日志可帮我们修正规则
+- [12-12 05:09:09]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.larus.nova）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:09:56]ℹ️ 🧱 规则未参与评估（android）：已停用组[功能类-app无响应-关闭/功能类-VIVO-继续使用VPN] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-app无响应-关闭","功能类-VIVO-继续使用VPN"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 05:09:57]ℹ️ ❓ 规则未命中（com.android.packageinstaller）：55 轮评估未命中 · 组[订阅667·青少年模式-全局 / 订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局] · not_matched×39 · node_unavailable×1 · MatchTimeout×15 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.android.packageinstaller.FlymePackageInstallerActivity","windowStartMs":1797021985672,"scans":55,"statuses":{"not_matched":39,"node_unavailab…
+- [12-12 05:09:57]ℹ️ ❔ 跳过结果未确认（com.larus.nova · 更新提示-全局 · 规则）：观察窗内无后续评估证据（页面可能已切换但无规则活动）· E1o-9da10 {"eventId":"E1o-9da10","appId":"com.larus.nova","activityId":"com.larus.home.impl.MainActivity","groupName":"更新提示-全局","ruleName":"","evidence":"none","successAt…
+- [12-12 05:10:05]ℹ️ ❓ 规则未命中（com.android.packageinstaller）：280 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×246 · MatchDelay×5 · node_unavailable×29 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.android.packageinstaller.FlymePackageInstallerActivity","windowStartMs":1797023397629,"scans":280,"statuses":{"not_matched":246,"MatchDelay":…
+- [12-12 05:10:42]ℹ️ ❓ 规则未命中（com.larus.nova）：109 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×106 · MatchDelay×2 · query_child_unavailable×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.larus.home.impl.MainActivity","windowStartMs":1797023434118,"scans":109,"statuses":{"not_matched":106,"MatchDelay":2,"query_child_unavailable…
+- [12-12 05:10:46]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.larus.nova）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:11:37]ℹ️ ❓ 规则未命中（com.global.xddq.t3p）：53 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·开屏广告-全局] · not_matched×21 · node_unavailable×9 · MatchTimeout×23 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"org.cocos2dx.javascript.GameActivity","windowStartMs":1797022975813,"scans":53,"statuses":{"not_matched":21,"node_unavailable":9,"MatchTimeout":2…
+- [12-12 05:11:45]ℹ️ ❓ 规则未命中（com.global.xddq.t3p）：120 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×56 · MatchDelay×1 · query_root_unavailable×4 · node_unavailable×59 · 样本[规则0] ——上传日 {"activityId":"org.cocos2dx.javascript.GameActivity","windowStartMs":1797023497540,"scans":120,"statuses":{"not_matched":56,"MatchDelay":1,"query_root_unavailab…
+- [12-12 05:12:04]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:12:26]ℹ️ ❓ 规则未命中（com.larus.nova）：46 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×20 · MatchTimeout×26 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.larus.home.impl.MainActivity","windowStartMs":1797023442169,"scans":46,"statuses":{"not_matched":20,"MatchTimeout":26},"groups":["订阅667·开屏广告-…
+- [12-12 05:12:35]ℹ️ ❓ 规则未命中（com.larus.nova）：83 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · query_child_unavailable×4 · not_matched×78 · MatchDelay×1 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.larus.home.impl.MainActivity","windowStartMs":1797023546957,"scans":83,"statuses":{"query_child_unavailable":4,"not_matched":78,"MatchDelay":…
+- [12-12 05:12:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.larus.nova）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:12:55]ℹ️ ❓ 规则未命中（com.global.xddq.t3p）：51 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·开屏广告-全局] · not_matched×17 · node_unavailable×16 · MatchTimeout×18 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"org.cocos2dx.javascript.GameActivity","windowStartMs":1797023505726,"scans":51,"statuses":{"not_matched":17,"node_unavailable":16,"MatchTimeout":…
+- [12-12 05:13:03]ℹ️ ❓ 规则未命中（com.global.xddq.t3p）：101 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×56 · MatchDelay×1 · query_root_unavailable×4 · node_unavailable×40 · 样本[规则0] ——上传日 {"activityId":"org.cocos2dx.javascript.GameActivity","windowStartMs":1797023575542,"scans":101,"statuses":{"not_matched":56,"MatchDelay":1,"query_root_unavailab…
+- [12-12 05:13:05]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:14:25]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.global.xddq.t3p）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:14:49]ℹ️ 🧱 规则未参与评估（com.quark.browser）：已停用组[其他-设置默认浏览器提示/更新提示/全屏广告-弹窗广告 等4组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["其他-设置默认浏览器提示","更新提示","全屏广告-弹窗广告","局部广告"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 05:14:49]ℹ️ ❓ 规则未命中（com.quark.browser）：8 轮评估未命中 · 组[订阅86·开屏广告] · not_matched×1 · MatchTimeout×7 · 样本[兜底查询] ——上传日志可帮我们补规则 {"activityId":"com.ucpro.BrowserActivity","windowStartMs":1797022313445,"scans":8,"statuses":{"not_matched":1,"MatchTimeout":7},"groups":["订阅86·开屏广告"],"sampleRu…
+- [12-12 05:14:52]ℹ️ ❓ 规则未命中（com.global.xddq.t3p）：51 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·开屏广告-全局] · not_matched×16 · node_unavailable×17 · MatchTimeout×18 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"org.cocos2dx.javascript.GameActivity","windowStartMs":1797023583617,"scans":51,"statuses":{"not_matched":16,"node_unavailable":17,"MatchTimeout":…
+- [12-12 05:14:58]ℹ️ ❓ 规则未命中（com.quark.browser）：88 轮评估未命中 · 组[订阅86·开屏广告] · query_root_unavailable×6 · MatchDelay×6 · node_unavailable×9 · query_child_unavailable×3 · not_matched×64 ——上传日志可帮我们补规则 {"activityId":"com.ucpro.BrowserActivity","windowStartMs":1797023689109,"scans":88,"statuses":{"query_root_unavailable":6,"MatchDelay":6,"node_unavailable":9,"q…
+- [12-12 05:16:00]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.quark.browser）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:17:04]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
+- [12-12 05:53:22]ℹ️ 🧱 规则未参与评估（com.sgcc.wsgw.cn）：已停用组[分段广告-首页弹窗广告/更新提示] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["分段广告-首页弹窗广告","更新提示"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 05:53:30]ℹ️ ❓ 规则未命中（com.sgcc.wsgw.cn）：192 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·青少年模式-全局] · not_matched×159 · MatchDelay×4 · node_unavailable×29 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sgcc.wsgw.cn.SplashActivity","windowStartMs":1797026002403,"scans":192,"statuses":{"not_matched":159,"MatchDelay":4,"node_unavailable":29},"g…
+- [12-12 05:53:32]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sgcc.wsgw.cn）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 05:53:37]ℹ️ ⚡ 执行动作（红旗智联 · 开屏广告 · 兜底查询）：clickCenter · 成功 {"kind":"action_performed","message":"⚡ 执行动作（红旗智联 · 开屏广告 · 兜底查询）：clickCenter · 成功","actionType":"clickCenter","result":true,"durationMs":123,"subsId":86,"subsVe…
+- [12-12 05:53:37]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
+- [12-12 05:53:45]ℹ️ ✅ 跳过结果确认（com.sunao.qm.qm_android · 开屏广告 · 兜底查询）：目标消失(同页规则不再命中) · 8582ms 内取得证据 · E1p-z0y9 {"eventId":"E1p-z0y9","appId":"com.sunao.qm.qm_android","activityId":"com.qiming.hqzl.app.RootActivity","groupName":"开屏广告","ruleName":"兜底查询","evidence":"目标消失(同页…
+- [12-12 05:54:19]ℹ️ 🧱 规则未参与评估（android）：已停用组[功能类-app无响应-关闭/功能类-VIVO-继续使用VPN] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-app无响应-关闭","功能类-VIVO-继续使用VPN"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 05:54:27]ℹ️ 🔌 无障碍服务已连接（SelectToSpeakService）· 引擎开始监听 
+- [12-12 05:54:27]ℹ️ 🧩 规则源就绪：2 个内嵌订阅已启用，规则引擎进入监听
+- [12-12 05:54:33]ℹ️ 🔔 发现新版本 v2.1.32（顶部横幅已提示，下载见「版本」页）
+- [12-12 05:54:59]ℹ️ 🧱 规则未参与评估（android）：已停用组[功能类-app无响应-关闭/功能类-VIVO-继续使用VPN] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-app无响应-关闭","功能类-VIVO-继续使用VPN"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 05:55:07]ℹ️ 🔌 无障碍服务已连接（SelectToSpeakService）· 引擎开始监听 
+- [12-12 05:55:07]ℹ️ 🧹 已自动移除内嵌订阅 #86（订阅择优收敛：该源约两个月未更新且日志实证评估负载最高、跳过产出最低，v8.1.8 起卫士最多保留两个订阅源。如仍需要可在订阅页手动重新添加）
+- [12-12 05:55:07]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
+- [12-12 05:55:07]ℹ️ 📦 厂商预装应用补充规则已合入本地订阅（批次 v6）：新增 5 款：com.chuange.youjia、com.yxl.medicinemanager、com.zhaopin.social、com.douban.frodo、com.tencent.mm；跳过 4 款（已有同名规则组，不覆盖）——可在订阅页查看或删除
+- [12-12 05:55:07]ℹ️ 🛡️ 豆瓣开屏误触治理（#2237）：上游订阅坐标点击组已默认停用，官方安全规则（文本/控件面，无坐标）已合入本地订阅——需要坐标兜底可在订阅页按应用重开
+- [12-12 05:55:07]ℹ️ 🛡️ 微信朋友圈误触治理（#2302）：上游订阅朋友圈规则组已默认停用（头像启发式坐标 + 任意页返回键 = 误触源），官方精准版已合入本地订阅（默认关：文字/结构点击 + 隐藏广告标记坐标限 3 次 + 返回键只救广告落地页）——需要朋友圈广告跳过的请在订阅页开启官方组
+- [12-12 05:55:10]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
+- [12-12 05:55:27]ℹ️ ⚙️ 触发提示小气泡 → 开
+- [12-12 05:55:54]ℹ️ ⚙️ 触发提示文案 → 宝崽加油＾０＾
+- [12-12 05:56:40]ℹ️ 🧱 规则未参与评估（android）：已停用组[功能类-app无响应-关闭/功能类-VIVO-继续使用VPN] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-app无响应-关闭","功能类-VIVO-继续使用VPN"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 06:01:11]ℹ️ 🧱 规则未参与评估（com.android.settings）：已停用组[功能类-选默认USB连接方式] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-选默认USB连接方式"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 06:01:13]ℹ️ 🧱 规则未参与评估（cn.TuHu.android）：已停用组[权限提示-通知权限] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["权限提示-通知权限"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-12 06:01:20]⚠️ ⚠️ 订阅更新失败（id=667）：SubscriptionUpdateUrlRequestFailed
+- [12-12 06:01:23]ℹ️ ❓ 规则未命中（cn.TuHu.android）：111 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-弹窗广告] · not_matched×96 · node_unavailable×14 · query_child_unavailable×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"cn.TuHu.Activity.tuhutab.TuHuTabActivity","windowStartMs":1797026475356,"scans":111,"statuses":{"not_matched":96,"node_unavailable":14,"query_chi…
+- [12-12 06:01:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · cn.TuHu.android）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 06:01:28]ℹ️ 🧱 规则未参与评估（com.sankuai.meituan）：已停用组[更新提示/权限提示-定位权限/权限提示-通知权限 等4组] · 当前页面(QTitansVideoSplashActivity)不适用规则 20 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["更新提示","权限提示-定位权限","权限提示-通知权限","功能类-付款后自动点击完成"],"versionFilteredRules":0,"activityFilteredRules":20}
+- [12-12 06:01:37]ℹ️ ❓ 规则未命中（com.sankuai.meituan）：36 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×35 · node_unavailable×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.meituan.android.qtitans.QTitansVideoSplashActivity","windowStartMs":1797026488669,"scans":36,"statuses":{"not_matched":35,"node_unavailable":…
+- [12-12 06:01:45]ℹ️ ❓ 规则未命中（com.sankuai.meituan）：17 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×15 · node_unavailable×2 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sankuai.meituan.msv.page.activity.MSVPageActivity","windowStartMs":1797026497289,"scans":17,"statuses":{"not_matched":15,"node_unavailable":2…
+- [12-12 06:01:53]ℹ️ ❓ 规则未命中（com.sankuai.meituan）：51 轮评估未命中 · 组[订阅667·开屏广告 / 订阅667·全屏广告-弹窗广告] · not_matched×49 · node_unavailable×2 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sankuai.meituan.msv.page.outsidead.splashad.MSVSplashAdActivity","windowStartMs":1797026505539,"scans":51,"statuses":{"not_matched":49,"node_…
+- [12-12 06:01:55]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sankuai.meituan）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-12 06:02:06]ℹ️ 🧭 应用暂无规则（com.meizu.assistant）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-12 06:02:07]ℹ️ ❓ 规则未命中（com.sankuai.meituan）：4 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×4 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.meituan.android.mrn.container.MRNStandardActivity","windowStartMs":1797026513586,"scans":4,"statuses":{"not_matched":4},"groups":["订阅667·开屏广告…
+- [12-12 06:02:15]ℹ️ ❓ 规则未命中（com.sankuai.meituan）：48 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×45 · node_unavailable×3 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.meituan.android.qtitans.QTitansVideoSplashActivity","windowStartMs":1797026527374,"scans":48,"statuses":{"not_matched":45,"node_unavailable":…
+- [12-12 06:02:23]ℹ️ ❓ 规则未命中（com.sankuai.meituan）：65 轮评估未命中 · 组[订阅667·开屏广告 / 订阅667·全屏广告-弹窗广告 / 订阅667·局部广告-悬浮广告 / 订阅667·全屏广告-视频页弹窗广告] · not_matched×60 · node_unavailable×3 · query_child_unavailable×2 · 样本[规则0] ——上传日志可帮我们补规 {"activityId":"com.sankuai.titans.adapter.mtapp.KNBWebViewActivity","windowStartMs":1797026535469,"scans":65,"statuses":{"not_matched":60,"node_unavailable":3,"…
+- [12-12 06:02:31]ℹ️ ❓ 规则未命中（com.sankuai.meituan）：62 轮评估未命中 · 组[订阅667·开屏广告 / 订阅667·全屏广告-弹窗广告 / 订阅667·局部广告-悬浮广告 / 订阅667·全屏广告-视频页弹窗广告] · not_matched×58 · node_unavailable×2 · query_child_unavailable×2 · 样本[规则0] ——上传日志可帮我们补规 {"activityId":"com.sankuai.meituan.msv.page.activity.MSVPageActivity","windowStartMs":1797026543877,"scans":62,"statuses":{"not_matched":58,"node_unavailable":2…
+- [12-12 06:02:40]ℹ️ ❓ 规则未命中（com.sankuai.meituan）：45 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×43 · node_unavailable×2 · 样本[规则0] ——上传日志可
