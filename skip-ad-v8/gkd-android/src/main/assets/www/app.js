@@ -267,6 +267,88 @@ function dfLocPickupNow() {
   return false;
 }
 var dfSunApiBusy = false;
+/* v2.1.33 气象源请求核心抽出（供后台异步刷新与「手动刷新按钮」复用）：
+ * onDone({rise,set}) 成功 / onDone(null) 失败——成功即写当日缓存并立即
+ * 重算深色（dfDarkTick）。 */
+function dfSunApiFetchCore(todayKey, lat, lon, onDone) {
+  if (!window.fetch) { if (onDone) onDone(null); return; }
+  var ctl = (typeof AbortController === "function") ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 8000) : null;
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat.toFixed(2)
+    + "&longitude=" + lon.toFixed(2) + "&daily=sunrise,sunset&timezone=auto", ctl ? { signal: ctl.signal } : {})
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var sr = d && d.daily && d.daily.sunrise && d.daily.sunrise[0];
+      var ss = d && d.daily && d.daily.sunset && d.daily.sunset[0];
+      if (!sr || !ss) { if (onDone) onDone(null); return; }
+      function hm(iso) {
+        var m = /T(\d{1,2}):(\d{2})/.exec(iso);
+        return m ? (+m[1] * 60 + +m[2]) : null;
+      }
+      var rise = hm(sr), set = hm(ss);
+      if (rise == null || set == null) { if (onDone) onDone(null); return; }
+      try { store.set("dkSunApi", { date: todayKey, rise: rise, set: set, lat: lat, lon: lon }); } catch (e) {}
+      /* 立即生效：重算深色 + 刷新 note（不等下拍） */
+      try { dfDarkTick(); } catch (e) {}
+      if (onDone) onDone({ rise: rise, set: set });
+    })
+    .catch(function () { if (onDone) onDone(null); })
+    .finally(function () { if (timer) clearTimeout(timer); });
+}
+function dfSolarDynFetch(todayKey, now, co) {
+  if (dfSunApiBusy || !window.fetch) return;
+  dfSunApiBusy = true;
+  try {
+    dfSunApiFetchCore(todayKey, co ? co.lat : 35.0, co ? co.lon : 116.4, function () {
+      dfSunApiBusy = false;
+    });
+  } catch (e) { dfSunApiBusy = false; }
+}
+/* ═══ v2.1.33 日出日落手动刷新（用户指令「深色模式日出日落新增刷新功能，
+ * 用户授权位置之后可能会去别的地方」）═══
+ * 链路：清当日定位缓存 → 重读系统最新位置（已授权即时拿到新坐标）→
+ * 作废气象缓存（主动刷新=明确要新数据；位移大同样作废）→ 立即重取
+ * 气象源 → 就地亮牌 + 结果 toast。每日自动刷新由既有按日缓存机制
+ * 承担（新的一天首拍 dfResolveCoords 缓存未命中自动重读位置+气象源）。 */
+var dfSunRefreshBusy = false;
+function dfSunRefreshFlow(btn) {
+  if (dfSunRefreshBusy) return;
+  dfSunRefreshBusy = true;
+  if (btn) btn.classList.add("spinning");
+  var finish = function (msg) {
+    dfSunRefreshBusy = false;
+    if (btn) btn.classList.remove("spinning");
+    try { dfDarkTick(); } catch (e) {}
+    if (msg) toast(msg);
+  };
+  var now = new Date(), tk = dfTodayKey(now);
+  /* ① 强制重读系统最新位置 */
+  try { store.set("dkSunLoc", ""); } catch (e) {}
+  dfLocRefresh(tk);
+  var loc = dfLocCached(tk);
+  var co = null;
+  if (loc) co = { lat: +loc.lat, lon: +loc.lon, src: "loc" };
+  else {
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (DF_TZ_ANCHORS[tz]) co = { lat: DF_TZ_ANCHORS[tz][0], lon: DF_TZ_ANCHORS[tz][1], src: "tz" };
+    else co = {
+      lat: 35.0,
+      lon: Math.max(-180, Math.min(180, Math.round(-now.getTimezoneOffset() / 60 * 15 * 10) / 10)),
+      src: "tz"
+    };
+  }
+  /* ② 作废气象缓存 → ③ 立即重取（失败回落天文算法） */
+  try { store.set("dkSunApi", ""); } catch (e) {}
+  dfSunApiFetchCore(tk, co.lat, co.lon, function (r) {
+    if (r) finish("已刷新 · 今日日出 " + dfHm(r.rise) + " · 日落 " + dfHm(r.set)
+      + (loc ? "" : "（时区估算，授权定位更准）"));
+    else {
+      var algo = dfSolar(now);
+      finish("气象源暂不可达 · 已用天文算法（日出 " + dfHm(algo.rise) + " · 日落 " + dfHm(algo.set) + "）");
+    }
+  });
+}
 function dfSolarDyn(now) {
   var todayKey = dfTodayKey(now);
   var co = dfResolveCoords(now);
@@ -285,37 +367,6 @@ function dfSolarDyn(now) {
   dfSolarDyn.note = (co.src === "loc" ? "已定位 · " : "时区估算 · ") + "算法估算（气象源同步中…）";
   return { rise: algo.rise, set: algo.set, src: "algo" };
 }
-function dfSolarDynFetch(todayKey, now, co) {
-  if (dfSunApiBusy || !window.fetch) return;
-  dfSunApiBusy = true;
-  try {
-    var lat = co ? co.lat : 35.0, lon = co ? co.lon : 116.4;
-    var ctl = (typeof AbortController === "function") ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 8000) : null;
-    fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat.toFixed(2)
-      + "&longitude=" + lon.toFixed(2) + "&daily=sunrise,sunset&timezone=auto", ctl ? { signal: ctl.signal } : {})
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        var sr = d && d.daily && d.daily.sunrise && d.daily.sunrise[0];
-        var ss = d && d.daily && d.daily.sunset && d.daily.sunset[0];
-        if (!sr || !ss) return;
-        function hm(iso) {
-          var m = /T(\d{1,2}):(\d{2})/.exec(iso);
-          return m ? (+m[1] * 60 + +m[2]) : null;
-        }
-        var rise = hm(sr), set = hm(ss);
-        if (rise == null || set == null) return;
-        try { store.set("dkSunApi", { date: todayKey, rise: rise, set: set, lat: lat, lon: lon }); } catch (e) {}
-        /* 立即生效：重算深色 + 刷新 note（不等下拍） */
-        try { dfDarkTick(); } catch (e) {}
-      })
-      .catch(function () {})
-      .finally(function () {
-        dfSunApiBusy = false;
-        if (timer) clearTimeout(timer);
-      });
-  } catch (e) { dfSunApiBusy = false; }
-}
 function dfHm(mins) {
   if (mins == null || isNaN(mins)) return "--:--";
   var h = Math.floor(mins / 60) % 24, m = Math.round(mins % 60);
@@ -327,6 +378,102 @@ function dfParseHm(s) {
   var h = +m[1], mi = +m[2];
   if (h > 23 || mi > 59) return null;
   return h * 60 + mi;
+}
+/* ═══ v2.1.33 液态玻璃滚轮时间选择器（用户实锤「自定义时间的时间选择按钮
+ * 超出界面宽度，并且弹出的时间选择器也是原生的不太好看」）═══
+ * 弃 <input type="time">（原生 spinner 宽度不受控 → 窄屏溢出；系统
+ * Material 选择器与卫士玻璃语言脱节）→ 自绘双列滚轮：时 00-23 / 分 00-59，
+ * scroll-snap 吸附 + 中心品牌高亮带 + 上下渐隐蒙层 + 实时预览，确定/
+ * 取消与 .dlg-card 弹窗体系同构。纯 H5 零原生依赖，深浅色自适应。 */
+function dkTimePick(title, curVal, onDone) {
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(curVal || ""));
+  var h0 = m ? Math.min(23, Math.max(0, +m[1])) : 19;
+  var mi0 = m ? Math.min(59, Math.max(0, +m[2])) : 0;
+  var ITEM = 42;   /* 每项高度（与 CSS .tp-item height 严格一致） */
+  var cur = { h: h0, m: mi0 };
+  function wheelHtml(unit, sel, n) {
+    var items = "";
+    for (var i = 0; i < n; i++) {
+      items += '<button type="button" class="tp-item" data-i="' + i + '">'
+        + String(i).padStart(2, "0") + "</button>";
+    }
+    return '<div class="tp-col"><div class="tp-wheel" data-unit="' + unit + '">'
+      + '<div class="tp-scroll" style="padding:' + (ITEM * 2) + 'px 0">' + items + "</div>"
+      + '<span class="tp-band" aria-hidden="true"></span>'
+      + '<span class="tp-fade tp-fade-top" aria-hidden="true"></span>'
+      + '<span class="tp-fade tp-fade-bot" aria-hidden="true"></span>'
+      + "</div>" + '<span class="tp-unit">' + (unit === "h" ? "时" : "分") + "</span></div>";
+  }
+  var wrap = dlgOpen("dk-time-dialog",
+    '<div class="dlg-card dlg-tp" role="dialog" aria-label="' + esc(title) + '">'
+      + '<div class="dlg-head">'
+        + '<div class="dlg-title">' + esc(title) + "</div>"
+        + '<div class="dlg-sub">滚动或点选 · <b id="tp-live">'
+          + String(h0).padStart(2, "0") + ":" + String(mi0).padStart(2, "0") + "</b></div>"
+      + "</div>"
+      + '<div class="tp-body">' + wheelHtml("h", h0, 24) + wheelHtml("m", mi0, 60) + "</div>"
+      + '<div class="dlg-foot">'
+        + '<button type="button" class="btn btn-ghost" data-act="no">取消</button>'
+        + '<button type="button" class="btn btn-primary" data-act="yes">确定</button>'
+      + "</div>"
+    + "</div>");
+  /* 滚轮初始化：定位到当前值（instant）+ 吸附滚动后的选中态同步 */
+  var live = wrap.querySelector("#tp-live");
+  function syncSel(scroller, idx) {
+    var prev = scroller.querySelector(".tp-item.sel");
+    if (prev) prev.classList.remove("sel");
+    var el = scroller.querySelector('.tp-item[data-i="' + idx + '"]');
+    if (el) el.classList.add("sel");
+  }
+  function readIdx(scroller) {
+    return Math.max(0, Math.min(
+      scroller.querySelectorAll(".tp-item").length - 1,
+      Math.round(scroller.scrollTop / ITEM)));
+  }
+  function updateLive() {
+    if (live) live.textContent = String(cur.h).padStart(2, "0") + ":" + String(cur.m).padStart(2, "0");
+  }
+  var debounce = {};
+  wrap.querySelectorAll(".tp-wheel").forEach(function (w) {
+    var scroller = w.querySelector(".tp-scroll");
+    var unit = w.getAttribute("data-unit");
+    var start = unit === "h" ? h0 : mi0;
+    scroller.scrollTop = start * ITEM;
+    syncSel(scroller, start);
+    scroller.addEventListener("scroll", function () {
+      clearTimeout(debounce[unit]);
+      debounce[unit] = setTimeout(function () {
+        var idx = readIdx(scroller);
+        if (unit === "h") cur.h = idx; else cur.m = idx;
+        syncSel(scroller, idx);
+        updateLive();
+      }, 90);
+    }, { passive: true });
+    scroller.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target.closest(".tp-item") : null;
+      if (!t) return;
+      var idx = +t.getAttribute("data-i");
+      try { scroller.scrollTo({ top: idx * ITEM, behavior: "smooth" }); }
+      catch (e) { scroller.scrollTop = idx * ITEM; }
+    });
+  });
+  wrap.addEventListener("click", function (ev) {
+    if (ev.target === wrap) { dlgClose(); return; }
+    var act = ev.target.getAttribute && ev.target.getAttribute("data-act");
+    if (act === "no") { dlgClose(); return; }
+    if (act === "yes") {
+      /* 收尾前再读一次（吸附动画未完时 debounce 可能滞后） */
+      wrap.querySelectorAll(".tp-wheel").forEach(function (w) {
+        var unit = w.getAttribute("data-unit");
+        var idx = readIdx(w.querySelector(".tp-scroll"));
+        if (unit === "h") cur.h = idx; else cur.m = idx;
+      });
+      var hm = String(cur.h).padStart(2, "0") + ":" + String(cur.m).padStart(2, "0");
+      dlgClose();
+      try { syncDisplayToggles(); } catch (e) {}
+      try { onDone && onDone(hm); } catch (e) {}
+    }
+  });
 }
 function dfDarkNow(now) {
   var p = dfReadPrefs();
@@ -442,9 +589,10 @@ function syncDisplayToggles() {
   if (o) o.checked = p.dark === "on";
   var times = document.getElementById("dk-times");
   if (times) times.style.display = p.dark === "custom" ? "" : "none";
-  var f = document.getElementById("dk-from"), t = document.getElementById("dk-to");
-  if (f) f.value = p.darkFrom;
-  if (t) t.value = p.darkTo;
+  /* v2.1.33：胶囊按钮就地亮牌当前时段（滚轮选择器 dkTimePick 负责改值） */
+  var fv = document.getElementById("dk-from-val"), tv = document.getElementById("dk-to-val");
+  if (fv) fv.textContent = p.darkFrom;
+  if (tv) tv.textContent = p.darkTo;
   dfSyncDarkNote();
 }
 
@@ -821,18 +969,28 @@ function dfResetFontPrefs() {
   darkSwitch("sun", document.getElementById("toggle-dark-sun"));
   darkSwitch("custom", document.getElementById("toggle-dark-custom"));
   darkSwitch("on", document.getElementById("toggle-dark-on"));
-  var from = document.getElementById("dk-from"), to = document.getElementById("dk-to");
-  function saveTimes() {
-    if (from) store.set("uiDarkFrom", from.value || "19:00");
-    if (to) store.set("uiDarkTo", to.value || "07:00");
-    dfApplyDark(new Date());
-  }
-  if (from) from.addEventListener("change", saveTimes);
-  if (to) to.addEventListener("change", saveTimes);
+  /* v2.1.33 自定义时间选择：弃 <input type="time">（宽度溢出 + 原生选择器
+   * 丑）→ 胶囊按钮 + 液态玻璃滚轮选择器（dkTimePick）。 */
+  var fromBtn = document.getElementById("dk-from-btn"), toBtn = document.getElementById("dk-to-btn");
+  if (fromBtn) fromBtn.addEventListener("click", function () {
+    dkTimePick("深色开始时间", String(store.get("uiDarkFrom", "19:00") || "19:00"), function (hm) {
+      store.set("uiDarkFrom", hm);
+      dfApplyDark(new Date());
+    });
+  });
+  if (toBtn) toBtn.addEventListener("click", function () {
+    dkTimePick("深色结束时间", String(store.get("uiDarkTo", "07:00") || "07:00"), function (hm) {
+      store.set("uiDarkTo", hm);
+      dfApplyDark(new Date());
+    });
+  });
   /* v2.1.30 日出日落按用户实际位置：主动授权入口（dfRequestLocationFlow
    * 内含授权弹窗 → 轮询读取 → 缓存 + 立即重算 + 就地亮牌全链） */
   var locBtn = document.getElementById("dk-loc-btn");
   if (locBtn) locBtn.addEventListener("click", dfRequestLocationFlow);
+  /* v2.1.33 日出日落手动刷新（去了外地/数据存疑时一键重算） */
+  var sunRef = document.getElementById("dk-sun-refresh");
+  if (sunRef) sunRef.addEventListener("click", function () { dfSunRefreshFlow(sunRef); });
 })();
 /* 字体清单事件委托：分类折叠 / 下载 / 使用 / 删除 / 导入 */
 (function () {
@@ -3422,9 +3580,29 @@ function dlgFitToViewportRaf(wrap) {
  * 弹窗卡的 backdrop-filter 临时换实底）；焦点离开且无其他输入聚焦即移除。
  * 视口兜底：vv 高度显著小于布局视口（键盘在场但焦点事件丢失的奇异 ROM）
  * 同样挂类；键盘收起后由 vv 恢复事件摘除。 */
+/* ═══ v2.1.33 白底大 bug 根治（用户实锤「所有的按钮都有 bug，无论点击
+ * 哪一个按钮，都会导致 ui 显示退出液态玻璃的效果变成纯白底显示」）═══
+ * 病灶：kbAnyInputFocused 对任意 <input> 一律算「键盘在场」——而全 app
+ * 的开关是 input[type=checkbox]、滑杆是 input[type=range]：点开关/拖
+ * 滑杆（根本不弹键盘）也被挂 html.kb，v2.1.31 起 kb 实底背景带
+ * !important（#fdfefd 近纯白）→ 整个界面瞬间退出液态玻璃变纯白实底，
+ * 且 checkbox/range 点完保持焦点、不触发 focusout → 白底钉死不恢复。
+ * 修复：只认真正会拉起 IME 的文本类控件（text/search/tel/url/email/
+ * password/number + textarea + contenteditable）；checkbox/radio/range/
+ * button/select（弹原生选择器不弹键盘）一律不算。真实键盘场景由
+ * kbVvSqueezed 视口兜底双保险（键盘真弹起时 vv 收缩 >120px 仍会挂类）。 */
+var DF_KB_INPUT_TYPES = {
+  text: 1, search: 1, tel: 1, url: 1, email: 1, password: 1, number: 1
+};
 function kbAnyInputFocused() {
-  const a = document.activeElement;
-  return !!(a && a.closest && (a.closest("input,textarea,select,[contenteditable='']") || a.isContentEditable));
+  var a = document.activeElement;
+  if (!a) return false;
+  if (a.isContentEditable) return true;
+  var tag = a.tagName;
+  if (tag === "TEXTAREA") return true;
+  if (tag !== "INPUT") return false;
+  var ty = (a.getAttribute("type") || "text").toLowerCase();
+  return !!DF_KB_INPUT_TYPES[ty];
 }
 function kbSyncClass() {
   const on = kbAnyInputFocused();
@@ -5271,6 +5449,29 @@ function openUrl(u) {
   window.open(u, "_blank");
 }
 $("#link-repo").addEventListener("click", () => openUrl("https://github.com/xiaobaiba999/Skip-Ad"));
+/* v2.1.33 关于卡：Gitee 镜像链接 + 版本徽标 + 吉祥物戳一戳彩蛋
+ * （用户指令「交互丝滑灵动细节，以 logo 企业个性为导向」——披风小卫士
+ * 的弹跳回应 + 品牌口吻随机台词，纯 CSS 弹簧动画零开销）。 */
+(function () {
+  var gitee = document.getElementById("link-gitee");
+  if (gitee) gitee.addEventListener("click", () => openUrl("https://gitee.com/zhao-zhao-lu123/skid-ad"));
+  var ver = document.getElementById("about-ver");
+  if (ver) { try { ver.textContent = appVer() || "v?"; } catch (e) {} }
+  var m = document.getElementById("about-mascot");
+  if (m) m.addEventListener("click", function () {
+    m.classList.remove("poke");
+    void m.offsetWidth; /* 重启动画（同帧移除再加不重播的 WebView 语义兜底） */
+    m.classList.add("poke");
+    var lines = [
+      "披风一甩，广告退散！",
+      "卫士在岗，清爽常伴～",
+      "今天也在守护你的每一秒",
+      "叮——开屏已秒跳",
+      "小卫士飞过，弹窗不见啦"
+    ];
+    toast(lines[Math.floor(Math.random() * lines.length)]);
+  });
+})();
 
 /* v8.2.1：反馈入口已升底栏一级 Tab（首页/帮助/版本/反馈/我的）——
  * 我的页「意见反馈」行与反馈页「‹ 返回我的」返回键均已移除（一级页

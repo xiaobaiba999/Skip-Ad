@@ -277,10 +277,33 @@
         <div class="fb-result" id="upload-log-result"></div>
       </div>
 
-      <div class="card links-card">
-        <button class="link-row" id="link-repo">
-          <span>GitHub 仓库</span><span class="arrow">›</span>
-        </button>
+      <!-- v2.1.33 关于开屏卫士·品牌卡（用户指令「关于我们开屏卫士内的交互和设计，
+           以我们的这个logo企业自己的个性为主要导向」）：吉祥物披风小卫士做
+           品牌锚点——Android 绿 × 白 × 深墨绿三色体系（与 App 图标同源），
+           戳一戳彩蛋 + 静息漂浮，灵动不冗余；仓库链接并入本卡 -->
+      <div class="card about-card">
+        <div class="about-hero">
+          <button type="button" class="about-mascot" id="about-mascot" aria-label="戳一戳小卫士">
+            <img src="mascot-head.png" width="62" height="62" alt="开屏卫士吉祥物·披风小卫士" draggable="false">
+          </button>
+          <div class="about-id">
+            <div class="about-name">开屏卫士</div>
+            <div class="about-slogan">披风一甩，广告退散——守护你打开的每一秒清爽</div>
+          </div>
+        </div>
+        <div class="about-tags">
+          <span class="about-tag" id="about-ver">v?</span>
+          <span class="about-tag">GKD 无障碍引擎</span>
+          <span class="about-tag">数据仅存本机</span>
+        </div>
+        <div class="about-links">
+          <button class="link-row" id="link-repo">
+            <span>GitHub 仓库</span><span class="arrow">›</span>
+          </button>
+          <button class="link-row" id="link-gitee">
+            <span>Gitee 仓库（国内源）</span><span class="arrow">›</span>
+          </button>
+        </div>
       </div>
 
       <p class="foot-note">数据仅存本机 · 联网仅日志与更新 · 日志每 72 小时自动提交一次（也可手动上传）</p>
@@ -717,8 +740,12 @@
       <div class="card switch-card">
         <div class="switch-row">
           <div>
-            <span class="sw-name">日出日落模式</span>
-            <div class="sub-note" style="margin:2px 0 0">智能识别当地日出日落时间，<b class="hl">日落后自动变暗、日出后自动恢复</b>；按你的实际位置精算（未定位时按时区估算）<span id="dk-sun-note"></span></div>
+            <span class="sw-name">日出日落模式
+              <!-- v2.1.33 手动刷新（用户指令「授权位置之后可能会去别的地方」）：
+                   重读系统最新位置 + 重取气象源，就地亮牌新日出日落 -->
+              <button type="button" class="dk-sun-refresh" id="dk-sun-refresh" aria-label="刷新日出日落时间" title="刷新日出日落时间（去了别的地方后点这里）"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
+            </span>
+            <div class="sub-note" style="margin:2px 0 0">智能识别当地日出日落时间，<b class="hl">日落后自动变暗、日出后自动恢复</b>；每日自动按最新位置同步（去了外地可点刷新）<span id="dk-sun-note"></span></div>
           </div>
           <label class="switch sky"><input type="checkbox" id="toggle-dark-sun"><span class="slider"></span></label>
         </div>
@@ -735,11 +762,19 @@
           </div>
           <label class="switch"><input type="checkbox" id="toggle-dark-custom"><span class="slider"></span></label>
         </div>
+        <!-- v2.1.33 弃 <input type="time">（用户实锤「时间选择按钮超出界面宽度，
+             并且弹出的时间选择器也是原生的不太好看」）：原生控件宽度不受控
+             （WebView 内置 spinner/时钟图标强占位 → 窄屏溢出）+ 系统 Material
+             选择器与液态玻璃语言脱节 → 换胶囊按钮 + 液态玻璃滚轮选择器 -->
         <div class="dk-times" id="dk-times" style="display:none">
           <div class="dk-time-row">
-            <label class="dk-time">开始<input type="time" id="dk-from" value="19:00" aria-label="深色模式开始时间"></label>
+            <button type="button" class="dk-time-btn" id="dk-from-btn" aria-label="设置深色模式开始时间">
+              <span class="dk-time-cap">开始</span><span class="dk-time-val" id="dk-from-val">19:00</span>
+            </button>
             <span class="dk-arrow" aria-hidden="true">→</span>
-            <label class="dk-time">结束<input type="time" id="dk-to" value="07:00" aria-label="深色模式结束时间"></label>
+            <button type="button" class="dk-time-btn" id="dk-to-btn" aria-label="设置深色模式结束时间">
+              <span class="dk-time-cap">结束</span><span class="dk-time-val" id="dk-to-val">07:00</span>
+            </button>
           </div>
           <div class="sub-note" style="margin:6px 0 0">时段可跨夜：开始晚于结束 = 过午夜后到次日结束点恢复亮色</div>
         </div>
