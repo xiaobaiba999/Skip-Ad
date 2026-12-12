@@ -35,7 +35,7 @@ var fbInited = false;
 var fbSubmitting = false;
 var fbAppListDone = false;
 function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.1.33"; }
-function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "96300"; }
+function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "96400"; }
 
 /* ══════════ 吉祥物（v4.1.0 全新形象：白机器人小侠 + 绿披风跳跃） ══════════
  * 与启动器图标同源；state: on（跳跃浮动）/ off（灰度待命） */
@@ -1226,33 +1226,26 @@ injectSwitchFx();
  * 更新，不要嘟嘟拉拉一大串字显示在记录里」）：功能条目改为一句话短条目
  * （每条 ≤ 20 字）；详细证据与发布核验一律不入记录（在 docs/release-evidence-v816.md）。 */
 const CURRENT_RELEASE = {
-  version: "2.1.32",
-  versionCode: 96300,
-  date: "2026-12-10",
-  title: "官方签名修复版（v2.1.31 召回重发）",
-  /* v2.1.32：v2.1.31 因签名事故召回后重发（功能同 v2.1.31 全量保留）。
-   * 事故（永久记录）：v2.1.31 构建时 GKD_STORE_FILE 属性未注入 →
-   * GkdSigning 静默回退 debug keystore → APK 以 CN=Android Debug 签名
-   * 发布，versionName 还带脏树后缀 2.1.31-7b632e7 → 全体用户覆盖安装
-   * INSTALL_FAILED_UPDATE_INCOMPATIBLE(-7)。v8.1.8 同型事故第 2 次
-   * 复发，本次三层根治：
-   * ① gkd-android 构建期签名铁闸（release 变体 storeFile 必须指向
-   *   android-app/keystore/adshield.keystore，否则 GradleException）；
-   * ② scripts/release-build.sh 唯一发布构建入口（四闸：干净树 /
-   *   精确tag / GKD_* 注入 / 产物证书+无后缀+versionCode 递增验证）；
-   * ③ 构建后官方证书基线比对（SHA-256
-   *   05ada6e3f7a4fc6bf77449611c24f51e1ef4caa0a91a5cdd02c4d877738e6f79）。
-   * 功能面（v2.1.31 内容原样）：反馈回复双根因修复 + 订阅规则看本机 +
-   * 弹窗提亮 + 键盘掉帧二次根治 + 拍屏自动关 30s。 */
+  version: "2.1.33",
+  versionCode: 96400,
+  date: "2026-12-12",
+  title: "白底根治 + 交互丝滑大修版",
+  /* v2.1.33：两大用户实锤 bug 根治 + 全局交互质感升级。
+   * 白底大 bug（#2621 等多设备实锤）：kbAnyInputFocused 误把开关/滑杆
+   * 当键盘在场 → html.kb 实底 !important 钉死 → 任何按钮点击后液态玻璃
+   * 退化为纯白。根治：只认真正拉起 IME 的文本类控件。
+   * 字体缺角（#2622）：订阅规则展开行继承 14px 圆角裁切，首字左上角
+   * 被切——列表行语义下圆角归零 + 内衬加深双保险。
+   * 交互丝滑包：卡片 stagger 进场/展开渐现/toast 上滑/滚动条统一。 */
   features: [
-    "修复 v2.1.31 覆盖安装失败（签名事故）",
-    "反馈回复页刷新修复，App 内即时看到答复",
-    "订阅规则默认只看本机已装应用",
-    "弹窗提亮 + 键盘掉帧二次根治",
-    "拍屏自动关闸 60 秒收紧到 30 秒",
+    "按钮点击后白底根治，液态玻璃全程在场",
+    "订阅规则展开首字缺角修复（#2622）",
+    "液态玻璃滚轮时间选择器（弃原生）",
+    "日出日落手动刷新 + 每日自动同步",
+    "交互丝滑包：卡片/展开/toast/滚动条",
   ],
-  summary: "v2.1.32：v2.1.31 召回重发版（功能全量保留）。v2.1.31 因构建签名事故召回（APK 误用 debug 签名，覆盖安装失败 -7）——本版以官方证书重新构建，构建链加三层硬闸根治（签名铁闸/唯一发布入口/证书基线比对），永久防复发。功能：①反馈回复页刷新双根因修复（App 内即时看到答复）；②订阅规则默认只看本机已装应用；③弹窗灰白混杂根治；④键盘掉帧二次根治；⑤拍屏自动关 60s→30s。**已装 v2.1.30 直接覆盖安装；误装过 v2.1.31 的用户需先卸载再装本版（v2.1.31 无法覆盖任何版本）**",
-  notes: "v2.1.32 双面：【签名事故根治】gkd-android afterEvaluate 签名铁闸（GKD_STORE_FILE 缺失不再静默回退 debug——release 变体 storeFile 必须等于 android-app/keystore/adshield.keystore）+ scripts/release-build.sh 四闸唯一发布入口（干净树/精确tag消后缀/GKD_*四属性注入/apksigner 证书 SHA-256==05ada6e3... 官方基线 + versionName 无 -hash 后缀 + versionCode>dist 历史）；【功能（v2.1.31 内容原样）】extras 数据面同步 + netCall 20s 超时兜底；subsAppListJson installedOnly；弹窗三版本 .88→.96；html.kb 纳入 .card；VolumeCaptureFlow 30s",
+  summary: "v2.1.33：①白底大 bug 根治——任何按钮点击后不再退出液态玻璃变纯白（#2621）；②订阅规则展开时首字左上角缺角根治（#2622）；③自定义时间弃用原生选择器，换液态玻璃双列滚轮（宽度溢出一并修复）；④深色模式日出日落新增手动刷新钮 + 每日自动同步位置；⑤图标一加平板黑边修复（#2519）；⑥全局交互丝滑包（页面卡片依次进场/展开渐现/toast 上滑/滚动条统一）；⑦我的页彩蛋模块按用户指令移除（仓库链接保留）",
+  notes: "v2.1.33 双面：【白底根治】kbAnyInputFocused 只认文本类控件（checkbox/range 不再误判拉起 html.kb）；【#2622】.sa-groups .cr-item 圆角裁切归零 + padding 9px 双保险；【交互】cardIn stagger/saUnfold/toast transform/全局 ::-webkit-scrollbar；【彩蛋移除】about-card 品牌卡下架，links-card 轻量链接保留",
 };
 
 
@@ -5451,28 +5444,11 @@ function openUrl(u) {
   window.open(u, "_blank");
 }
 $("#link-repo").addEventListener("click", () => openUrl("https://github.com/xiaobaiba999/Skip-Ad"));
-/* v2.1.33 关于卡：Gitee 镜像链接 + 版本徽标 + 吉祥物戳一戳彩蛋
- * （用户指令「交互丝滑灵动细节，以 logo 企业个性为导向」——披风小卫士
- * 的弹跳回应 + 品牌口吻随机台词，纯 CSS 弹簧动画零开销）。 */
+/* v2.1.33 关于品牌彩蛋卡（吉祥物戳一戳/静息漂浮/版本徽标）已按用户指令
+ * 移除（2026-12-12）——仓库链接回归轻量链接卡，绑定保留： */
 (function () {
   var gitee = document.getElementById("link-gitee");
   if (gitee) gitee.addEventListener("click", () => openUrl("https://gitee.com/zhao-zhao-lu123/skid-ad"));
-  var ver = document.getElementById("about-ver");
-  if (ver) { try { ver.textContent = appVer() || "v?"; } catch (e) {} }
-  var m = document.getElementById("about-mascot");
-  if (m) m.addEventListener("click", function () {
-    m.classList.remove("poke");
-    void m.offsetWidth; /* 重启动画（同帧移除再加不重播的 WebView 语义兜底） */
-    m.classList.add("poke");
-    var lines = [
-      "披风一甩，广告退散！",
-      "卫士在岗，清爽常伴～",
-      "今天也在守护你的每一秒",
-      "叮——开屏已秒跳",
-      "小卫士飞过，弹窗不见啦"
-    ];
-    toast(lines[Math.floor(Math.random() * lines.length)]);
-  });
 })();
 
 /* v8.2.1：反馈入口已升底栏一级 Tab（首页/帮助/版本/反馈/我的）——
@@ -5493,16 +5469,20 @@ function toast(msg) {
   if (!t) {
     t = document.createElement("div");
     t.id = "app-toast";
-    t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0f5c45;color:#fff;padding:9px 20px;border-radius:999px;font-size:13.5px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none;max-width:80vw;box-shadow:0 4px 14px rgba(6,60,42,.28);";
+    /* v2.1.33 交互丝滑：toast 进场加轻微上滑（transform 过渡与 opacity
+     * 同帧，合成层动画零重排）；底部 96px 与底栏安全距离不变。 */
+    t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:#0f5c45;color:#fff;padding:9px 20px;border-radius:999px;font-size:13.5px;z-index:99;opacity:0;transition:opacity .2s, transform .26s cubic-bezier(.3,1.25,.5,1);pointer-events:none;max-width:80vw;box-shadow:0 4px 14px rgba(6,60,42,.28);";
     document.body.appendChild(t);
   }
   /* v8.0.9：新一轮 toast 复用节点前撤销上轮待执行的移除（防复用中被移除） */
   if (toastRemoveTimer) { clearTimeout(toastRemoveTimer); toastRemoveTimer = null; }
   t.textContent = msg;
   t.style.opacity = "1";
+  t.style.transform = "translateX(-50%) translateY(0)";
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     t.style.opacity = "0";
+    t.style.transform = "translateX(-50%) translateY(6px)";
     /* v8.0.9：淡出动画（.2s transition）结束后移除节点——防 toast 节点
      * 永久滞留 DOM 叠加（旧悬浮层残影源之一）；260ms > 200ms 动画 + 调度余量 */
     toastRemoveTimer = setTimeout(() => {

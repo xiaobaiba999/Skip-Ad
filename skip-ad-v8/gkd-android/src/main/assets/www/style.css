@@ -121,6 +121,25 @@ body {
 .page.active { display: block; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
+/* ───────── v2.1.33 页面卡片轻量 stagger 进场（交互丝滑包）─────────
+ * 页切换时卡片依次 40ms 递进渐现（Material 3 entering 容器变换思想：
+ * stagger ≤ 5 张、总时长 ≤ 340ms，只动 opacity/transform 合成层，
+ * WebView 低端机零掉帧；prefers-reduced-motion 全禁）。 */
+.page.active > .card { animation: cardIn .26s ease-out backwards; }
+.page.active > .card:nth-child(1) { animation-delay: 0ms; }
+.page.active > .card:nth-child(2) { animation-delay: 40ms; }
+.page.active > .card:nth-child(3) { animation-delay: 80ms; }
+.page.active > .card:nth-child(4) { animation-delay: 120ms; }
+.page.active > .card:nth-child(5) { animation-delay: 160ms; }
+.page.active > .card:nth-child(n+6) { animation-delay: 200ms; }
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page.active > .card { animation: none; }
+}
+
 .card {
   /* v2.1.15 毛玻璃卡片：半透明白 + backdrop-filter 模糊（.glass-bg 光斑
    * 在卡后透出层次）；不支持 backdrop-filter 的老 WebView 由文件尾
@@ -663,6 +682,16 @@ html[data-theme="dark"] .fb-pick-item .fp-dot { border-color: #3a4a40; }
 .log-box::-webkit-scrollbar-thumb { background: #c8dccf; border-radius: 2px; }
 .log-box .empty { text-align: center; padding: 20px 0; }
 
+/* ───────── v2.1.33 全局滚动条统一（交互丝滑包）─────────
+ * 与 .log-box/.wl-list 内滚动条同源的 4px 圆角细滚动条，全局（window
+ * 主滚动）统一视觉；深色模式同步。Android WebView 各版本默认滚动条
+ * 粗细不一，统一后品牌一致。 */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c8dccf; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #a9c9b5; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #2c3b33; }
+
 .links-card { padding: 4px 16px; }
 .link-row {
   display: flex;
@@ -677,57 +706,17 @@ html[data-theme="dark"] .fb-pick-item .fp-dot { border-color: #3a4a40; }
   color: var(--ink);
   padding: 14px 0;
   cursor: pointer;
+  /* v2.1.33 交互统一：行按压态（与 .feat-row 同源的微缩反馈，触觉层次） */
+  transition: opacity .12s ease;
 }
+.link-row:active { opacity: .55; }
 .link-row + .link-row { border-top: 1px solid var(--line); }
 .arrow { color: #a9bcb0; font-size: 18px; }
 
 .foot-note { text-align: center; font-size: 12px; color: #93a89b; padding: 8px 0 12px; }
 
-/* ───────── v2.1.33 关于开屏卫士·品牌卡（吉祥物个性导向）─────────
- * 品牌三色：Android 绿 #3DDC84 / 白 / 深墨绿 #123B2E（VLM 比对吉祥物
- * 官方底色）——hero 渐变绿晕打底，静息漂浮 + 戳一戳弹簧彩蛋，
- * 交互丝滑灵动、零冗余。 */
-.about-card { padding-bottom: 8px; }
-.about-hero {
-  display: flex; align-items: center; gap: 14px;
-  padding: 6px 4px 12px 2px;
-  background: linear-gradient(135deg, rgba(61, 220, 132, .16) 0%, rgba(43, 182, 115, .06) 55%, transparent 100%);
-  border-radius: 14px;
-}
-.about-mascot {
-  flex: none; width: 62px; height: 62px; padding: 0;
-  border: none; background: none; cursor: pointer;
-  animation: float 2.6s ease-in-out infinite;
-}
-.about-mascot img { display: block; filter: drop-shadow(0 6px 12px rgba(18, 59, 46, .18)); }
-.about-mascot.poke { animation: about-poke .62s cubic-bezier(.34, 1.56, .64, 1); }
-@keyframes about-poke {
-  0% { transform: scale(1) rotate(0deg); }
-  30% { transform: scale(1.16) rotate(-7deg); }
-  55% { transform: scale(.93) rotate(5deg); }
-  75% { transform: scale(1.06) rotate(-2deg); }
-  100% { transform: scale(1) rotate(0deg); }
-}
-.about-name { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: .5px; }
-.about-slogan { font-size: 12px; color: var(--sub); margin-top: 4px; line-height: 1.55; }
-.about-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 2px; }
-.about-tag {
-  font-size: 11px; font-weight: 700; color: #1e8e5f;
-  background: rgba(61, 220, 132, .13);
-  border: 1px solid rgba(43, 182, 115, .24);
-  padding: 3px 10px; border-radius: 999px;
-  transition: transform .18s cubic-bezier(.34, 1.56, .64, 1);
-}
-.about-tag:active { transform: scale(.92); }
-.about-links { margin-top: 10px; border-top: 1px solid var(--line); }
-html[data-theme="dark"] .about-hero {
-  background: linear-gradient(135deg, rgba(52, 211, 153, .13) 0%, rgba(34, 130, 90, .07) 55%, transparent 100%);
-}
-html[data-theme="dark"] .about-tag {
-  color: #5ce0a4;
-  background: rgba(52, 211, 153, .1);
-  border-color: rgba(52, 211, 153, .22);
-}
+/* v2.1.33 品牌彩蛋卡（about-hero/about-mascot 戳一戳/about-tag 等）已按
+   用户指令移除（2026-12-12）——仓库链接回归 .links-card 轻量样式。 */
 
 /* ───────── 进度条 ───────── */
 .progress-wrap { margin-top: 10px; }
@@ -1058,9 +1047,28 @@ html[data-theme="dark"] .tab-unread { box-shadow: 0 0 0 2px rgba(18, 27, 22, .95
 .sa-groups {
   border-top: 1px dashed rgba(16, 185, 129, 0.18);
   background: #FAFCFB;
-  padding: 6px 10px 10px;
+  /* v2.1.33（#2622 双保险）：顶边 6px→9px——外层 .sa-app 的 12px 圆角
+     裁切弧在首行首字附近最深处可探入 ~2px，加内衬彻底隔离裁切带。 */
+  padding: 9px 10px 10px;
+  /* v2.1.33 交互丝滑（Material 3 展开容器规范）：展开区渐现下滑进场
+     （0.2s ease-out，opacity+transform 纯合成层动画零重排；收起瞬时
+     ——折叠列表快速收起是常态，避免高度动画在长列表上掉帧）。 */
+  animation: saUnfold .2s ease-out;
 }
-.sa-groups .cr-item { border-bottom: 1px solid rgba(16, 185, 129, 0.07); }
+@keyframes saUnfold {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sa-groups { animation: none; } }
+/* v2.1.33（#2622 实锤「订阅规则分类展开时第一个字左上角缺角」）：展开的
+   规则组行是无卡片背景的列表行（border-bottom 分隔、无滑动删除位、无
+   padding 内衬）——继承 .cr-item 的 14px 圆角 + overflow hidden 裁切会把
+   贴边的组名首字左上角切掉一角。列表行语义下圆角裁切无意义，就地归零。 */
+.sa-groups .cr-item {
+  border-radius: 0;
+  overflow: visible;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.07);
+}
 .sa-groups .cr-item:last-child { border-bottom: none; }
 /* v2.1.30 触摸优化（特权服务）行样式随模块整体下架（用户指令取消） */
 /* ══════════ v5.2.0 保活体检（issue#56：防清理后台/覆盖安装吊销无障碍）══════════ */

@@ -277,33 +277,16 @@
         <div class="fb-result" id="upload-log-result"></div>
       </div>
 
-      <!-- v2.1.33 关于开屏卫士·品牌卡（用户指令「关于我们开屏卫士内的交互和设计，
-           以我们的这个logo企业自己的个性为主要导向」）：吉祥物披风小卫士做
-           品牌锚点——Android 绿 × 白 × 深墨绿三色体系（与 App 图标同源），
-           戳一戳彩蛋 + 静息漂浮，灵动不冗余；仓库链接并入本卡 -->
-      <div class="card about-card">
-        <div class="about-hero">
-          <button type="button" class="about-mascot" id="about-mascot" aria-label="戳一戳小卫士">
-            <img src="mascot-head.png" width="62" height="62" alt="开屏卫士吉祥物·披风小卫士" draggable="false">
-          </button>
-          <div class="about-id">
-            <div class="about-name">开屏卫士</div>
-            <div class="about-slogan">披风一甩，广告退散——守护你打开的每一秒清爽</div>
-          </div>
-        </div>
-        <div class="about-tags">
-          <span class="about-tag" id="about-ver">v?</span>
-          <span class="about-tag">GKD 无障碍引擎</span>
-          <span class="about-tag">数据仅存本机</span>
-        </div>
-        <div class="about-links">
-          <button class="link-row" id="link-repo">
-            <span>GitHub 仓库</span><span class="arrow">›</span>
-          </button>
-          <button class="link-row" id="link-gitee">
-            <span>Gitee 仓库（国内源）</span><span class="arrow">›</span>
-          </button>
-        </div>
+      <!-- v2.1.33 品牌彩蛋卡（吉祥物戳一戳等装饰模块）已按用户指令移除
+           （2026-12-12「把33测试版本我的模块最底下那个彩蛋模块去掉」）——
+           仓库链接保留实用价值，回归轻量链接卡（.links-card 历史样式复用） -->
+      <div class="card links-card">
+        <button class="link-row" id="link-repo">
+          <span>GitHub 仓库</span><span class="arrow">›</span>
+        </button>
+        <button class="link-row" id="link-gitee">
+          <span>Gitee 仓库（国内源）</span><span class="arrow">›</span>
+        </button>
       </div>
 
       <p class="foot-note">数据仅存本机 · 联网仅日志与更新 · 日志每 72 小时自动提交一次（也可手动上传）</p>
