@@ -46,11 +46,22 @@ BUILD SUCCESSFUL in 6m 15s
 - CHANGELOG：v2.1.33 节置顶
 - Release 正文：versionCode: 96400 行首元数据行 ✓
 
-## 四、发布后核验（六通道抽检）
+## 四、发布后核验（六通道抽检，2026-12-12T12:00Z）
 
-（发布后回填）
+| 通道 | 结果 |
+| --- | --- |
+| GitHub Release 主源（API digest 核验） | ✓ digest=sha256:43790447… · 3768192 bytes · releases/latest=v2.1.33 |
+| Gitee raw @cdn | ✓ 3768192 bytes SHA 一致 |
+| gh-proxy.com | ✓ 3768192 bytes SHA 一致（转发官方 Release 字节 = 主源等价核验） |
+| ghfast.top | ✓ 3768192 bytes SHA 一致 |
+| gh.ddlc.top | 高峰 429 限流（已知形态，客户端停滞闸/记分卡结构性免疫；上版同源记录） |
+| gcore.jsdelivr @cdn | ✓ 3768192 bytes SHA 一致 |
+| cdn.jsdelivr @cdn | ✓ 3768192 bytes SHA 一致 |
+| jsDelivr @tag 清单链（客户端探测链） | ✓ v2.1.33/96400 |
 
-## 五、反馈答复（CLAUDE.md §六.9 纪律）
+沙箱到 GitHub 直连超时（git push 同形态，环境性）——主源字节正确性由 ①asset 上传 digest match=true ②GitHub API digest 复核 ③gh-proxy/ghfast 代理转发字节 SHA 一致 三重闭环。
 
-- #2621（液态玻璃失效/白底）：根因 + 修复说明 + 获取方式——本版修复发布后答复
-- #2622（订阅规则展开首字缺角）：三层修复说明——本版修复发布后答复
+## 五、反馈答复（CLAUDE.md §六.9 纪律，2026-12-12 完成）
+
+- ✓ #2621（液态玻璃失效/白底）：根因（kbAnyInputFocused 误判非文本控件）+ 修复说明 + v2.1.33 升级指引——已答复（HTTP 201）
+- ✓ #2622（订阅规则展开首字缺角）：根因（列表行继承 14px 圆角裁切）+ 三层修复说明 + v2.1.33 升级指引——已答复（HTTP 201）
