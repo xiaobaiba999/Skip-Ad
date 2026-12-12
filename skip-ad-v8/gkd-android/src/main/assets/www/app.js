@@ -470,8 +470,10 @@ function dkTimePick(title, curVal, onDone) {
       });
       var hm = String(cur.h).padStart(2, "0") + ":" + String(cur.m).padStart(2, "0");
       dlgClose();
-      try { syncDisplayToggles(); } catch (e) {}
+      /* 顺序：先 onDone（写 kv）再 syncDisplayToggles（读 kv 回显）——
+       * 反序会读到旧值，胶囊就地亮牌不更新（E2E 实锤）。 */
       try { onDone && onDone(hm); } catch (e) {}
+      try { syncDisplayToggles(); } catch (e) {}
     }
   });
 }
@@ -5481,10 +5483,16 @@ $("#link-repo").addEventListener("click", () => openUrl("https://github.com/xiao
 let toastTimer = null;
 let toastRemoveTimer = null;
 function toast(msg) {
-  let t = $("#toast");
+  /* v2.1.33 命名冲突根治（E2E 实锤）：元素 id 曾用 "toast"——与全局函数
+   * toast 同名，部分 Chromium 内核的 window 命名元素绑定会顶替函数
+   * （自身可写不可配置的自有属性被换值成 detached div → 此后所有
+   * toast(...) 调用抛「toast is not a function」，凡在 change 链里调
+   * toast 的开关/按钮全部「点了没反应」——「字体页按钮无反应」等偶发
+   * 反馈的潜在根源）。元素 id 改 app-toast，冲突面从根上消除。 */
+  let t = $("#app-toast");
   if (!t) {
     t = document.createElement("div");
-    t.id = "toast";
+    t.id = "app-toast";
     t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0f5c45;color:#fff;padding:9px 20px;border-radius:999px;font-size:13.5px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none;max-width:80vw;box-shadow:0 4px 14px rgba(6,60,42,.28);";
     document.body.appendChild(t);
   }
