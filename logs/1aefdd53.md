@@ -1,8 +1,9 @@
-<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"1aefdd53","model":"vivo V2445A","android":"15","sdk":35,"ver":"2.1.33","code":96400,"ch":"72小时自动","at":"2026-12-12T14:39:19Z"} -->
+<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"1aefdd53","model":"vivo V2445A","android":"15","sdk":35,"ver":"2.1.33","code":96400,"ch":"72小时自动","at":"2026-12-15T14:48:17Z"} -->
 
-## 0. 批次历史（本设备上传事务日志，最近 1 次）
+## 0. 批次历史（本设备上传事务日志，最近 2 次）
 | 时间 | 版本 | 动作 | 确认消失 | 未命中 | 失败 |
 |---|---|---|---|---|---|
+| 2026-12-15 22:48 | v2.1.33 | 0 | 0 | 118 | 0 |
 | 2026-12-12 22:39 | v2.1.33 | 6 | 4 | 1 | 0 |
 
 ## 1. 基本环境
@@ -11,163 +12,95 @@
 - 上传设备号: 1aefdd53（安装内稳定随机标识，用于日志归并关联，非硬件标识）
 - 引擎状态: 无障碍服务运行中
 - 上传时前台应用: 
-- 进程本次启动: 无障碍事件 601 · 规则扫描 103 · 拦截总数(累计) 9
+- 进程本次启动: 无障碍事件 86911 · 规则扫描 52375 · 拦截总数(累计) 176
 - 上传通道: 72小时自动
-- 能耗估算: 206 µWh（事件 601×0.22 + 扫描 103×0.72，系数估算非实测）
+- 能耗估算: 56830 µWh（事件 86911×0.22 + 扫描 52375×0.72，系数估算非实测）
 
 ## 2. 最新触发记录（最多 30 条）
-- [12-12 22:10:42] ⚡ 执行动作（美化引擎Pro · 开屏广告-全局 · 规则）：clickCenter · 成功 {"kind":"action_performed","message":"⚡ 执行动作（美化引擎Pro · 开屏广告-全局 · 规则）：clickCenter · 成功","actionType":"clickCenter","result":true,"durationMs":109,"subsId":667,"s… · 🔁点击后广告疑似仍在
-- [12-12 22:10:21] ⚡ 执行动作（酷狗概念版 · 评价提示 · 规则）：clickNode · 成功 {"kind":"action_performed","message":"⚡ 执行动作（酷狗概念版 · 评价提示 · 规则）：clickNode · 成功","actionType":"clickNode","result":true,"durationMs":34,"subsId":667,"subsVersion… · ✅已确认广告消失
-- [12-12 22:10:20] ⚡ 执行动作（酷狗概念版 · 更新提示 · 规则）：clickNode · 成功 {"kind":"action_performed","message":"⚡ 执行动作（酷狗概念版 · 更新提示 · 规则）：clickNode · 成功","actionType":"clickNode","result":true,"durationMs":28,"subsId":667,"subsVersion… · 🔁点击后广告疑似仍在
-- [12-12 22:10:19] ⚡ 执行动作（酷狗概念版 · 分段广告-评论区广告 · 规则）：clickNode · 成功 {"kind":"action_performed","message":"⚡ 执行动作（酷狗概念版 · 分段广告-评论区广告 · 规则）：clickNode · 成功","actionType":"clickNode","result":true,"durationMs":71,"subsId":667,"subsV… · ❔结果未确认
-- [12-12 22:10:18] ⚡ 执行动作（酷狗概念版 · 分段广告-评论区广告 · 规则）：clickNode · 成功 {"kind":"action_performed","message":"⚡ 执行动作（酷狗概念版 · 分段广告-评论区广告 · 规则）：clickNode · 成功","actionType":"clickNode","result":true,"durationMs":140,"subsId":667,"subs… · ✅已确认广告消失
-- [12-12 22:10:14] ⚡ 执行动作（酷狗概念版 · 开屏广告 · 规则）：clickCenter · 成功 {"kind":"action_performed","message":"⚡ 执行动作（酷狗概念版 · 开屏广告 · 规则）：clickCenter · 成功","actionType":"clickCenter","result":true,"durationMs":116,"subsId":667,"subsVe… · ✅已确认广告消失
-- [12-10 17:54:03] 软件包安装程序(com.android.packageinstaller) · 订阅#667 · 组[通知提示-公告弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-10 17:54:03] 软件包安装程序(com.android.packageinstaller) · 订阅#667 · 组[评价提示] · 规则0 · 结果未记录(旧版数据)
-- [12-10 17:52:47] 迅雷(com.xunlei.downloadprovider) · 订阅#667 · 组[开屏广告] · 规则1 · 结果未记录(旧版数据)
+- [12-15 21:39:51] QQ(com.tencent.mobileqq) · 订阅#667 · 组[功能类-自动展开回答] · 规则0 · 结果未记录(旧版数据)
+- [12-15 21:39:40] QQ(com.tencent.mobileqq) · 订阅#667 · 组[功能类-自动展开回答] · 规则0 · 结果未记录(旧版数据)
+- [12-15 21:39:33] QQ(com.tencent.mobileqq) · 订阅#667 · 组[功能类-热榜页自动点击[展开更多]] · 规则0 · 结果未记录(旧版数据)
+- [12-15 12:45:50] 美化引擎Pro(org.wzresearch.nativeui) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 23:32:29] 酷狗概念版(com.kugou.android.lite) · 订阅#667 · 组[分段广告-帖子详情页、搜索页信息流广告] · 规则1 · 结果未记录(旧版数据)
+- [12-14 23:32:28] 酷狗概念版(com.kugou.android.lite) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则1 · 结果未记录(旧版数据)
+- [12-14 23:32:28] 酷狗概念版(com.kugou.android.lite) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-14 23:32:28] 酷狗概念版(com.kugou.android.lite) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则1 · 结果未记录(旧版数据)
+- [12-14 23:32:27] 酷狗概念版(com.kugou.android.lite) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-14 23:32:27] 酷狗概念版(com.kugou.android.lite) · 订阅#667 · 组[分段广告-帖子详情页、搜索页信息流广告] · 规则2 · 结果未记录(旧版数据)
+- [12-14 23:32:26] 酷狗概念版(com.kugou.android.lite) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-14 23:32:15] 酷狗概念版(com.kugou.android.lite) · 订阅#667 · 组[开屏广告] · 规则0 · 结果未记录(旧版数据)
+- [12-14 22:55:27] 美化引擎Pro(org.wzresearch.nativeui) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 22:54:29] 美化引擎Pro(org.wzresearch.nativeui) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 21:15:12] 微信(com.tencent.mm) · 订阅#667 · 组[局部广告-直播悬浮窗] · 规则1 · 结果未记录(旧版数据)
+- [12-14 18:56:29] 微信(com.tencent.mm) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则1 · 结果未记录(旧版数据)
+- [12-14 18:01:11] QQ(com.tencent.mobileqq) · 订阅#667 · 组[功能类-[保存]图片帖子] · 规则0 · 结果未记录(旧版数据)
+- [12-14 17:59:06] QQ(com.tencent.mobileqq) · 订阅#667 · 组[功能类-[保存]图片帖子] · 规则0 · 结果未记录(旧版数据)
+- [12-14 17:58:29] QQ(com.tencent.mobileqq) · 订阅#667 · 组[功能类-[保存]图片帖子] · 规则0 · 结果未记录(旧版数据)
+- [12-14 17:53:40] QQ(com.tencent.mobileqq) · 订阅#667 · 组[功能类-[保存]图片帖子] · 规则0 · 结果未记录(旧版数据)
+- [12-14 17:51:12] UC浏览器(com.UCMobile) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 17:43:36] QQ(com.tencent.mobileqq) · 订阅#667 · 组[通知提示-公告弹窗] · 规则4 · 结果未记录(旧版数据)
+- [12-14 17:43:29] QQ(com.tencent.mobileqq) · 订阅#667 · 组[功能类-网络错误自动重试] · 规则0 · 结果未记录(旧版数据)
+- [12-14 17:42:42] QQ(com.tencent.mobileqq) · 订阅#667 · 组[功能类-网络错误自动重试] · 规则0 · 结果未记录(旧版数据)
+- [12-14 17:40:09] QQ(com.tencent.mobileqq) · 订阅#667 · 组[功能类-[保存]图片帖子] · 规则0 · 结果未记录(旧版数据)
+- [12-14 17:22:06] 微信(com.tencent.mm) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则1 · 结果未记录(旧版数据)
+- [12-14 17:22:00] 微信(com.tencent.mm) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则2 · 结果未记录(旧版数据)
+- [12-14 17:21:25] 微信(com.tencent.mm) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则1 · 结果未记录(旧版数据)
+- [12-14 17:21:11] 微信(com.tencent.mm) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则1 · 结果未记录(旧版数据)
+- [12-14 12:08:54] 美化引擎Pro(org.wzresearch.nativeui) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
 
 ## 3. 详细执行记录（引擎日志最近 120 条，时间正序；表内保留最近 1200 条）
-- [12-12 10:08:33]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 10:10:19]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 10:12:28]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 10:18:55]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 10:28:57]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 10:38:58]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 10:48:54]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 10:56:05]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 10:56:31]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:06:36]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:16:36]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:26:06]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:34:19]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:34:29]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:35:40]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:35:57]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:38:32]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:41:15]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:41:41]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:46:49]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:49:19]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:52:59]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:53:18]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:55:34]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 11:58:33]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 12:08:08]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 12:18:10]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 12:43:28]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 12:45:43]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 12:50:10]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 12:51:50]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 12:52:05]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 12:52:55]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 12:55:58]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 12:59:33]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 13:01:44]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 13:09:32]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 13:09:50]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 13:16:55]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 13:26:58]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 13:30:50]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 13:31:02]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 13:52:40]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:01:06]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:02:31]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:12:37]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:25:40]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:44:59]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:45:21]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:45:46]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:49:56]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:53:02]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:54:07]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:54:15]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:54:34]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:54:42]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:55:12]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:55:32]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:55:51]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:56:06]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:57:49]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:59:11]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 14:59:53]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:00:57]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:02:15]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:08:02]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:17:58]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:27:00]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:30:12]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:32:17]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:39:53]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:40:12]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:43:16]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:45:28]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:45:59]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:48:22]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:56:04]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 15:58:32]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 16:03:01]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 16:14:42]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 16:19:16]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 16:20:08]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 16:22:56]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 16:44:54]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 16:50:05]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 16:52:54]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 17:02:07]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 17:37:06]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 17:40:41]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 17:42:47]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 17:43:55]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 17:53:06]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 17:55:27]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 17:59:00]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 22:07:45]ℹ️ 🔔 发现新版本 v2.1.33（顶部横幅已提示，下载见「版本」页）
-- [12-12 22:09:20]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-12 22:09:38]ℹ️ 🔌 无障碍服务已连接（SelectToSpeakService）· 引擎开始监听 
-- [12-12 22:09:48]ℹ️ 🧭 应用暂无规则（com.vivo.systemuiplugin）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 22:10:12]ℹ️ 🧱 规则未参与评估（com.kugou.android.lite）：当前页面(SplashActivity)不适用规则 20 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":20}
-- [12-12 22:10:14]ℹ️ ⚡ 执行动作（酷狗概念版 · 开屏广告 · 规则）：clickCenter · 成功 {"kind":"action_performed","message":"⚡ 执行动作（酷狗概念版 · 开屏广告 · 规则）：clickCenter · 成功","actionType":"clickCenter","result":true,"durationMs":116,"subsId":667,"subsVe…
-- [12-12 22:10:18]ℹ️ ⚡ 执行动作（酷狗概念版 · 分段广告-评论区广告 · 规则）：clickNode · 成功 {"kind":"action_performed","message":"⚡ 执行动作（酷狗概念版 · 分段广告-评论区广告 · 规则）：clickNode · 成功","actionType":"clickNode","result":true,"durationMs":140,"subsId":667,"subs…
-- [12-12 22:10:19]ℹ️ ⚡ 执行动作（酷狗概念版 · 分段广告-评论区广告 · 规则）：clickNode · 成功 {"kind":"action_performed","message":"⚡ 执行动作（酷狗概念版 · 分段广告-评论区广告 · 规则）：clickNode · 成功","actionType":"clickNode","result":true,"durationMs":71,"subsId":667,"subsV…
-- [12-12 22:10:20]ℹ️ ⚡ 执行动作（酷狗概念版 · 更新提示 · 规则）：clickNode · 成功 {"kind":"action_performed","message":"⚡ 执行动作（酷狗概念版 · 更新提示 · 规则）：clickNode · 成功","actionType":"clickNode","result":true,"durationMs":28,"subsId":667,"subsVersion…
-- [12-12 22:10:21]ℹ️ ⚡ 执行动作（酷狗概念版 · 评价提示 · 规则）：clickNode · 成功 {"kind":"action_performed","message":"⚡ 执行动作（酷狗概念版 · 评价提示 · 规则）：clickNode · 成功","actionType":"clickNode","result":true,"durationMs":34,"subsId":667,"subsVersion…
-- [12-12 22:10:21]⚠️ 🔁 点击后广告疑似仍在（com.kugou.android.lite · 更新提示 · 规则）：成功点击后 1s 内规则仍持续命中评估 3 轮 · E4-5wbbg ——可能点击未生效或广告未关闭，上传日志可帮我们修正规则
-- [12-12 22:10:22]ℹ️ ✅ 跳过结果确认（com.kugou.android.lite · 开屏广告 · 规则）：目标消失+页面切换 · 8107ms 内取得证据 · E1-5w6rc {"eventId":"E1-5w6rc","appId":"com.kugou.android.lite","activityId":"com.kugou.android.app.splash.adcontainer.AdContainerActivity","groupName":"开屏广告","ruleName"…
-- [12-12 22:10:26]ℹ️ ✅ 跳过结果确认（com.kugou.android.lite · 分段广告-评论区广告 · 规则）：目标消失(同页规则不再命中) · 8196ms 内取得证据 · E2-5w9s5 {"eventId":"E2-5w9s5","appId":"com.kugou.android.lite","activityId":"com.kugou.android.app.MediaActivity","groupName":"分段广告-评论区广告","ruleName":"","evidence":"目标消…
-- [12-12 22:10:27]ℹ️ ❔ 跳过结果未确认（com.kugou.android.lite · 分段广告-评论区广告 · 规则）：观察窗内无后续评估证据（页面可能已切换但无规则活动）· E3-5wab6 {"eventId":"E3-5wab6","appId":"com.kugou.android.lite","activityId":"com.kugou.android.app.MediaActivity","groupName":"分段广告-评论区广告","ruleName":"","evidence":"non…
-- [12-12 22:10:28]ℹ️ ❔ 跳过结果未确认（com.kugou.android.lite · 更新提示 · 规则）：观察窗内无后续评估证据（页面可能已切换但无规则活动）· E4-5wbbg {"eventId":"E4-5wbbg","appId":"com.kugou.android.lite","activityId":"com.kugou.android.app.MediaActivity","groupName":"更新提示","ruleName":"","evidence":"none","su…
-- [12-12 22:10:29]ℹ️ ✅ 跳过结果确认（com.kugou.android.lite · 评价提示 · 规则）：目标消失(同页规则不再命中) · 8005ms 内取得证据 · E5-5wbxl {"eventId":"E5-5wbxl","appId":"com.kugou.android.lite","activityId":"com.kugou.android.app.MediaActivity","groupName":"评价提示","ruleName":"","evidence":"目标消失(同页规则…
-- [12-12 22:10:42]ℹ️ ⚡ 执行动作（美化引擎Pro · 开屏广告-全局 · 规则）：clickCenter · 成功 {"kind":"action_performed","message":"⚡ 执行动作（美化引擎Pro · 开屏广告-全局 · 规则）：clickCenter · 成功","actionType":"clickCenter","result":true,"durationMs":109,"subsId":667,"s…
-- [12-12 22:10:42]⚠️ 🔁 点击后广告疑似仍在（org.wzresearch.nativeui · 开屏广告-全局 · 规则）：成功点击后 0s 内规则仍持续命中评估 3 轮 · E6-5ws8e ——可能点击未生效或广告未关闭，上传日志可帮我们修正规则
-- [12-12 22:10:50]ℹ️ ✅ 跳过结果确认（org.wzresearch.nativeui · 开屏广告-全局 · 规则）：目标消失(同页规则不再命中) · 8185ms 内取得证据 · E6-5ws8e {"eventId":"E6-5ws8e","appId":"org.wzresearch.nativeui","activityId":"org.wzresearch.r7.MainActivity","groupName":"开屏广告-全局","ruleName":"","evidence":"目标消失(同页规则不…
-- [12-12 22:10:58]ℹ️ ⏸️ 扫描未执行（rules_not_alive · org.wzresearch.nativeui）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 22:10:59]ℹ️ 🧭 应用暂无规则（com.tencent.tmgp.sgame）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 22:11:04]ℹ️ 🧭 应用暂无规则（com.vivo.gamecube）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 22:20:06]ℹ️ 🧭 应用暂无规则（com.vivo.systemuiplugin）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 22:32:01]ℹ️ 🧭 应用暂无规则（com.tencent.tmgp.sgame）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 22:32:03]ℹ️ 🧭 应用暂无规则（com.sohu.inputmethod.sogou.vivo）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 22:39:19]ℹ️ ❓ 规则未命中（com.kugou.android.lite）：140 轮评估未命中 · 组[订阅667·开屏广告 / 订阅667·青少年模式-全局 / 订阅667·全屏广告 / 订阅667·分段广告-我的页面-右侧悬浮反馈图标 / 订阅667·更新提示 / 订阅667·功能类-播放页听歌领VIP / 订阅667·评价提示 / 订阅667·分段广告-评论区广告 / 订阅667·局部广告] · Ma {"activityId":"com.kugou.android.app.MediaActivity","windowStartMs":1797084633393,"scans":140,"statuses":{"MatchTimeout":21,"not_matched":80,"PrerequisitePendin…
-
-## 4. 异常与失败
-- [12-12 22:10:21] 🔁 点击后广告疑似仍在（com.kugou.android.lite · 更新提示 · 规则）：成功点击后 1s 内规则仍持续命中评估 3 轮 · E4-5wbbg ——可能点击未生效或广告未关闭，上传日志可帮我们修正规则
-- [12-12 22:10:42] 🔁 点击后广告疑似仍在（org.wzresearch.nativeui · 开屏广告-全局 · 规则）：成功点击后 0s 内规则仍持续命中评估 3 轮 · E6-5ws8e ——可能点击未生效或广告未关闭，上传日志可帮我们修正规则
-- 上次崩溃堆栈: 无
-
-## 5. 统计摘要
-- 详细窗口(120 条内): 执行动作 6 · 动作失败 0 · 匹配未命中汇总 1 · 记录共 120 条
-- 失败原因链: 规则未参与评估 1 · 点击后广告疑似仍在 2 · 引擎闸门拦截 1
-- 跳过结果链: 已确认广告消失 4 · 结果未确认 2（eventId 关联动作行）
-- 匹配性能窗口(最近样本): 事件→动作 60/92(n=6) · 动作API耗时 71/116(n=6)（p50/p95, ms）
-- 应用触发榜: 酷狗概念版(com.kugou.android.lite) 5 次（动作执行口径，非确认跳过）
-- 应用触发榜: 软件包安装程序(com.android.packageinstaller) 2 次（动作执行口径，非确认跳过）
-- 应用触发榜: 美化引擎Pro(org.wzresearch.nativeui) 1 次（动作执行口径，非确认跳过）
-- 应用触发榜: 迅雷(com.xunlei.downloadprovider) 1 次（动作执行口径，非确认跳过）
-
-## 6. 日志说明
-- 采集范围: 详细引擎日志表(上限 1200 条,本次取最近 120 条) + 触发记录表(上限 500 条,本次取 30 条) + 崩溃存档(≤20 份,非删除式读取)
-- 统计口径: 「进程本次启动」计数为本次进程生命周期累计;「窗口」指本次上传所取日志条数范围;能耗口径与 7.15.14 一致(系数估算,非实测)
-- 失败诊断链: 规则未参与评估(停用/不兼容/版本门槛/页面不适用) · 规则未命中(含首个未命中样本) · 动作失败(细分节点不可见/拒绝点击/手势缺失) · 点击后广告疑似仍在(代理信号) · 引擎闸门拦截
-- 跳过结果状态机(v8.1.1): 动作成功后 8s 观察窗内——同规则不再命中或页面切换 → splash_dismissed；无后续证据 → result_unknown；同规则再次命中 → action_no_effect 链。同一 eventId 贯穿动作行与结果行
-- 性能口径: p50/p95 为最近 64 个样本的分布，事件→动作为「事件到达→动作完成」粗口径（含排队），扫描→命中为单轮扫描内首个命中耗时
-- 口径说明(v8.1.8): 「执行动作/触发/累计触发」= 动作执行成功，不等于广告确认消失；只有「已确认广告消失」才是确认口径（动作行与结果行经 eventId 关联）
-- 脱敏说明: 手机号/身份证/邮箱/IPv4 在提交前后双层脱敏;屏幕内容不会上传;订阅与规则数据仅含包名/类名/选择器文本
+- [12-15 22:30:30]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：21 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345018245,"scans":21,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":14},…
+- [12-15 22:30:42]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：9 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×1 · MatchTimeout×7 · query_child_unavailable×1 · 样本[规则0 {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345030049,"scans":9,"statuses":{"not_matched":1,"MatchTimeout":7,"query_child_unavailable":1…
+- [12-15 22:30:53]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：27 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×10 ·  {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345042103,"scans":27,"statuses":{"not_matched":10,"PrerequisitePending":2,"MatchTimeout":14,…
+- [12-15 22:31:01]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345053631,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:31:09]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：15 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×7 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345061716,"scans":15,"statuses":{"not_matched":7,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:31:14]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.smile.gifmaker）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 22:31:19]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：27 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×5 · PrerequisitePending×1 · M {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345069959,"scans":27,"statuses":{"not_matched":5,"PrerequisitePending":1,"MatchTimeout":21},…
+- [12-15 22:31:32]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：21 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告] · MatchTimeout×14 · {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345079454,"scans":21,"statuses":{"MatchTimeout":14,"not_matched":6,"PrerequisitePending":1},…
+- [12-15 22:31:42]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345092768,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:31:53]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：15 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×7 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345102154,"scans":15,"statuses":{"not_matched":7,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:32:04]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：27 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×11 ·  {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345113722,"scans":27,"statuses":{"not_matched":11,"PrerequisitePending":2,"MatchTimeout":14}…
+- [12-15 22:32:16]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：15 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×7 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345124939,"scans":15,"statuses":{"not_matched":7,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:32:24]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：16 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×8 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345136330,"scans":16,"statuses":{"not_matched":8,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:32:39]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：25 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×9 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345144336,"scans":25,"statuses":{"not_matched":9,"PrerequisitePending":2,"MatchTimeout":14},…
+- [12-15 22:32:48]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345159825,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:32:59]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345168790,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:33:07]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345179459,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:33:51]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345223718,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:33:59]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345231749,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:34:08]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345239936,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:34:29]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345260416,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:34:39]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×5 · q {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345269485,"scans":14,"statuses":{"not_matched":5,"query_child_unavailable":1,"PrerequisitePe…
+- [12-15 22:34:48]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345279129,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:35:19]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345308218,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:35:28]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345319046,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:35:39]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345328803,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:36:21]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345369744,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:36:29]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345381021,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:36:38]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345389355,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:36:55]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.smile.gifmaker）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 22:37:06]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：8 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · MatchTimeout×7 · query_child_unavailable×1 ——上传日志可帮我们补规则 {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345416897,"scans":8,"statuses":{"MatchTimeout":7,"query_child_unavailable":1},"groups":["订阅6…
+- [12-15 22:37:15]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：27 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · query_child_unava {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345426313,"scans":27,"statuses":{"query_child_unavailable":1,"not_matched":10,"PrerequisiteP…
+- [12-15 22:37:23]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：15 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×7 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345435333,"scans":15,"statuses":{"not_matched":7,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:37:32]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：27 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×11 ·  {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345443718,"scans":27,"statuses":{"not_matched":11,"PrerequisitePending":2,"MatchTimeout":14}…
+- [12-15 22:37:41]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345452672,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:37:50]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345461202,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:38:01]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：15 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×7 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345470114,"scans":15,"statuses":{"not_matched":7,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:38:09]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345481150,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:38:21]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345489243,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:38:31]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：28 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×11 ·  {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345501107,"scans":28,"statuses":{"not_matched":11,"PrerequisitePending":2,"MatchTimeout":14,…
+- [12-15 22:38:59]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：15 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×7 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345528205,"scans":15,"statuses":{"not_matched":7,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:39:07]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345539098,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:39:18]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：27 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×11 ·  {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345547365,"scans":27,"statuses":{"not_matched":11,"PrerequisitePending":2,"MatchTimeout":14}…
+- [12-15 22:39:27]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：28 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×11 ·  {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345558692,"scans":28,"statuses":{"not_matched":11,"query_child_unavailable":1,"PrerequisiteP…
+- [12-15 22:39:36]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：15 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×7 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345567879,"scans":15,"statuses":{"not_matched":7,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:39:46]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：27 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×11 ·  {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345576168,"scans":27,"statuses":{"not_matched":11,"PrerequisitePending":2,"MatchTimeout":14}…
+- [12-15 22:39:57]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：15 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×7 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345586755,"scans":15,"statuses":{"not_matched":7,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:40:07]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：27 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×11 ·  {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345597438,"scans":27,"statuses":{"not_matched":11,"PrerequisitePending":2,"MatchTimeout":14}…
+- [12-15 22:40:16]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：15 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · q {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345607440,"scans":15,"statuses":{"not_matched":6,"query_child_unavailable":1,"PrerequisitePe…
+- [12-15 22:40:26]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345616724,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:40:37]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：27 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×11 ·  {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345626486,"scans":27,"statuses":{"not_matched":11,"PrerequisitePending":2,"MatchTimeout":14}…
+- [12-15 22:40:46]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×6 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345637620,"scans":14,"statuses":{"not_matched":6,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:40:54]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：14 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · query_child_unava {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345646710,"scans":14,"statuses":{"query_child_unavailable":1,"not_matched":5,"PrerequisitePe…
+- [12-15 22:41:04]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：15 轮评估未命中 · 组[订阅667·局部广告-首页左侧红包悬浮控件 / 订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗] · not_matched×7 · P {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345654989,"scans":15,"statuses":{"not_matched":7,"PrerequisitePending":1,"MatchTimeout":7},"…
+- [12-15 22:41:13]ℹ️ ❓ 规则未命中（com.smile.gifmaker）：27 轮评估未命中 · 组[订阅667·功能类-推荐关注 / 订阅667·评价提示 / 订阅667·分段广告-信息流广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·全屏广告-红包弹窗 / 订阅667·局部广告-首页左侧红包悬浮控件] · not_matched×11 ·  {"activityId":"com.yxcorp.gifshow.HomeActivity","windowStartMs":1797345664049,"scans":27,"statuses":{"not_matched"
