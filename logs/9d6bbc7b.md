@@ -1,8 +1,9 @@
-<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"9d6bbc7b","model":"vivo V2118A","android":"14","sdk":34,"ver":"2.1.10","code":90500,"ch":"72小时自动","at":"2026-12-12T03:55:54Z"} -->
+<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"9d6bbc7b","model":"vivo V2118A","android":"14","sdk":34,"ver":"2.1.10","code":90500,"ch":"72小时自动","at":"2026-12-15T04:03:06Z"} -->
 
-## 0. 批次历史（本设备上传事务日志，最近 3 次）
+## 0. 批次历史（本设备上传事务日志，最近 4 次）
 | 时间 | 版本 | 动作 | 确认消失 | 未命中 | 失败 |
 |---|---|---|---|---|---|
+| 2026-12-15 12:03 | v2.1.10 | 0 | 0 | 43 | 0 |
 | 2026-12-12 11:55 | v2.1.10 | 0 | 0 | 57 | 0 |
 | 2026-12-09 11:45 | v2.1.10 | 0 | 0 | 67 | 0 |
 | 2026-12-06 11:15 | v2.1.10 | 3 | 3 | 50 | 0 |
@@ -13,130 +14,149 @@
 - 上传设备号: 9d6bbc7b（安装内稳定随机标识，用于日志归并关联，非硬件标识）
 - 引擎状态: 无障碍服务运行中
 - 上传时前台应用: 
-- 进程本次启动: 无障碍事件 397824 · 规则扫描 11311 · 拦截总数(累计) 151
+- 进程本次启动: 无障碍事件 1127148 · 规则扫描 34057 · 拦截总数(累计) 192
 - 上传通道: 72小时自动
 
 ## 2. 最新触发记录（最多 30 条）
-- [12-12 09:59:42] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-12 09:59:41] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-11 16:32:56] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-11 15:01:43] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-11 13:51:43] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-11 13:01:23] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-11 10:43:31] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-11 09:00:35] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-10 13:32:07] 淘宝(com.taobao.taobao) · 订阅#86 · 组[开屏广告] · 规则0 · 结果未记录(旧版数据)
-- [12-10 13:04:57] 淘宝(com.taobao.taobao) · 订阅#667 · 组[开屏广告] · 规则0 · 结果未记录(旧版数据)
-- [12-10 12:53:07] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-10 12:47:30] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-10 12:42:56] 百度网盘(com.baidu.netdisk) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-10 12:42:55] 百度网盘(com.baidu.netdisk) · 订阅#86 · 组[开屏广告] · 规则0 · 结果未记录(旧版数据)
-- [12-10 10:36:56] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-10 10:01:11] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-10 09:03:17] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-10 01:14:07] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-10 01:14:04] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-10 00:16:14] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-09 18:17:42] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-09 18:17:41] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-09 18:01:14] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-09 18:01:12] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-09 17:31:14] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-09 17:31:12] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-09 16:13:28] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-09 14:59:11] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-09 13:00:38] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-09 10:40:31] 葫芦侠(com.huluxia.gametools) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-15 09:30:16] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-15 08:31:23] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 17:11:20] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 15:09:06] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 14:47:42] 万千书屋(net.gtc.longxianglvzhi) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 14:15:59] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 13:05:28] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 09:10:20] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-14 09:10:19] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 21:58:14] 天道：创造(com.lym.tdcz.tdt) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 21:57:43] 天道：创造(com.lym.tdcz.tdt) · 订阅#86 · 组[开屏广告] · 规则3 · 结果未记录(旧版数据)
+- [12-13 21:57:42] 天道：创造(com.lym.tdcz.tdt) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 21:57:39] 天道：创造(com.lym.tdcz.tdt) · 订阅#86 · 组[开屏广告] · 规则3 · 结果未记录(旧版数据)
+- [12-13 21:57:36] 天道：创造(com.lym.tdcz.tdt) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 17:30:47] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 17:30:44] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 17:30:42] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 15:27:57] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 15:09:40] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 14:24:10] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 14:24:08] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 14:11:08] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 13:14:55] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 13:14:45] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 13:08:33] 书旗小说(com.shuqi.controller) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-13 11:47:01] TapTap(com.taptap) · 订阅#86 · 组[开屏广告] · 规则3 · 结果未记录(旧版数据)
+- [12-13 10:21:19] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-12 21:31:33] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-12 21:31:31] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-12 20:13:44] 顺丰同城骑士(com.sfexpress.knight) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
 
 ## 3. 详细执行记录（引擎日志最近 120 条，时间正序；表内保留最近 1200 条）
-- [12-12 11:04:21]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：9 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · query_child_unavailable×1 · not_matched×1 · MatchTimeout×7 · 样本[字节SDK] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797044515835,"scans":9,"statuses":{"query_child_unavailable":1,"not_matched":1,"Matc…
-- [12-12 11:04:27]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
-- [12-12 11:04:29]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：106 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×77 · query_child_unavailable×21 · MatchDelay×8 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797044661494,"scans":106,"statuses":{"not_matched":77,"query_child_unavailable":21,"…
-- [12-12 11:04:39]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：47 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×40 · MatchDelay×1 · query_child_unavailable×6 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.socialnotice.view.activity.IntegratedInteractionActivity","windowStartMs":1797044669497,"scans":47,"statuses":{"not_matc…
-- [12-12 11:04:39]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:05:35]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：72 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×51 · MatchTimeout×21 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797044595670,"scans":72,"statuses":{"not_matched":51,"MatchTimeout":21},"groups":["订阅667…
-- [12-12 11:05:43]ℹ️ 🧱 规则未参与评估（com.tencent.mm）：已停用组[分段广告-朋友圈广告/功能类-微信设备快捷登录/功能类-自动授权登录 等59组] · 当前页面(ConvBoxServiceConversationUI)不适用规则 2 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["分段广告-朋友圈广告","功能类-微信设备快捷登录","功能类-自动授权登录","功能类-微信读书网页版扫码登录自动授权","功能类-自动领取红包","功能类-自动[关闭]已抢完的红包","功能类-自动[选中]发送原图","功能类-…
-- [12-12 11:05:46]ℹ️ 🧭 应用暂无规则（com.vivo.upslide）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 11:07:14]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：8 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×1 · MatchTimeout×7 · 样本[字节SDK] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797044679339,"scans":8,"statuses":{"not_matched":1,"MatchTimeout":7},"groups":["订阅86…
-- [12-12 11:07:24]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：1 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797044834611,"scans":1,"statuses":{"not_matched":1},"groups":["订阅667·开屏广告"],"sampleR…
-- [12-12 11:07:25]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:07:36]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：1 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797044844285,"scans":1,"statuses":{"not_matched":1},"groups":["订阅667·开屏广告"],"sampleR…
-- [12-12 11:07:57]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：159 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×148 · MatchDelay×1 · query_child_unavailable×10 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797044735737,"scans":159,"statuses":{"not_matched":148,"MatchDelay":1,"query_child_unava…
-- [12-12 11:08:08]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:09:19]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：9 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×1 · MatchTimeout×8 · 样本[兜底查询] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797044856931,"scans":9,"statuses":{"not_matched":1,"MatchTimeout":8},"groups":["订阅86…
-- [12-12 11:09:28]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：1 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797044959237,"scans":1,"statuses":{"not_matched":1},"groups":["订阅667·开屏广告"],"sampleR…
-- [12-12 11:09:29]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:09:38]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：1 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797044968997,"scans":1,"statuses":{"not_matched":1},"groups":["订阅667·开屏广告"],"sampleR…
-- [12-12 11:10:29]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:11:29]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:12:31]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:13:01]ℹ️ 🧱 规则未参与评估（com.sfexpress.knight）：已停用组[功能类-重复[刷新]导航/功能类-自动[刷新]任务列表] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-重复[刷新]导航","功能类-自动[刷新]任务列表"],"versionFilteredRules":0,"activityFilteredRules":0}
-- [12-12 11:13:01]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：62 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×41 · MatchTimeout×21 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797044885011,"scans":62,"statuses":{"not_matched":41,"MatchTimeout":21},"groups":["订阅667…
-- [12-12 11:13:09]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：235 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×207 · MatchDelay×2 · query_child_unavailable×26 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797045181369,"scans":235,"statuses":{"not_matched":207,"MatchDelay":2,"query_child_unava…
-- [12-12 11:13:14]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:14:14]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:15:02]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：62 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·开屏广告-全局] · not_matched×29 · query_child_unavailable×12 · MatchTimeout×21 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797045189394,"scans":62,"statuses":{"not_matched":29,"query_child_unavailable":12,"Match…
-- [12-12 11:15:10]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：184 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×171 · MatchDelay×2 · query_child_unavailable×11 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797045302299,"scans":184,"statuses":{"not_matched":171,"MatchDelay":2,"query_child_unava…
-- [12-12 11:15:21]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:15:58]ℹ️ 🧭 应用暂无规则（com.vivo.upslide）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 11:16:16]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：已停用组[局部广告/更新提示-关闭更新弹窗/功能类-自动[查看原图] 等30组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告","更新提示-关闭更新弹窗","功能类-自动[查看原图]","权限提示-通知权限","功能类-自动勾选原图","其他-休息提醒","全屏广告-小组件弹窗","全屏广告","权限提示-录音权限","权限提示-通讯录权限","…
-- [12-12 11:16:16]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：9 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×1 · MatchTimeout×8 · 样本[兜底查询] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797044978430,"scans":9,"statuses":{"not_matched":1,"MatchTimeout":8},"groups":["订阅86…
-- [12-12 11:16:25]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：1 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797045376503,"scans":1,"statuses":{"not_matched":1},"groups":["订阅667·开屏广告"],"sampleR…
-- [12-12 11:16:28]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:16:38]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：1 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797045385398,"scans":1,"statuses":{"not_matched":1},"groups":["订阅667·开屏广告"],"sampleR…
-- [12-12 11:17:28]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:17:51]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：51 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · query_child_unavailable×13 · not_matched×15 · MatchTimeout×23 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797045310316,"scans":51,"statuses":{"query_child_unavailable":13,"not_matched":15,"Match…
-- [12-12 11:17:59]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：296 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×288 · MatchDelay×3 · query_child_unavailable×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797045471396,"scans":296,"statuses":{"not_matched":288,"MatchDelay":3,"query_child_unava…
-- [12-12 11:18:06]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:18:13]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：9 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×1 · MatchTimeout×8 · 样本[兜底查询] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797045398556,"scans":9,"statuses":{"not_matched":1,"MatchTimeout":8},"groups":["订阅86…
-- [12-12 11:18:27]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：29 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×29 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797045493155,"scans":29,"statuses":{"not_matched":29},"groups":["订阅667·开屏广告","订阅86·开…
-- [12-12 11:18:28]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:19:28]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:20:20]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：65 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·开屏广告-全局] · not_matched×24 · query_child_unavailable×8 · MatchTimeout×33 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797045479464,"scans":65,"statuses":{"not_matched":24,"query_child_unavailable":8,"MatchT…
-- [12-12 11:20:28]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：253 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×234 · MatchDelay×1 · query_child_unavailable×18 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797045620449,"scans":253,"statuses":{"not_matched":234,"MatchDelay":1,"query_child_unava…
-- [12-12 11:20:30]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:21:06]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：6 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×1 · MatchTimeout×5 · 样本[兜底查询] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797045507704,"scans":6,"statuses":{"not_matched":1,"MatchTimeout":5},"groups":["订阅86…
-- [12-12 11:21:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:21:21]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：2 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×2 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797045666526,"scans":2,"statuses":{"not_matched":2},"groups":["订阅667·开屏广告"],"sampleR…
-- [12-12 11:22:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:23:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:24:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:24:25]ℹ️ 🧱 规则未参与评估（com.sfexpress.knight）：已停用组[功能类-重复[刷新]导航/功能类-自动[刷新]任务列表] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-重复[刷新]导航","功能类-自动[刷新]任务列表"],"versionFilteredRules":0,"activityFilteredRules":0}
-- [12-12 11:24:25]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：66 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×32 · MatchTimeout×31 · query_child_unavailable×3 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797045628622,"scans":66,"statuses":{"not_matched":32,"MatchTimeout":31,"query_child_unav…
-- [12-12 11:24:33]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：243 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×204 · MatchDelay×2 · query_child_unavailable×37 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797045865496,"scans":243,"statuses":{"not_matched":204,"MatchDelay":2,"query_child_unava…
-- [12-12 11:24:41]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:25:42]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:26:05]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
-- [12-12 11:29:05]ℹ️ 🧭 应用暂无规则（com.vivo.systemuiplugin）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 11:29:13]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
-- [12-12 11:30:19]ℹ️ 🧭 应用暂无规则（com.vivo.daemonService）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 11:30:20]ℹ️ 🧭 应用暂无规则（com.vivo.upslide）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 11:30:20]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：89 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · query_child_unavailable×22 · not_matched×28 · MatchTimeout×39 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797045873511,"scans":89,"statuses":{"query_child_unavailable":22,"not_matched":28,"Match…
-- [12-12 11:30:29]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：248 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×206 · MatchDelay×4 · node_unavailable×38 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797046220750,"scans":248,"statuses":{"not_matched":206,"MatchDelay":4,"node_unavailable"…
-- [12-12 11:30:31]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:31:31]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:32:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:33:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:34:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:34:50]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：54 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×27 · node_unavailable×6 · MatchTimeout×21 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797046229000,"scans":54,"statuses":{"not_matched":27,"node_unavailable":6,"MatchTimeout"…
-- [12-12 11:34:52]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：已停用组[局部广告/更新提示-关闭更新弹窗/功能类-自动[查看原图] 等30组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告","更新提示-关闭更新弹窗","功能类-自动[查看原图]","权限提示-通知权限","功能类-自动勾选原图","其他-休息提醒","全屏广告-小组件弹窗","全屏广告","权限提示-录音权限","权限提示-通讯录权限","…
-- [12-12 11:34:52]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：9 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×1 · MatchTimeout×8 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797045681185,"scans":9,"statuses":{"not_matched":1,"MatchTimeout":8},"groups":["订阅86…
-- [12-12 11:35:01]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：72 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×27 · query_root_unavailable×3 · MatchDelay×2 · node_unavailable×4 · query_child_unavailable×36 · 样本[规则0] ——上传日志可帮我 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797046492817,"scans":72,"statuses":{"not_matched":27,"query_root_unavailable":3,"Mat…
-- [12-12 11:35:02]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:36:03]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:36:11]ℹ️ 🧱 规则未参与评估（com.sfexpress.knight）：已停用组[功能类-重复[刷新]导航/功能类-自动[刷新]任务列表] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-重复[刷新]导航","功能类-自动[刷新]任务列表"],"versionFilteredRules":0,"activityFilteredRules":0}
-- [12-12 11:36:12]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：15 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×14 · MatchDelay×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797046490141,"scans":15,"statuses":{"not_matched":14,"MatchDelay":1},"groups":["订阅667·开屏…
-- [12-12 11:36:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:36:24]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：11 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×2 · query_child_unavailable×1 · MatchTimeout×8 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797046501485,"scans":11,"statuses":{"not_matched":2,"query_child_unavailable":1,"Mat…
-- [12-12 11:36:34]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：3 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×2 · query_child_unavailable×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797046584383,"scans":3,"statuses":{"not_matched":2,"query_child_unavailable":1},"gro…
-- [12-12 11:37:18]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:37:42]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:37:43]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：8 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · query_child_unavailable×1 · not_matched×2 · MatchTimeout×5 · 样本[互动广告SDK] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797046636339,"scans":8,"statuses":{"query_child_unavailable":1,"not_matched":2,"Matc…
-- [12-12 11:37:51]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：57 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×57 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797046663263,"scans":57,"statuses":{"not_matched":57},"groups":["订阅667·开屏广告","订阅86·开…
-- [12-12 11:38:18]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:39:40]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-12 11:40:13]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：58 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×31 · MatchTimeout×24 · query_child_unavailable×3 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797046658095,"scans":58,"statuses":{"not_matched":31,"MatchTimeout":24,"query_child_unav…
-- [12-12 11:40:23]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：185 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×170 · MatchDelay×4 · query_child_unavailable×11 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797046813805,"scans":185,"statuses":{"not_matched":170,"MatchDelay":4,"query_child_unava…
-- [12-12 11:40:32]ℹ️ 🧭 应用暂无规则（com.vivo.weather）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-12 11:40:48]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：194 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×112 · query_root_unavailable×3 · MatchDelay×7 · node_unavailable×8 · query_child_ {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797046823734,"scans":194,"statuses":{"not_matched":112,"query_root_unavailable":3,"Match…
-- [12-12 11:40:56]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：221 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×207 · MatchDelay×2 · query_child_unavailable×3 · node_unavailable×9 · 样本[规则0] ——上 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797046848028,"scans":221,"statuses":{"not_matched":207,"MatchDelay":2,"query_chil
+- [12-15 10:53:59]ℹ️ ❓ 规则未命中（com.max.xiaoheihe）：32 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局] · not_matched×15 · MatchTimeout×17 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.max.xiaoheihe.MainActivity","windowStartMs":1797303193394,"scans":32,"statuses":{"not_matched":15,"MatchTimeout":17},"groups":["订阅667·开屏广告-全局…
+- [12-15 10:54:07]ℹ️ ❓ 规则未命中（com.max.xiaoheihe）：26 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局] · query_child_unavailable×6 · not_matched×17 · MatchTimeout×3 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.max.xiaoheihe.module.bbs.ChannelsDetailActivity","windowStartMs":1797303239484,"scans":26,"statuses":{"query_child_unavailable":6,"not_matche…
+- [12-15 10:54:15]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.max.xiaoheihe）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 10:55:22]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.max.xiaoheihe）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 10:56:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.max.xiaoheihe）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 10:57:05]ℹ️ 🧱 规则未参与评估（com.sfexpress.knight）：已停用组[功能类-重复[刷新]导航/功能类-自动[刷新]任务列表] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-重复[刷新]导航","功能类-自动[刷新]任务列表"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-15 10:57:14]ℹ️ 🧱 规则未参与评估（com.tencent.mm）：已停用组[分段广告-朋友圈广告/功能类-微信设备快捷登录/功能类-自动授权登录 等59组] · 当前页面(LauncherUI)不适用规则 2 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["分段广告-朋友圈广告","功能类-微信设备快捷登录","功能类-自动授权登录","功能类-微信读书网页版扫码登录自动授权","功能类-自动领取红包","功能类-自动[关闭]已抢完的红包","功能类-自动[选中]发送原图","功能类-…
+- [12-15 10:59:51]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：520 轮评估未命中（节流汇总：4 窗口同款 · 自 1797302552699） · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×457 · query_child_unavailable×32 · MatchTimeout×22 {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797302552699,"scans":520,"statuses":{"not_matched":457,"query_child_unavailable":32,"Mat…
+- [12-15 11:00:09]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：已停用组[局部广告/更新提示-关闭更新弹窗/功能类-自动[查看原图] 等30组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告","更新提示-关闭更新弹窗","功能类-自动[查看原图]","权限提示-通知权限","功能类-自动勾选原图","其他-休息提醒","全屏广告-小组件弹窗","全屏广告","权限提示-录音权限","权限提示-通讯录权限","…
+- [12-15 11:00:10]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：11 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · query_child_unavailable×2 · not_matched×1 · MatchTimeout×8 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797302922404,"scans":11,"statuses":{"query_child_unavailable":2,"not_matched":1,"Mat…
+- [12-15 11:00:20]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:00:26]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：22 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×21 · query_child_unavailable×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797303610104,"scans":22,"statuses":{"not_matched":21,"query_child_unavailable":1},"g…
+- [12-15 11:01:20]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:02:21]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:03:21]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:04:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:05:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:06:17]ℹ️ 🧭 应用暂无规则（com.vivo.upslide）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-15 11:06:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:07:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:08:15]ℹ️ 🧱 规则未参与评估（com.sfexpress.knight）：已停用组[功能类-重复[刷新]导航/功能类-自动[刷新]任务列表] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-重复[刷新]导航","功能类-自动[刷新]任务列表"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-15 11:08:23]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：336 轮评估未命中（节流汇总：2 窗口同款 · 自 1797303591008） · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×315 · MatchDelay×4 · query_child_unavailable×17 ·  {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797303591008,"scans":336,"statuses":{"not_matched":315,"MatchDelay":4,"query_child_unava…
+- [12-15 11:08:25]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:08:42]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：8 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×1 · MatchTimeout×7 · 样本[字节SDK] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797303626435,"scans":8,"statuses":{"not_matched":1,"MatchTimeout":7},"groups":["订阅86…
+- [12-15 11:08:51]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：6 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×4 · query_child_unavailable×2 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797304122692,"scans":6,"statuses":{"not_matched":4,"query_child_unavailable":2},"gro…
+- [12-15 11:08:52]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:10:00]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:11:17]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:11:35]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：已停用组[局部广告/更新提示-关闭更新弹窗/功能类-自动[查看原图] 等30组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告","更新提示-关闭更新弹窗","功能类-自动[查看原图]","权限提示-通知权限","功能类-自动勾选原图","其他-休息提醒","全屏广告-小组件弹窗","全屏广告","权限提示-录音权限","权限提示-通讯录权限","…
+- [12-15 11:11:50]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：40 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×7 · query_child_unavailable×7 · MatchTimeout×26 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797304131698,"scans":40,"statuses":{"not_matched":7,"query_child_unavailable":7,"Mat…
+- [12-15 11:11:59]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：122 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×122 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797304310020,"scans":122,"statuses":{"not_matched":122},"groups":["订阅667·开屏广告","订阅86…
+- [12-15 11:12:13]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：1 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797304319353,"scans":1,"statuses":{"not_matched":1},"groups":["订阅667·开屏广告"],"sampleR…
+- [12-15 11:12:19]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:13:20]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:14:21]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:14:52]ℹ️ 🧭 应用暂无规则（com.vivo.vtouch）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-15 11:15:22]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:16:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:17:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:18:24]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:19:34]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:20:34]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:21:38]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:22:39]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:23:39]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:24:43]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:25:20]ℹ️ 🧭 应用暂无规则（com.vivo.upslide）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-15 11:26:11]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:27:11]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:28:27]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:29:49]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:30:58]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:31:58]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:33:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:34:14]ℹ️ 🧱 规则未参与评估（com.sfexpress.knight）：已停用组[功能类-重复[刷新]导航/功能类-自动[刷新]任务列表] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-重复[刷新]导航","功能类-自动[刷新]任务列表"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-15 11:34:19]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：已停用组[局部广告/更新提示-关闭更新弹窗/功能类-自动[查看原图] 等30组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告","更新提示-关闭更新弹窗","功能类-自动[查看原图]","权限提示-通知权限","功能类-自动勾选原图","其他-休息提醒","全屏广告-小组件弹窗","全屏广告","权限提示-录音权限","权限提示-通讯录权限","…
+- [12-15 11:34:19]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：9 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×1 · MatchTimeout×8 · 样本[兜底查询] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797304333101,"scans":9,"statuses":{"not_matched":1,"MatchTimeout":8},"groups":["订阅86…
+- [12-15 11:34:27]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：49 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×38 · node_unavailable×3 · query_child_unavailable×8 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797305659750,"scans":49,"statuses":{"not_matched":38,"node_unavailable":3,"query_chi…
+- [12-15 11:34:29]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:35:31]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:35:40]ℹ️ 🧭 应用暂无规则（com.vivo.upslide）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-15 11:36:32]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:37:32]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:37:48]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：332 轮评估未命中（节流汇总：3 窗口同款 · 自 1797304103378） · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×280 · MatchTimeout×29 · MatchDelay×7 · query_child {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797304103378,"scans":332,"statuses":{"not_matched":280,"MatchTimeout":29,"MatchDelay":7,…
+- [12-15 11:38:02]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.sfexpress.knight）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:38:25]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：25 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · query_child_unavailable×6 · not_matched×8 · MatchTimeout×11 · 样本[互动广告SDK] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797305667790,"scans":25,"statuses":{"query_child_unavailable":6,"not_matched":8,"Mat…
+- [12-15 11:38:33]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：76 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×70 · query_child_unavailable×6 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797305905378,"scans":76,"statuses":{"not_matched":70,"query_child_unavailable":6},"g…
+- [12-15 11:38:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:39:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:40:37]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:41:38]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:42:41]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:43:42]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:44:43]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:45:46]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:46:47]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:48:12]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:48:40]ℹ️ 🧭 应用暂无规则（com.vivo.upslide）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-15 11:48:42]ℹ️ 🧱 规则未参与评估（com.sfexpress.knight）：已停用组[功能类-重复[刷新]导航/功能类-自动[刷新]任务列表] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-重复[刷新]导航","功能类-自动[刷新]任务列表"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-15 11:48:50]ℹ️ ❓ 规则未命中（com.sfexpress.knight）：679 轮评估未命中（节流汇总：4 窗口同款 · 自 1797305868443） · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×604 · MatchDelay×7 · query_child_unavailable×42 ·  {"activityId":"com.sfexpress.knight.home.HomeActivity","windowStartMs":1797305868443,"scans":679,"statuses":{"not_matched":604,"MatchDelay":7,"query_child_unava…
+- [12-15 11:48:52]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：已停用组[局部广告/更新提示-关闭更新弹窗/功能类-自动[查看原图] 等30组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告","更新提示-关闭更新弹窗","功能类-自动[查看原图]","权限提示-通知权限","功能类-自动勾选原图","其他-休息提醒","全屏广告-小组件弹窗","全屏广告","权限提示-录音权限","权限提示-通讯录权限","…
+- [12-15 11:48:52]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：15 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×7 · MatchTimeout×8 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797305913712,"scans":15,"statuses":{"not_matched":7,"MatchTimeout":8},"groups":["订阅8…
+- [12-15 11:49:01]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：5 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1797306532503,"scans":5,"statuses":{"not_matched":5},"groups":["订阅667·开屏广告","订阅86·开屏广…
+- [12-15 11:49:12]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:50:12]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:51:13]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:52:17]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:53:26]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:54:32]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:55:41]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:56:42]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:57:53]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 11:58:55]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 12:00:02]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 12:01:04]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 12:02:04]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.eg.android.AlipayGphone）：62 轮评估未命中 · 组[订阅667·开屏广告-小程序开屏广告 / 订阅86·开屏广告] · not_matched×33 · query_root_unavailable×3 · MatchDelay×4 · node_unavailable×19 · query_child_unavailable×3 · 样本[①点击 {"windowStartMs":1797298218607,"scans":62,"statuses":{"not_matched":33,"query_root_unavailable":3,"MatchDelay":4,"node_unavailable":19,"query_child_unavailable"…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.taobao.taobao）：50 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·开屏广告] · not_matched×26 · node_unavailable×4 · MatchTimeout×20 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"com.taobao.search.uniform.SearchActivity","windowStartMs":1797072615001,"scans":50,"statuses":{"not_matched":26,"node_unavailable":4,"MatchTimeou…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.tencent.mm）：73 轮评估未命中 · 组[订阅667·开屏广告-微信小程序] · not_matched×67 · node_unavailable×6 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.tencent.mm.plugin.appbrand.ui.AppBrandUI00","windowStartMs":1797247527010,"scans":73,"statuses":{"not_matched":67,"node_unavailable":6},"grou…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.taptap）：40 轮评估未命中 · 组[订阅86·开屏广告] · not_matched×20 · node_unavailable×10 · query_root_unavailable×1 · MatchTimeout×9 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"com.play.taptap.ui.SplashAct","windowStartMs":1797255960141,"scans":40,"statuses":{"not_matched":20,"node_unavailable":10,"query_root_unavailable…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.autonavi.minimap）：15 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告] · not_matched×13 · query_root_unavailable×1 · MatchDelay×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.autonavi.map.activity.NewMapActivity","windowStartMs":1797245526061,"scans":15,"statuses":{"not_matched":13,"query_root_unavailable":1,"Match…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.android.permissioncontroller）：9 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · query_child_unavailable×4 · not_matched×4 · MatchDelay×1 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.android.permissioncontroller.permission.ui.GrantPermissionsActivity","windowStartMs":1797256023021,"scans":9,"statuses":{"query_child_unavail…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.qq.reader）：27 轮评估未命中 · 组[订阅667·开屏广告 / 订阅86·开屏广告 / 订阅667·青少年模式-全局] · not_matched×25 · MatchDelay×2 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.qq.reader.activity.ReaderPageActivity","windowStartMs":1797170288391,"scans":27,"statuses":{"not_matched":25,"MatchDelay":2},"groups":["订阅667…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.lym.tdcz.tdt）：72 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×37 · node_unavailable×15 · MatchTimeout×20 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.cocos.game.AppActivity","windowStartMs":1797251535466,"scans":72,"statuses":{"not_matched":37,"node_unavailable":15,"MatchTimeout":20},"group…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.gce53fd5ce.y625e80ff6.lea7bd060420261002.rt45）：18 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · query_child_unavailable×1 · MatchTimeout×17 ——上传日志可帮我们补规则 {"activityId":"com.x7a3b44956.td23f60411.ui.page.home.main.MainActivity","windowStartMs":1797176063945,"scans":18,"statuses":{"query_child_unavailable":1,"Match…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.jjldr.dlrdrwl.d10jdn80414188095335）：138 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×120 · MatchDelay×4 · node_unavailable×14 · 样本[规则0] ——上传日志可帮我们补规 {"activityId":"com.tencent.a.SetupInfoActivity","windowStartMs":1797176193448,"scans":138,"statuses":{"not_matched":120,"MatchDelay":4,"node_unavailable":14},"g…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.qfxly.app）：71 轮评估未命中 · 组[订阅667·青少年模式-全局 / 订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局] · not_matched×42 · MatchTimeout×29 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.iapp.app.DownList","windowStartMs":1797176553379,"scans":71,"statuses":{"not_matched":42,"MatchTimeout":29},"groups":["订阅667·青少年模式-全局","订阅667…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.android.hlwk.btnlva）：71 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×44 · node_unavailable×9 · MatchTimeout×18 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.example.swift.MainActivity","windowStartMs":1797176626210,"scans":71,"statuses":{"not_matched":44,"node_unavailable":9,"MatchTimeout":18},"gr…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.look.mbox20261122）：60 轮评估未命中 · 组[订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·开屏广告-全局] · not_matched×39 · MatchTimeout×15 · node_unavailable×6 · 样本[快速查询] ——上传日志可帮我们补规则 {"activityId":"com.look.avbox.MainActivity","windowStartMs":1797176858313,"scans":60,"statuses":{"not_matched":39,"MatchTimeout":15,"node_unavailable":6},"group…
+- [12-15 12:03:06]ℹ️ ❓ 规则未命中（com.androidcjnd.qymuck）：72 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅86·开屏广告 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×36 · node_unav
