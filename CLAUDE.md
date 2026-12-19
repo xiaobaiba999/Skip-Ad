@@ -115,6 +115,23 @@
 4. 凭据（keystore=android-app/keystore/adshield.keystore · alias adshield ·
    密码 adshield2026——随 git 分发，完整克隆即在位）已内置于
    release-build.sh，无需手敲。
+5. **Debug/Release 签名隔离（阶段九 P0 根治 · 2026-12-19）**：
+   - debug buildType 恒用 AGP 标准 debug 身份（`signingConfigs.getByName("debug")`
+     → ~/.android/debug.keystore 自动生成）——**即使 GKD_* 属性被注入**
+     （release-build.sh 同轮或 CI），Debug 构建也绝不触碰官方 keystore。
+     旧 wiring（`signingConfig = signing.gkd`）在属性注入时会把 Debug APK
+     签上官方证书（阶段八实测 P0——任何人克隆公开仓库即可构建出官方
+     证书签名的 APK）。**禁止把 debug 变体接回 signing.gkd**。
+   - 签名铁闸触发面同步收窄：仅当请求任务名含
+     release/build/assemble/bundle/publish 时校验（release 缺凭据仍在配置
+     期硬失败，v2.1.31 事故语义不变）；纯 debug/jvmTest 任务与 IDE sync
+     无需任何签名凭据。
+   - secret-scan v3（`scripts/secret_scan.py` + `secret-scan-baseline.txt`
+     基线机制）：口令/Token/私钥/证书/XOR 混淆/keystore 材料全形态扫描
+     + `--history N` 历史提交扫描；基线=已知暴露（R2/P11 在案）WARN
+     持续可见不阻断，**基线外任何新命中即硬失败**；自测
+     `scripts/test-secret-scan.sh`（纯模拟凭据，禁用真实凭据做样本）。
+     基线必须收窄到文件粒度——禁止用宽泛排除规则替代登记。
 
 ### 5.2 版本一致性铁律（同轮事故另一面：8.1.8-4dc70c6 后缀 + 元数据行格式）
 

@@ -54,7 +54,13 @@ android {
             )
         }
         debug {
-            signingConfig = signing.gkd
+            /* 阶段九 P0 修复（Debug/Release 签名隔离）：Debug 变体恒用 AGP
+             * 标准 debug 身份（~/.android/debug.keystore，自动生成）。
+             * 旧 wiring（signingConfig = signing.gkd）在 GKD_* 属性被注入时
+             * （如 release-build.sh 同轮次或 CI），Debug 构建会被官方 keystore
+             * 签名——阶段八实测：Debug APK 证书 = CN=AdShield 官方基线。
+             * 官方签名身份只属于 release 变体（由下方签名铁闸校验）。 */
+            signingConfig = signingConfigs.getByName("debug")
             applicationIdSuffix = ".debug"
         }
     }
@@ -71,29 +77,52 @@ android {
      * 否则配置阶段直接失败**——不允许任何路径产出非官方签名的 release。
      * 正确构建入口：scripts/release-build.sh（GKD_* 四属性注入 + 构建后
      * 证书/versionName 无后缀/versionCode 递增三验证，唯一发布通道）。
-     * debug buildType 不受影响（开发调试照常）。 */
+     * debug buildType 不受影响（开发调试照常）。
+     *
+     * ═══ 阶段九修订（铁闸触发面收窄）═══
+     * 旧实现在配置期无条件校验——任何任务（含 jvmTest、assembleGkdDebug）
+     * 都被迫注入 GKD_* 官方凭据，这正是「Debug 构建被官方证书签名」的
+     * 结构性根因（阶段八实测 P0）。修订后铁闸只在「本轮调用会产出
+     * release 产物」时生效：
+     *   - 请求任务名含 release / build / assemble / bundle / publish → 全量硬闸
+     *     （v2.1.31 事故根治语义不变：缺凭据即配置期失败，绝无静默回退）；
+     *   - 纯 debug/test/jvm 任务（assembleGkdDebug、jvmTest、compileDebug 等）
+     *     → 铁闸不触发，无需任何签名凭据；
+     *   - 空任务名（./gradlew 裸调 = :help；IDE sync = Tooling API 取模型）
+     *     → 不产出任何产物，铁闸不触发。
+     * 结论：Debug 隔离（上方 debug 块改动）+ 铁闸收窄，两者合并满足
+     * 「Debug 构建绝不触碰官方 keystore、Release 缺凭据明确失败」。 */
     afterEvaluate {
-        val officialStore = rootProject.file("../android-app/keystore/adshield.keystore")
-        if (!officialStore.isFile) {
-            throw GradleException(
-                "签名铁闸：官方 keystore 缺失（$officialStore）——" +
-                    "请确认仓库完整克隆（android-app/keystore 不进 git 但随发布环境在位）",
-            )
+        val requestedTasks = gradle.startParameter.taskNames.map { it.lowercase() }
+        val releaseProducing = requestedTasks.any { task ->
+            task.contains("release") || task.endsWith(":build") || task == "build" ||
+                task.endsWith(":assemble") || task == "assemble" ||
+                task.contains("bundle") || task.startsWith("publish") ||
+                task.endsWith(":publish")
         }
-        val gkdStore = signing.gkd.storeFile
-        val isDebugFallback = gkdStore == null ||
-            gkdStore == signingConfigs.getByName("debug").storeFile ||
-            gkdStore.absolutePath.contains(".android/debug.keystore")
-        if (isDebugFallback || gkdStore?.canonicalFile != officialStore.canonicalFile) {
-            throw GradleException(
-                "签名铁闸（v2.1.31 事故根治）：release 变体签名不是官方 keystore。\n" +
-                    "  当前 gkd.storeFile = ${gkdStore}\n" +
-                    "  要求 = $officialStore\n" +
-                    "  根因：GKD_STORE_FILE 构建属性未注入时 GkdSigning 静默回退 debug 签名。\n" +
-                    "  修复：用 scripts/release-build.sh 构建（自动注入 GKD_* 四属性），或手动：\n" +
-                    "  -PGKD_STORE_FILE=../../android-app/keystore/adshield.keystore " +
-                    "-PGKD_STORE_PASSWORD=adshield2026 -PGKD_KEY_ALIAS=adshield -PGKD_KEY_PASSWORD=adshield2026",
-            )
+        if (releaseProducing) {
+            val officialStore = rootProject.file("../android-app/keystore/adshield.keystore")
+            if (!officialStore.isFile) {
+                throw GradleException(
+                    "签名铁闸：官方 keystore 缺失（$officialStore）——" +
+                        "请确认仓库完整克隆（keystore 实际被 git 跟踪〔R2 已知暴露〕，见 docs/SECURITY.md）",
+                )
+            }
+            val gkdStore = signing.gkd.storeFile
+            val isDebugFallback = gkdStore == null ||
+                gkdStore == signingConfigs.getByName("debug").storeFile ||
+                gkdStore.absolutePath.contains(".android/debug.keystore")
+            if (isDebugFallback || gkdStore?.canonicalFile != officialStore.canonicalFile) {
+                throw GradleException(
+                    "签名铁闸（v2.1.31 事故根治）：release 变体签名不是官方 keystore。\n" +
+                        "  当前 gkd.storeFile = ${gkdStore}\n" +
+                        "  要求 = $officialStore\n" +
+                        "  根因：GKD_STORE_FILE 构建属性未注入时 GkdSigning 静默回退 debug 签名。\n" +
+                        "  修复：用 scripts/release-build.sh 构建（自动注入 GKD_* 四属性），或手动注入\n" +
+                        "  GKD_STORE_FILE/GKD_STORE_PASSWORD/GKD_KEY_ALIAS/GKD_KEY_PASSWORD 四属性\n" +
+                        "  （口令值见 scripts/release-build.sh，禁止在日志/终端回显口令）",
+                )
+            }
         }
     }
     productFlavors {
