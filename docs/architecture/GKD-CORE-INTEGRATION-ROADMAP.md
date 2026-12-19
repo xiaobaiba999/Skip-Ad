@@ -65,7 +65,7 @@
 | U1 | 订阅解析/编辑构件（JSON5 解析 + merge DSL + 组名校验） | `subscription/SubscriptionInputParser.kt`(178行) / `SubscriptionEditor.kt`(311行) | **逐字节一致**（md5 两侧相同，2026-12-18 实证） | COMPLETE（「用户规则只走 GKD 构件」纪律的物理基础） | — | subscription 域 24 测试类 | — |
 | U2 | 订阅仓库（更新/刷新/合并/删除/备份事务回滚/URL 规范化） | `subscription/SubscriptionRepository.kt`(808行：captureBackup/withBackupTransaction/addOrModifyRemote/refresh) | B 类（984 行，diff 178）：内嵌种子 667 + removedSeeds 迁移 + 本地订阅 #−2 保障 + VendorSplashRules 批次挂载；核心 API（事务回滚/refresh/delete）继承 | COMPLETE（叠加） | — | UpdateErrorChecks / 迁移测试 | — |
 | U3 | 订阅分类/组两层控制（三态开关/覆写链） | `rule/RuleGroupConfigService.kt` / `RuleGroupPolicy.kt` / `ui/subscription/`（SubsCategoryPage 等 Compose 管理页） | 引擎层 A 类继承；H5 等价物完整在场（v2.1.12 两层控制面：`subsCategoriesJson/subsCategorySetAsync/subsGroupSetAsync/subsAppSetAsync` 桥 + 覆写语义与引擎同源） | COMPLETE | — | 覆写语义 jvmTest（继承）+ H5 E2E | — |
-| U4 | **用户添加远端订阅**（URL 导入/分享拉起/`addOrModifyRemote`） | `SubscriptionRepository.kt:403 addOrModifyRemote` + `entry/OpenSchemeActivity`（gkd:// 深链）→ `AndroidMainState.handleGkdUri` | 数据层 API 在场（:622）；**深链死**：Manifest 声明 gkd:// scheme 但 `MainActivity` 不解析 GkdLink（实测零 GkdLink 引用）；**H5 零入口**（app.js 无订阅添加文案；桥无 subsAddAsync） | **NOT_INTEGRATED**（上游能力被搁置——影响规则覆盖广度与三方生态接入） | **P0（R2）**：H5「订阅管理」页新增「添加订阅 URL」入口（走既有 `addOrModifyRemote` 原生路径；受 §二「内置源上限 2」纪律约束的交互设计——用户自添加计入什么口径须产品裁决；URL 校验/名称冲突走 SubscriptionEditor 既有校验链）→ **2026-12-20（阶段十四）状态：PREIMPLEMENTATION_REVIEW_COMPLETE**——口径裁决已获用户批准（上限 2 仅限内置源，用户自添加不计入）；完整设计方案/22 项测试矩阵/最小改动清单（8 文件零核心触碰）见 `docs/reports/STAGE14-R2-PREIMPLEMENTATION-REVIEW.md`；**实施待五件套批准后进入编码**。深链描述修正：MainActivity 经 `androidState.handleIntent` 间接消费 gkd://（入口活、Compose 出口死——阶段十四 §9.5 修正） | jvmTest（addOrModifyRemote 既有面）+ H5 E2E + 旧用户升级兼容（additive-only）——基线 26 用例已全绿（阶段十四实跑） | **P0** |
+| U4 | **用户添加远端订阅**（URL 导入/分享拉起/`addOrModifyRemote`） | `SubscriptionRepository.kt:403 addOrModifyRemote` + `entry/OpenSchemeActivity`（gkd:// 深链）→ `AndroidMainState.handleGkdUri` | 数据层 API 在场（:622）；深链入口活/Compose 出口死（阶段十四 §9.5 修正）；H5 零入口（阶段十五前） | **PARTIAL（IMPLEMENTED · 真机 BLOCKED）** | **P0（R2）已实施（2026-12-20 阶段十五）**：H5「订阅规则分类」卡「添加订阅」入口（页内弹窗+前端预检+防抖三闸+30s 硬超时）→ `WebUiBridge.subsAddAsync` → `SubsCategoryControls.addSubscriptionJson`（URL 终检）→ `addOrModifyRemote` 零新解析链复用 → 添加后 `requestEnabled` 启用链（P12 五步闭环）。用户订阅不计入内置源上限（已批准口径，零代码隔离成立）。测试：订阅域 163/163 + 全量 755（1 预存环境性失败已归因）+ H5 E2E 9 组全绿。**真机矩阵四项 BLOCKED（真实 URL 端到端/ROM 输入法/WebView 销毁/3 ROM）——真机验收未完成，不得标 COMPLETE**。证据：`docs/reports/STAGE15-R2-IMPLEMENTATION-REPORT.md`（阶段十四审查报告为实施前基线） | jvmTest（addOrModifyRemote 既有面 + 新增集成/单测）+ H5 E2E + 旧用户升级兼容（additive-only）——已全绿；真机待验 | **P0（实施完成·真机待验）** |
 | U5 | 备份导入/导出（zip 全量设置+订阅迁移） | `backup/BackupManager.kt` / `BackupArchiveReader.kt`；`OpenFileActivity`（content zip）→ `importBackupArchive` | Manifest 声明 OpenFileActivity（zip mimeType）但 `MainActivity` **不消费**（实测无 importBackupArchive/zip 处理）；H5 无导出/导入桥与方法；换机迁移能力缺失 | **MISSING**（数据可移植性整条断链） | **P2（R6）**：H5「我的」页新增「备份导出/导入」（导出 FileProvider 写 zip + 分享；导入走既有 OpenFileActivity → 恢复 MainActivity 消费链；备份内容=设置+订阅配置——不动签名/凭据） | BackupManager jvmTest + 真机导入导出往返 + 旧数据兼容 | P2 |
 | U6 | 排除规则编辑（全局组排除应用/组内排除——ExcludeData） | `ui/subscription/RuleExcludeEditing.kt` + `RuleExcludeEditorPage/ViewModel` + `SubsGlobalGroupExcludePage`（写入 SubscriptionConfigStore；引擎 `rule/RuleLimitations.kt` 消费） | 引擎消费链 A 类继承（订阅声明 exclusions 生效）；**编辑 UI 不可达**（Compose 死代码树）；H5 无等价入口——现有替代=应用白名单（粗粒度全规则让路，C 类自有体系） | **NOT_INTEGRATED**（上游「全局组按应用精确排除」的止损粒度用户不可达） | **P1（R3）**：H5 全局组卡新增「排除应用」编辑入口（数据走 `SubscriptionConfigStore` 既有 ExcludeData 通道——不新造引擎面；与白名单语义区分文案） | 排除链 jvmTest（引擎侧既有）+ H5 E2E | P1 |
 | U7 | 订阅组源码编辑（UpsertRuleGroupPage 编辑任意组 JSON5） | `ui/subscription/UpsertRuleGroupPage.kt` + `EditorSaveSession.kt` | Compose 不可达；H5 等价物仅覆盖**本地订阅**（自定义规则源码模式 + CustomRules），远端订阅组不可编辑（与「不覆盖三方订阅」纪律自洽——远端更新会覆盖本地改动，GKD 同样如此） | PARTIAL（本地面 COMPLETE，远端面按产品纪律有意不开放） | 维持现状（纪律依据 CLAUDE.md §二十七/§5.2）；若用户反馈驱动再评估 | — | — |
@@ -108,7 +108,7 @@
 | 订阅解析/编辑构件 | COMPLETE | md5 相同 |
 | 订阅更新/回滚事务 | COMPLETE（叠加） | B 类仓库保留全 API |
 | 分类/组两层开关 | COMPLETE | H5 等价 + 引擎同源 |
-| 用户添加远端订阅 | **NOT_INTEGRATED** | API 在场、深链死、H5 零入口（U4） |
+| 用户添加远端订阅 | **PARTIAL（IMPLEMENTED · 真机 BLOCKED）** | H5 入口+桥+启用链已实施（阶段十五）；真机矩阵四项待验（U4） |
 | 备份导入/导出 | **MISSING** | 桥/链双断（U5） |
 | 排除规则编辑 | **NOT_INTEGRATED** | 引擎消费在、UI 不可达（U6） |
 | 订阅组源码编辑 | PARTIAL（本地 COMPLETE/远端有意不开放） | 产品纪律自洽（U7） |
@@ -123,9 +123,9 @@
 **十问对照要点**（对应第四部分）：
 1. 完整存在：见上表 COMPLETE 行（引擎/选择器/特权/解析编辑器/两层开关/选点链）。
 2. 部分实现：补点、深诊断、树检查器、快照设置、分类元编辑。
-3. 有代码没接入：**Compose UI 全树（~100 文件死代码）**、gkd:// 深链、远端订阅 API、排除规则编辑、备份导入 OpenFileActivity。
-4. 完全缺失：H5 备份导出/导入、快照分享、远端订阅添加 UI。
-5. 与现有设计冲突：远端订阅添加 ×「内置源 ≤2」上限纪律（用户口径需裁决）；Compose 树保留 × 维护负担（处置策略见 R7）。
+3. 有代码没接入：**Compose UI 全树（~100 文件死代码）**、gkd:// 深链（Compose 出口）、排除规则编辑、备份导入 OpenFileActivity（远端订阅 API 已于阶段十五接入 H5）。
+4. 完全缺失：H5 备份导出/导入、快照分享（远端订阅添加 UI 已于阶段十五实施——真机待验）。
+5. 与现有设计冲突：~~远端订阅添加 ×「内置源 ≤2」上限纪律~~（已裁决：上限仅限内置源，用户自添加不计入——阶段十五实施采用零代码隔离）；Compose 树保留 × 维护负担（处置策略见 R7）。
 6. 依赖 GKD 原生 UI 的能力：排除规则编辑、订阅组编辑、快照检查器/分享、分类元编辑（均须 H5 重新设计入口，数据层全部复用既有构件——**不复制第二条组装链**，§二十八.2 纪律）。
 7. 需要 Skip-Ad 自有 UI 重新设计：R2（添加订阅）、R3（排除应用）、R5（快照分享）、R6（备份）、R4（检查器面板）。
 8. 数据格式/升级兼容：R2/R3 走 `addOrModifyRemote`/`SubscriptionConfigStore` 既有 additive-only 通道；R6 备份 zip 格式沿用上游 BackupManager（版本字段兼容旧导出——无存量导出，风险为零起步）；R5 不动 DB。**全部不触碰 Room schema 20 既有表**。
