@@ -65,6 +65,9 @@ tool-results/
 android-app/build/
 android-app/build-tests/
 android-app/build-service-tests/
+# 阶段十一（2026-12-19）签名材料出仓：官方 keystore 永不入库——工作树已移除，
+# 仓库外副本链见 docs/SECURITY.md R2；任何形态密钥/口令回流即 secret-scan 硬失败
+android-app/keystore/
 reports/issue-parse-v820/fresh-window.json
 reports/issue-parse-v821/body-*.md
 fonts-dist/

@@ -102,9 +102,11 @@
 
 **机制化根治（v2.1.32 落地 · 用户明令「永久记录此问题，不要再出现」）**：
 1. **构建期签名铁闸**（skip-ad-v8/gkd-android/build.gradle.kts afterEvaluate）：
-   release 变体 storeFile 必须指向 android-app/keystore/adshield.keystore，
-   否则 GradleException **配置阶段直接失败**——不存在任何静默回退路径。
-   官方证书基线：`05ada6e3f7a4fc6bf77449611c24f51e1ef4caa0a91a5cdd02c4d877738e6f79`。
+   release 变体签名材料必须命中官方 keystore **内容指纹**（阶段十一出仓版 ·
+   2026-12-19：文件 SHA-256 `734a4c12…4f09`，对应证书基线
+   `05ada6e3f7a4fc6bf77449611c24f51e1ef4caa0a91a5cdd02c4d877738e6f79`；
+   GKD_STORE_FILE 可指向仓库外任意路径，但内容指纹不符即 GradleException
+   **配置阶段直接失败**——不存在任何静默回退路径，同路径换钥亦拦截）。
 2. **唯一发布构建入口**：`scripts/release-build.sh <ver> [out.apk]`——四闸缺一
    失败：①干净树；②HEAD 精确命中 tag（消 versionName 后缀）；③GKD_* 四属性
    注入；④产物验证（apksigner 证书 == 基线 + versionName 无 -hash 后缀 +
@@ -112,9 +114,16 @@
    两次事故的形态。
 3. **验签仍保留**：`python3 scripts/apk_cert.py <apk>` 或
    `apksigner verify --print-certs` == 基线；不等 → 立即停止发布。
-4. 凭据（keystore=android-app/keystore/adshield.keystore · alias adshield ·
-   密码 adshield2026——随 git 分发，完整克隆即在位）已内置于
-   release-build.sh，无需手敲。
+4. 凭据（**阶段十一出仓 · 2026-12-19**）：keystore 与口令**不再入仓库任何
+   文件**（工作树口令零残留实测）。凭据链 = 环境变量
+   `GKD_STORE_FILE/GKD_STORE_PASSWORD/GKD_KEY_ALIAS/GKD_KEY_PASSWORD` →
+   仓库外配置 `~/.config/skip-ad/signing.env`（0600，KEY=VALUE 四键）；
+   release-build.sh 自动读取注入（含构建前 keytool 证书身份预验）。
+   官方 keystore 副本：主用 `~/.config/skip-ad/adshield.keystore` + 双独立备份
+   （`~/.local/share/skip-ad-backup/`、`<工作区>/keystore-official-backup/`，
+   均 0600，逐份 keytool+实际签名双验）。仓库工作树已移除 keystore——**git 历史
+   中的既有暴露面仍在（历史重写须所有者单独授权；secret-scan 当前树变绿
+   ≠ 历史泄露已解决）**。
 5. **Debug/Release 签名隔离（阶段九 P0 根治 · 2026-12-19）**：
    - debug buildType 恒用 AGP 标准 debug 身份（`signingConfigs.getByName("debug")`
      → ~/.android/debug.keystore 自动生成）——**即使 GKD_* 属性被注入**
@@ -229,7 +238,10 @@ purge.jsdelivr.net 只清文件层不清 `@main→commit` 解析层：分支引�
 
 - Android SDK：`/home/z/android-sdk`（local.properties 已配）；Gradle 9.8.2 腾讯镜像；单 worker 构建（`-Dorg.gradle.workers.max=1`，低内存环境）。
 - APK 构建：**必须带 GKD_* 签名属性（§5.1，v8.1.8 错签事故教训）**，完整命令见 §5.1；构建后 `apk_cert.py` 验签 + `apk_meta.py` 验版本名无后缀。
-- 官方签名 keystore：`android-app/keystore/adshield.keystore`（证书 SHA-256 `05ada6e3…86f79`，与历史全部正式版一致）。
+- 官方签名 keystore（**阶段十一出仓 · 2026-12-19**）：仓库外
+  `~/.config/skip-ad/adshield.keystore`（主用）+ 双独立备份；证书 SHA-256
+  `05ada6e3…86f79`、文件 SHA-256 `734a4c12…4f09`，与历史全部正式版一致；
+  凭据链与铁闸指纹版见 §5.1 第 1/4 条。
 - 预存测试基线详见 README「单元测试」节。
 - **v2.1.34 沙箱灾后重建配方（2026-12-13 实录）**：①SDK = dl.google.com 直连（cmdline-tools 13114758+，`platforms;android-37.0` 新命名）极快；②Temurin 21 = 清华 Adoptium 镜像 + **`~/.jdks/` 符号链接**（toolchain 自动探测点——`-Dorg.gradle.java.installations.paths` 免手传）；③**Maven Central 直连过慢（26KB/s 级）→ `~/.gradle/init.gradle` 阿里云公共镜像重排**（beforeSettings 移除 MavenRepo → 加阿里云 → 补回 MavenRepo 兜底；Google 仓库 dl.google.com 直连保持首位）——一处配置全部 gradle 调用受益；④git push 挂起时 `-c http.version=HTTP/1.1`（HTTP2 framing 抖动）；⑤R8/打包期 daemon OOM：SIGKILL next-server（SIGSTOP 不回收 RSS）腾内存，构建完立即重启 dev server；⑥**fonts-dist 丢失时从 `origin/extras` worktree 检出字节级恢复**（v2.1.23 缺件即丢件铁律）；⑦灾后凭据链：`~/.config/skip-ad/gh-token` + `~/.gitee-token`（0600）优先重建——§二十一预检第一步。
 - **P12 交叉索引（v2.1.34 · docs/recurring-problems.md）**：「开关存在但引擎不消费」——setMasterOn 只写 enableAutomator 而匹配管线零消费（#2640 实锤）；终局：setMasterOn 双写 enableMatch+enableAutomator + H5 启动 normalize（enableMatch:=masterOn）。规约：任何「开关→行为」改动必须 grep 引擎/服务侧消费点实锚，缺消费点 = 未完成。

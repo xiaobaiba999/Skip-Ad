@@ -43,7 +43,7 @@
 ## 五、发布操作人备忘（keystore 凭据）
 
 - keystore：`android-app/keystore/adshield.keystore`（随 git 分发，不受 `skip-ad-v8/.gitignore` 管辖——完整克隆即在位）
-- alias `adshield` · store/key 密码 `adshield2026`（与 v7 `android-app/README.md` 既有明文一致，keystore 面已收敛）
+- alias `adshield` · store/key 密码 `«REDACTED-2026-12-19-口令已出仓»`（原文 2026-12-19 阶段十一出仓治理移除；本档为历史证据，git 历史在案）
 - 注入命令即 `scripts/release-build.sh` 内置，无需手敲。
 
 ## 六、影响面与用户指引

@@ -16,7 +16,7 @@
 
 ## 二、修复过程
 
-1. **定位**：`GkdSigning.resolveSigningConfig` 在 `GKD_STORE_FILE` 缺失时静默回退 `configs.getByName("debug")`；正确凭据在 v7 `android-app/build.sh`（keystore `android-app/keystore/adshield.keystore` · alias `adshield` · 密码 `adshield2026`）。
+1. **定位**：`GkdSigning.resolveSigningConfig` 在 `GKD_STORE_FILE` 缺失时静默回退 `configs.getByName("debug")`；正确凭据曾记载于 v7 `android-app/build.sh`（keystore `android-app/keystore/adshield.keystore` · alias `adshield` · 密码 `«REDACTED-2026-12-19-口令已出仓»`——原文 2026-12-19 阶段十一出仓治理移除；本档为历史证据，git 历史在案）。
 2. **重建**：tag 打在构建提交上（消后缀）+ GKD_* 四属性注入 → `versionName=8.1.8` 无后缀 · `versionCode=89000` · 证书 `05ada6e3f7a4fc6bf77449611c24f51e1ef4caa0a91a5cdd02c4d877738e6f79`（== v8.1.7 官方证书）· sha256 `f94190c44fdf1030604048edf8a31e5b43fd32318d7f27c30bba35e019f07246` · 3,593,691 字节。
 3. **本地预检**（新增强制步骤）：`update_manifest.py --release-json /tmp/rel.json --apk dist/adshield-v8.1.8.apk` → 签名闸 ✓ 抬码 ✓ SHA/大小 ✓ → exit 3 幂等态（工作流同款校验本地全绿后才推送）。
 4. **发布链**：e902521 提交 → tag 移至该提交 → main 推送 → 远端 tag 删+推（Release 转 draft）→ 删错签资产 + 传官方签资产（digest 三处一致）→ PATCH draft:false 重发布 → release 事件触发工作流。

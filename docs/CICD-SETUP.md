@@ -42,10 +42,10 @@ GitHub 安全策略要求：**通过 git push 创建或更新 `.github/workflows
 
 ### 签名说明
 
-开源演示项目的 keystore 随仓库分发（`android-app/keystore/adshield.keystore`，密码在 `build.sh` 明文——演示项目透明化取舍）。**正式分发请自行更换**：
+开源演示项目的 keystore 曾随仓库分发（历史透明化取舍）；**2026-12-19 阶段十一起官方签名材料已出仓**（仓库外 `~/.config/skip-ad/` 凭据链 + gkd-android 内容指纹铁闸——见 docs/SECURITY.md R2 与 CLAUDE.md §5.1）。**fork 本项目请自行更换签名**：
 
 1. 生成新 keystore 并放入 CI Secrets（`ANDROID_KEYSTORE_BASE64` 等）
-2. 修改 `android-app/build.sh` 签名段从环境变量读取（本地开发可回退仓库 keystore）
+2. 签名段一律从环境变量/CI Secrets 读取（仓库不跟踪任何 keystore 与口令）
 
 ## 流水线行为速览
 

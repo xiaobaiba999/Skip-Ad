@@ -2,6 +2,7 @@ import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 import com.android.build.api.variant.ApplicationVariant
 import com.android.build.api.variant.impl.VariantOutputImpl
+import java.security.MessageDigest
 import li.gkd.gradle.BuildAssetAdapter
 import li.gkd.gradle.BuildAssetVariant
 import li.gkd.gradle.GenerateSourcePathsTask
@@ -71,9 +72,10 @@ android {
      * 静默回退 debug keystore → v2.1.31 以 CN=Android Debug 签名发布 →
      * 全体用户覆盖安装 INSTALL_FAILED_UPDATE_INCOMPATIBLE(-7) 被迫召回。
      * v8.1.8 同型事故后仅靠发布流程人工注入属性（纪律未硬化），本次升级
-     * 为构建期硬闸：**任何 release 变体构建，gkd 签名 storeFile 必须指向
-     * android-app/keystore/adshield.keystore（官方证书
-     * 05ada6e3f7a4fc6bf77449611c24f51e1ef4caa0a91a5cdd02c4d877738e6f79），
+     * 为构建期硬闸：**任何 release 变体构建，gkd 签名材料必须命中官方 keystore
+     * 内容指纹（阶段十一出仓版：SHA-256 ==
+     * 734a4c12fb894b63e1ab07cefc3f6a5d9825c7425a96da46e8c34eb575f44f09，
+     * 对应官方证书 05ada6e3f7a4fc6bf77449611c24f51e1ef4caa0a91a5cdd02c4d877738e6f79），
      * 否则配置阶段直接失败**——不允许任何路径产出非官方签名的 release。
      * 正确构建入口：scripts/release-build.sh（GKD_* 四属性注入 + 构建后
      * 证书/versionName 无后缀/versionCode 递增三验证，唯一发布通道）。
@@ -100,6 +102,15 @@ android {
      * 补丁规则：assemble/package 前缀且任务名不含 debug = 覆盖 release 变体
      * 的聚合任务（assembleGkd / packageGkd 等）——同样视为 release-producing，
      * 必须过闸；变体名带 debug 后缀的任务（assembleGkdDebug 等）不受影响。 */
+    /* ═══ 阶段十一修订（2026-12-19 签名材料出仓 · 内容指纹版铁闸）═══
+     * 官方 keystore 自本阶段起移出仓库工作树（git rm --cached + 物理移除；
+     * 仓库外配置 ~/.config/skip-ad/signing.env + 双独立备份，见
+     * scripts/release-build.sh 闸3 与 docs/SECURITY.md R2）。铁闸锚点由
+     * 「storeFile 路径相等」升级为「文件字节 SHA-256 相等」：密钥库可位于
+     * 仓库外任意路径（GKD_STORE_FILE 注入），但内容必须命中官方 keystore
+     * 文件指纹——同路径换钥/部分篡改均拦截（路径版做不到，且路径版在出仓
+     * 后必然误伤正常构建）。构建后 release-build.sh 闸4b 的 apksigner 证书
+     * 基线验签仍是最终权威。 */
     afterEvaluate {
         // 任务名规范化：剥离模块路径前缀（":gkd-android:assembleGkd" → "assembleGkd"）
         // ——阶段十实测：带前缀的任务名使 startsWith 系列判定失效（聚合任务绕过的第二成因）。
@@ -113,26 +124,34 @@ android {
                 (task.startsWith("package") && !task.contains("debug"))
         }
         if (releaseProducing) {
-            val officialStore = rootProject.file("../android-app/keystore/adshield.keystore")
-            if (!officialStore.isFile) {
+            val officialKeystoreSha256 =
+                "734a4c12fb894b63e1ab07cefc3f6a5d9825c7425a96da46e8c34eb575f44f09"
+            val gkdStore = signing.gkd.storeFile
+            if (gkdStore == null || !gkdStore.isFile) {
                 throw GradleException(
-                    "签名铁闸：官方 keystore 缺失（$officialStore）——" +
-                        "请确认仓库完整克隆（keystore 实际被 git 跟踪〔R2 已知暴露〕，见 docs/SECURITY.md）",
+                    "签名铁闸：官方 keystore 缺失（gkd.storeFile=${gkdStore}）。\n" +
+                        "  官方签名材料已出仓（阶段十一治理）——请用 scripts/release-build.sh 构建\n" +
+                        "  （凭据链：环境变量 GKD_* 四键 → ~/.config/skip-ad/signing.env，0600，仓库外），\n" +
+                        "  或手动注入 GKD_STORE_FILE/GKD_STORE_PASSWORD/GKD_KEY_ALIAS/GKD_KEY_PASSWORD 四属性\n" +
+                        "  （GKD_STORE_FILE 指向仓库外官方 keystore 副本；文件指纹须命中官方基线）",
                 )
             }
-            val gkdStore = signing.gkd.storeFile
-            val isDebugFallback = gkdStore == null ||
+            val isDebugFallback =
                 gkdStore == signingConfigs.getByName("debug").storeFile ||
-                gkdStore.absolutePath.contains(".android/debug.keystore")
-            if (isDebugFallback || gkdStore?.canonicalFile != officialStore.canonicalFile) {
+                    gkdStore.absolutePath.contains(".android/debug.keystore")
+            val storeHash = MessageDigest.getInstance("SHA-256")
+                .digest(gkdStore.readBytes())
+                .joinToString("") { "%02x".format(it) }
+            if (isDebugFallback || storeHash != officialKeystoreSha256) {
                 throw GradleException(
-                    "签名铁闸（v2.1.31 事故根治）：release 变体签名不是官方 keystore。\n" +
-                        "  当前 gkd.storeFile = ${gkdStore}\n" +
-                        "  要求 = $officialStore\n" +
-                        "  根因：GKD_STORE_FILE 构建属性未注入时 GkdSigning 静默回退 debug 签名。\n" +
-                        "  修复：用 scripts/release-build.sh 构建（自动注入 GKD_* 四属性），或手动注入\n" +
-                        "  GKD_STORE_FILE/GKD_STORE_PASSWORD/GKD_KEY_ALIAS/GKD_KEY_PASSWORD 四属性\n" +
-                        "  （口令值见 scripts/release-build.sh，禁止在日志/终端回显口令）",
+                    "签名铁闸（v2.1.31 事故根治 · 阶段十一内容指纹版）：release 变体签名不是官方 keystore。\n" +
+                        "  当前 gkd.storeFile = ${gkdStore}（文件 SHA-256 $storeHash）\n" +
+                        "  要求 = 官方 keystore 文件指纹 $officialKeystoreSha256\n" +
+                        "  根因：GKD_STORE_FILE 未注入（GkdSigning 静默回退 debug 签名）或指向了非官方密钥文件。\n" +
+                        "  修复：用 scripts/release-build.sh 构建（仓库外凭据链自动注入四属性），\n" +
+                        "  或注入 GKD_STORE_FILE 指向官方 keystore 副本（内容指纹须命中基线）。\n" +
+                        "  构建后 release-build.sh 闸4b 仍以 apksigner 证书基线做最终验签。\n" +
+                        "  （禁止在日志/终端回显口令）",
                 )
             }
         }

@@ -97,10 +97,26 @@ echo "▶ 5/6 打包 dex 并对齐 (zip → zipalign)"
 zipalign -f 4 "$BUILD/base.apk" "$BUILD/aligned.apk"
 
 echo "▶ 6/6 签名 (apksigner, v1+v2)"
+# 阶段十一出仓（2026-12-19）：官方 keystore 与口令不再随仓库分发——
+# 口令经环境变量 KS_PASS 或仓库外 ~/.config/skip-ad/signing.env（0600）注入；
+# keystore 经环境变量 KS_FILE 或仓库外 ~/.config/skip-ad/adshield.keystore。
+SIGNING_ENV="$HOME/.config/skip-ad/signing.env"
+if [ -z "${KS_PASS:-}" ] && [ -f "$SIGNING_ENV" ]; then
+  KS_PASS="$(grep -oP '(?<=GKD_STORE_PASSWORD=)\S+' "$SIGNING_ENV" | head -1)"
+fi
+KS_FILE="${KS_FILE:-$HOME/.config/skip/adshield.keystore}"
+if [ ! -f "$KS_FILE" ]; then
+  echo "✗ 官方 keystore 缺失：$KS_FILE（签名材料已出仓——见 android-app/README.md 与 docs/SECURITY.md R2）"
+  exit 1
+fi
+if [ -z "${KS_PASS:-}" ]; then
+  echo "✗ 签名口令缺失：导出 KS_PASS 或配置 $SIGNING_ENV（0600，KEY=VALUE）"
+  exit 1
+fi
 apksigner sign \
-  --ks "$ROOT/keystore/adshield.keystore" \
+  --ks "$KS_FILE" \
   --ks-key-alias adshield \
-  --ks-pass pass:adshield2026 --key-pass pass:adshield2026 \
+  --ks-pass pass:"$KS_PASS" --key-pass pass:"$KS_PASS" \
   --v1-signing-enabled true --v2-signing-enabled true \
   --out "$OUT" "$BUILD/aligned.apk"
 
