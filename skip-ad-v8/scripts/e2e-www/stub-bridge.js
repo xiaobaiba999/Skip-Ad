@@ -321,6 +321,8 @@
     // 数据源：localStorage stubkv_subs（与自定义规则同持久化口径）；默认给一条
     // 667 种子行（removable=false——保护规则渲染依据）。
     // __e2e.subsAddBehavior 可注入：'ok'（默认）| 'duplicate' | 'parse' | 'download' | 'busy'。
+    // v2.1.49（阶段十六 P12 确认链）：桩层同步复刻确认闸——confirmed 缺省/为
+    // false 时入口拒绝（零列表变更、零行写入）；'unconfirmed' 行为注入可显式模拟。
     subsCategoriesJson: () => {
       let subs = [];
       try { subs = JSON.parse(localStorage.getItem("stubkv_subs")); } catch (e) {}
@@ -354,6 +356,11 @@
       window.__e2e.lastSubsAdd = p;
       const url = p && p.url ? String(p.url) : "";
       const behavior = window.__e2e.subsAddBehavior || "ok";
+      // 桩层确认闸（复刻原生 P12 确认链——confirmed 缺省 false 视为未确认）
+      if (!(p && p.confirmed === true)) {
+        setTimeout(() => window.__netCb(cbName, { ok: false, error: "请先在弹窗中勾选确认（含功耗影响）后再添加" }), delay);
+        return;
+      }
       // 桩层协议闸（复刻原生 validateSubscriptionUrl 语义——非 http/https 拒绝）
       if (behavior === "ok" && !/^https?:\/\//i.test(url.trim() || "")) {
         setTimeout(() => window.__netCb(cbName, { ok: false, error: "链接无效：仅支持 http/https 订阅地址" }), delay);
@@ -373,12 +380,99 @@
       let subs = [];
       try { subs = JSON.parse(localStorage.getItem("stubkv_subs") || "[]"); } catch (e) {}
       subs.push({ id: id, name: "E2E 订阅 " + id, version: 1, removable: true,
+        globalGroups: [
+          { key: 0, name: "开屏广告-全局", matchAnyApp: true,
+            apps: [{ id: "com.demo.on", enable: true }, { id: "com.demo.off", enable: false }] },
+        ],
         categories: [
           { key: 0, name: "开屏广告", authorDefault: true, override: null, effective: true, groups: 1, apps: 1 },
           { key: 8, name: "分段广告", authorDefault: false, override: null, effective: false, groups: 1, apps: 1 },
         ] });
       try { localStorage.setItem("stubkv_subs", JSON.stringify(subs)); } catch (e) {}
       setTimeout(() => window.__netCb(cbName, { ok: true, id: id, name: "E2E 订阅 " + id, enabled: true }), delay);
+    },
+
+    // —— v2.1.49（阶段十六 R3）全局组排除（复刻原生三方法最小面）——
+    // 数据源：localStorage stubkv_gg（subsId → { groupKey → { appId → "on"|"off" } }）；
+    // 应用宇宙 = 555000 订阅全局组声明 apps（com.demo.on / com.demo.off）+ 搜索注入。
+    subsGlobalGroupsJson: () => {
+      let subs = [];
+      try { subs = JSON.parse(localStorage.getItem("stubkv_subs") || "[]"); } catch (e) {}
+      const groups = [];
+      subs.forEach(s => {
+        (s.globalGroups || []).forEach(g => {
+          groups.push({ subsId: s.id, subsName: s.name, groupKey: g.key, groupName: g.name,
+            enableOverride: null, groupEnable: true });
+        });
+      });
+      return JSON.stringify({ ok: true, groups: groups });
+    },
+    subsGlobalGroupAppsJson: (payload) => {
+      let p = null;
+      try { p = JSON.parse(payload); } catch (e) {}
+      const subsId = p && p.subsId, groupKey = p && p.groupKey, q = (p && p.query || "").trim();
+      let subs = [];
+      try { subs = JSON.parse(localStorage.getItem("stubkv_subs") || "[]"); } catch (e) {}
+      const sub = subs.find(s => s.id === subsId);
+      const group = sub && (sub.globalGroups || []).find(g => g.key === groupKey);
+      if (!group) return JSON.stringify({ ok: false, error: "全局组不存在（组键不匹配）" });
+      let overrides = {};
+      try {
+        overrides = JSON.parse(localStorage.getItem("stubkv_gg") || "{}")[subsId + ":" + groupKey] || {};
+      } catch (e) {}
+      const declared = (group.apps || []).map(a => ({
+        appId: a.id, appName: a.id, authorDisabled: a.enable === false, nameDisabled: false,
+        declared: true, override: overrides[a.id] || null,
+      }));
+      const searchApps = window.__e2e.ggInstalledApps || [];
+      const hits = q ? searchApps.filter(x =>
+        x.id.toLowerCase().indexOf(q.toLowerCase()) >= 0 ||
+        (x.name || "").toLowerCase().indexOf(q.toLowerCase()) >= 0
+      ).map(x => ({
+        appId: x.id, appName: x.name || x.id, authorDisabled: false, nameDisabled: false,
+        declared: false, override: overrides[x.id] || null,
+      })) : [];
+      const merged = declared.concat(hits.filter(h => !declared.some(d => d.appId === h.appId)));
+      return JSON.stringify({ ok: true, apps: merged, total: merged.length, truncated: false });
+    },
+    subsGlobalGroupAppSetAsync: (payload, cbName) => {
+      window.__e2e.ggSetCalls = (window.__e2e.ggSetCalls || 0) + 1;
+      let p = null;
+      try { p = JSON.parse(payload); } catch (e) {}
+      window.__e2e.lastGgSet = p;
+      const subsId = p && p.subsId, groupKey = p && p.groupKey, appId = p && p.appId;
+      const action = p && p.action, confirmed = !!(p && p.confirmed);
+      let subs = [];
+      try { subs = JSON.parse(localStorage.getItem("stubkv_subs") || "[]"); } catch (e) {}
+      const sub = subs.find(s => s.id === subsId);
+      const group = sub && (sub.globalGroups || []).find(g => g.key === groupKey);
+      if (!group) {
+        setTimeout(() => window.__netCb(cbName, { ok: false, error: "全局组不存在（组键不匹配）" }), 0);
+        return;
+      }
+      const authorDisabled = (group.apps || []).some(a => a.id === appId && a.enable === false);
+      // 复刻原生确认闸：作者停用应用的 on 未确认 → needConfirm
+      if (action === "on" && authorDisabled && !confirmed) {
+        setTimeout(() => window.__netCb(cbName, {
+          ok: false, needConfirm: true,
+          error: "该应用已被订阅作者停用，强制启用将覆盖作者设定（可能引发误触）——请在弹窗中确认后重试",
+          warnings: "「" + group.name + "」组：订阅作者已在该组中停用此应用",
+        }), 0);
+        return;
+      }
+      let all = {};
+      try { all = JSON.parse(localStorage.getItem("stubkv_gg") || "{}"); } catch (e) {}
+      const key = subsId + ":" + groupKey;
+      const overrides = all[key] || {};
+      if (action === "on") overrides[appId] = "on";
+      else if (action === "off") overrides[appId] = "off";
+      else delete overrides[appId];
+      all[key] = overrides;
+      try { localStorage.setItem("stubkv_gg", JSON.stringify(all)); } catch (e) {}
+      setTimeout(() => window.__netCb(cbName, {
+        ok: true, action: action, override: overrides[appId] || null,
+        changed: 1, unchanged: 0, invalid: 0, restricted: 0,
+      }), 0);
     },
   };
 })();

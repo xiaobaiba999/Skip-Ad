@@ -6,6 +6,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
 import li.gkd.db.SubsCategoryConfig
 
 /**
@@ -378,5 +379,28 @@ class SubsCategoryControlsTest {
             SubsCategoryControls.validateSubscriptionUrl("https://" + "a".repeat(3000))!!.contains("过长"),
             "超长拒绝必须说明原因",
         )
+    }
+
+    /* ───────── v2.1.49（阶段十六 P12 确认链）：确认闸（confirmed 入口校验）───────── */
+
+    @Test
+    fun addSubscriptionRequiresExplicitConfirmation() = runBlocking {
+        // ⓪ 未确认请求入口拒绝（合法 URL 也拒——闸在 URL 校验后、DB/网络前；
+        // 纯门路径无 DB 访问，无需 DesktopRuntime 夹具）
+        val rejected = SubsCategoryControls.addSubscriptionJson("https://example.com/gkd.json5", confirmed = false)
+        assertTrue(rejected.contains("\"ok\":false"), "未确认必须拒绝：$rejected")
+        assertTrue(
+            rejected.contains("勾选确认"),
+            "拒绝文案必须指向勾选确认动作（可操作性）：$rejected",
+        )
+        // ① URL 闸优先于确认闸（错误信息与确认无关——先纠输入再纠确认）
+        val badUrl = SubsCategoryControls.addSubscriptionJson("javascript:alert(1)", confirmed = false)
+        assertTrue(
+            badUrl.contains("http/https") && !badUrl.contains("勾选确认"),
+            "非法 URL 先于确认闸给出 URL 错误：$badUrl",
+        )
+        // ② 空串：URL 闸先拒（同上——先纠输入）
+        val blank = SubsCategoryControls.addSubscriptionJson("", confirmed = false)
+        assertTrue(blank.contains("请输入"), "空值先于确认闸：$blank")
     }
 }
