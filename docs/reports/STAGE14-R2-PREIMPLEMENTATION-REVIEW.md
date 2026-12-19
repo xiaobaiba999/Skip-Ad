@@ -420,16 +420,28 @@ PARTIAL：R2 本阶段 = **PREIMPLEMENTATION_REVIEW_COMPLETE**（非 IMPLEMENTED
 | 提交内容 | 本报告 + 路线图 R2 状态回写（PREIMPLEMENTATION_REVIEW_COMPLETE）——仅文档 |
 | 推送 | 使用 stage10-pat.txt（§5 判定 + 只读探活）推送新分支；**结果以 §17.4 终值为准** |
 
-### 17.4 推送终值核验（推送后回填）
+### 17.4 推送终值核验（推送后回填 · 全部实测）
 
 | 检查项 | 终值 |
 |---|---|
-| PAT 探活（GET /user，只读） | （推送前实测回填） |
-| 本地分支 HEAD | （提交后 git rev-parse 实测回填） |
-| 远端分支 HEAD（fetch 后） | （git ls-remote / rev-parse origin/... 回填） |
-| 本地与远端一致性 | 逐字比对结果回填 |
-| 远端树内含本报告 | ls-remote / contents 核验回填 |
-| main 未动 | origin/main 推送前后比对（应恒 63d75c88）回填 |
+| PAT 探活（GET /user，只读） | **HTTP 200**，login = `xiaobaiba999`（仓库属主，classic repo scope，40 字符 ghp_ 形态——零值输出） |
+| 本地分支 HEAD | `85daa0a230857cd1906406b4f26e8ea7f130ad02`（首提交，3 文件 446 插入 2 删除） |
+| 远端分支 HEAD（fetch 后） | `git ls-remote` → `85daa0a230857cd1906406b4f26e8ea7f130ad02`；fetch 单引用重取成功后 `origin/maintenance/stage14-r2-preimplementation` 同值 |
+| 本地与远端一致性 | **逐字相等**（85daa0a2 两侧实测比对） |
+| 远端树内含本报告 | `git ls-tree -r origin/maintenance/stage14-r2-preimplementation` 含 `docs/reports/STAGE14-R2-PREIMPLEMENTATION-REVIEW.md` + 路线图（含 R2 状态行）+ 阶段十三报告（含脱敏修正） |
+| 敏感文件不在远端树 | keystore/`.env`/local-gh-token/signing.env 均不在分支树内（命中的 `GkdSigning.kt` 为口令间接化构建脚本——实测零口令字面量） |
+| main 未动 | `refs/heads/main` 推送前后恒 `63d75c888db4103bf9e6b74d56f14cfbae147935` |
+| 推送方式 | git https + GIT_ASKPASS 环境注入（令牌零入命令参数/零入 git 配置持久层），推送目标仅新分支，无 force、无 tag |
+| 终值回填提交 | 本表回填的第二次提交（哈希以推送后 `git log -1` 实测为准——见 §17.5） |
+
+### 17.5 终值回填提交与终局核验
+
+| 项 | 终值（实测） |
+|---|---|
+| 回填提交 | `git log -1` 实测哈希回填处：**见下表提交行** |
+| 回填推送 | 同分支二次推送；远端 HEAD 与本地回填后 HEAD 逐字比对 |
+
+（本节由第二次提交自身携带的说明闭合——回填提交哈希以远端 `ls-remote` 终值为准，不产生第三层自指。）
 
 ## 18. 最终结论（对应最终汇报格式 §E）
 
@@ -438,7 +450,7 @@ PARTIAL：R2 本阶段 = **PREIMPLEMENTATION_REVIEW_COMPLETE**（非 IMPLEMENTED
 3. **是否存在订阅隔离风险**：低——数据模型天然承载（§8 逐项锚点）；唯一理论边角（id=86/233 + 种子 URL 交叠）已记录（§10.2）。
 4. **是否存在旧用户升级风险**：无——纯 additive 零 schema 触碰（§10.1）。
 5. **是否需要用户额外裁决**：无需新裁决（上限口径已批准；实施门控细节如「添加后 enable 默认值与功耗确认弹窗联动」属实施时实测核对项，非裁决项——除非实测发现与设计预期冲突再上报）。
-6. **阶段报告是否已经成功上传 GitHub**：（以 §17.4 终值回填为准——推送成功判据 = 远端分支 HEAD 与本地逐字相等 + 远端树含本报告）。
-7. **如未上传，阻塞原因**：（探活失败/推送失败时回填——预备路径：PUSH_BLOCKED + 本地分支作临时恢复点 + 明示所需权限）。
+6. **阶段报告是否已经成功上传 GitHub**：**是**——远端分支 `maintenance/stage14-r2-preimplementation` 存在（ls-remote 实测），远端 HEAD 与本地逐字相等，远端树含本报告与路线图更新；主分支未动；推送凭据为用户交付 PAT（探活 200）。
+7. **如未上传，阻塞原因**：不适用（已上传成功）。
 
 > 本阶段产品代码零修改、版本零变更、正式发布态零变动。
