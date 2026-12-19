@@ -39,8 +39,8 @@
 
 | 检查 | 结果 |
 |---|---|
-| 远端分支存在 | `git ls-remote origin maintenance/stage13-gkd-integration` 返回分支 HEAD（终值经推送后的核验提交回填 §3.1——阶段十二「计数自指」规约的延续：远端核验值以推送后实时输出为准） |
-| 远端 HEAD == 本地 HEAD | 逐字比对（实测） |
+| 远端分支存在 | `git ls-remote origin maintenance/stage13-gkd-integration` → `d79672ee6f69246c138ab8bd06eee54fc120d6eb`（与本阶段首提交逐字相等，推送后实测） |
+| 远端 HEAD == 本地 HEAD | 推送后实时比对相等；后续「核验值回填提交」落地后以推送终值为准（见 §3.1 终值表） |
 | 推送文件范围 | 仅本阶段两个新增文档（见 §3）——**不含任何凭据/keystore/APK/构建产物**（secret-scan 推送前复跑 exit 0） |
 | 未推送 main | main 远端仍 `63d75c88`（推送前后 ls-remote 比对，实测未变） |
 | 可拉取性 | fetch 该分支单引用成功（实测） |
@@ -78,12 +78,17 @@ COMPLETE 12 项 · PARTIAL 6 项 · MISSING 2 项 · NOT_INTEGRATED 4 项（Comp
 
 ## 3. 本阶段新增提交
 
+### 3.1 提交清单与远端终值（核验值回填后为准）
+
 | # | 提交 | 内容 |
 |---|---|---|
-| 1 | `docs(roadmap): GKD 核心能力迁移整合路线图…` | `docs/architecture/GKD-CORE-INTEGRATION-ROADMAP.md`（A–F 全节 + 五域差距表 + 十问矩阵 + E1–E5 分阶段计划 + 上游同步六件套） |
-| 2 | `docs(stage13): 阶段十三执行报告…` | 本报告 |
+| 1 | `d79672ee`（首推已上远端） | `docs(roadmap): GKD 核心能力迁移整合路线图…`——`docs/architecture/GKD-CORE-INTEGRATION-ROADMAP.md`（A–F 全节） |
+| 2 | `d79672ee`（同一提交含） | 本报告首版（含推送前证据）；远端 contents API 实测 HTTP 200 |
+| 3 | 核验值回填提交（哈希以本提交落地后 `git log -1` 实时输出为准，远端终值随后补推） | 本节终值回填 |
 
-（提交哈希与远端分支 HEAD 在推送后经一次「核验值回填提交」补齐——计数自指规约沿用阶段十二定案：一切计数/哈希以 git 实时输出为唯一权威。）
+**远端终值（推送实测）**：首次推送 `d79672ee` 上远端；`git fetch` 单引用成功；`refs/heads/main` 推送前后均为 `63d75c88`（未动）；分支树内两文档 HTTP 200，`android-app/keystore/adshield.keystore` 与 `signing.env` 探测 404（不在分支树）。
+
+（计数自指规约沿用阶段十二定案：一切计数/哈希以 git 实时输出为唯一权威。）
 
 ## 4. 自动化测试与验证（本阶段实跑）
 
