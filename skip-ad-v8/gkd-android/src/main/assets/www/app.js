@@ -2881,10 +2881,14 @@ function scSet(item, action, okMsg) {
   });
 }
 
-/* ══════════ v2.1.48（阶段十五 R2）用户添加远端订阅 ══════════
+/* ══════════ v2.1.48（阶段十五 R2）· v2.1.49（阶段十六 P12 确认链）用户添加远端订阅 ══════════
  * 入口：订阅规则分类卡头「添加订阅」按钮；JS 侧零订阅解析逻辑（前端只做
- * 体验预检——空值/协议/含空格，最终校验与全部业务在原生层：subsAddAsync
+ * 体验预检——空值/协议/含空格/未确认，最终校验与全部业务在原生层：subsAddAsync
  * → SubsCategoryControls.addSubscriptionJson → addOrModifyRemote 既有链）。
+ * P12 确认链（阶段十六修正）：功耗影响确认 = 显式勾选框（默认不勾——无默认
+ * 勾选/无自动确认/无隐式同意）；未勾选点「添加并启用」→ 红字提示 + 弹窗不关
+ * + 零 netCall；确认状态经 payload {url, confirmed} 传入原生层做二次校验
+ * （未确认请求入口拒绝——零行写入零联网）。点击「添加」不再被等同为同意启用。
  * 防抖三闸：弹窗确认即关（重开才能再发）+ 卡头按钮 disabled 至回调 +
  * 原生 tryWithStateLock（锁忙返回 Busy）。
  * 硬超时兜底（§十桥回调铁律）：原生 ktor requestTimeout 15s——JS 侧 30s
@@ -2907,26 +2911,31 @@ function openSubsAddDialog() {
             'placeholder="https://example.com/gkd.json5" autocomplete="off" inputmode="url">' +
         "</div>" +
         '<div class="sub-note subs-add-hint" id="subs-add-hint" style="display:none"></div>' +
-        '<div class="sub-note" style="margin-top:6px">仅支持 http/https 地址；<b class="hl">功耗与开启的订阅挂钩</b>——分类开的越多耗电越多，添加后可在分类开关里按需关闭</div>' +
+        '<label class="subs-add-consent">' +
+          '<input type="checkbox" id="subs-add-consent">' +
+          '<span>已了解<b class="hl">功耗与开启的订阅挂钩</b>（分类开的越多耗电越多，添加后可在分类开关里按需关闭），确认添加并启用本订阅</span>' +
+        "</label>" +
       "</div>" +
       '<div class="dlg-foot">' +
         '<button type="button" class="btn btn-ghost" data-act="no">取消</button>' +
-        '<button type="button" class="btn btn-primary" data-act="yes">添加</button>' +
+        '<button type="button" class="btn btn-primary" data-act="yes">添加并启用</button>' +
       "</div>" +
     "</div>");
   const input = () => wrap.querySelector("#subs-add-url");
+  const consent = () => wrap.querySelector("#subs-add-consent");
   const hint = (msg) => {
     const h = wrap.querySelector("#subs-add-hint");
     if (!h) return;
     h.textContent = msg || "";
     h.style.display = msg ? "" : "none";
   };
-  /* 前端预检（体验层——原生 validateSubscriptionUrl 是权威终检） */
-  function preflight(url) {
+  /* 前端预检（体验层——原生 validateSubscriptionUrl + 确认闸是权威终检） */
+  function preflight(url, confirmed) {
     if (!url) return "请输入订阅地址";
     if (/\s/.test(url)) return "链接中不能有空格——请粘贴完整直链";
     if (!/^https?:\/\//i.test(url)) return "仅支持 http/https 订阅地址";
     if (url.length > 2048) return "链接过长——请使用订阅直链";
+    if (!confirmed) return "请先勾选确认（含功耗影响）后再添加";
     return "";
   }
   wrap.addEventListener("input", () => hint(""));
@@ -2942,14 +2951,15 @@ function openSubsAddDialog() {
     if (act === "no") { dlgClose(); return; }
     if (act === "yes") {
       const url = (input() && input().value.trim()) || "";
-      const err = preflight(url);
+      const confirmed = !!(consent() && consent().checked);
+      const err = preflight(url, confirmed);
       if (err) { hint(err); return; }
       dlgClose();
-      subsAddRun(url);
+      subsAddRun(url, confirmed);
     }
   });
 }
-function subsAddRun(url) {
+function subsAddRun(url, confirmed) {
   const btn = $("#subs-cat-add");
   subsAddPending = true;
   if (btn) { btn.disabled = true; btn.textContent = "添加中…"; }
@@ -2959,8 +2969,11 @@ function subsAddRun(url) {
     settled = true;
     subsAddPending = false;
     if (btn) { btn.disabled = false; btn.textContent = "添加订阅"; }
-    if (r && r.ok) {
-      toast("已添加订阅「" + (r.name || ("#" + r.id)) + "」——分类开关已就绪，可按需关闭");
+    if (r && r.ok && r.enabled !== false) {
+      toast("已添加并启用订阅「" + (r.name || ("#" + r.id)) + "」——分类开关已就绪，可按需关闭");
+      renderSubsCategories();
+    } else if (r && r.ok) {
+      toast("已添加订阅「" + (r.name || ("#" + r.id)) + "」，但启用未完成——请稍后在分类开关确认");
       renderSubsCategories();
     } else if (timedOut) {
       toast("添加请求超时未返回——请稍后在列表确认结果或重试");
@@ -2969,7 +2982,7 @@ function subsAddRun(url) {
     }
   };
   const timer = setTimeout(() => finish(null, true), SUBS_ADD_DEADLINE_MS);
-  netCall("subsAddAsync", JSON.stringify({ url: url })).then(r => {
+  netCall("subsAddAsync", JSON.stringify({ url: url, confirmed: !!confirmed })).then(r => {
     clearTimeout(timer);
     finish(r, false);
   }).catch(() => {
@@ -3359,30 +3372,38 @@ function saMasterSet(item, enable) {
 function bindSubsAppTabs() {
   const tabSearch = $("#sa-tab-search");
   const tabBrowse = $("#sa-tab-browse");
+  const tabGg = $("#sa-tab-gg");
   if (!tabSearch || !tabBrowse || tabSearch.dataset.bound) return;
   tabSearch.dataset.bound = "1";
   tabBrowse.dataset.bound = "1";
+  if (tabGg) tabGg.dataset.bound = "1";
   const rows = $("#sa-list-rows");
   const more = $("#sa-list-more");
   tabSearch.addEventListener("click", () => {
     tabSearch.classList.add("active");
     tabBrowse.classList.remove("active");
+    if (tabGg) { tabGg.classList.remove("active"); tabGg.setAttribute("aria-selected", "false"); }
     tabSearch.setAttribute("aria-selected", "true");
     tabBrowse.setAttribute("aria-selected", "false");
     $("#sa-search-row").style.display = "";
     $("#subs-app-body").style.display = "";
     $("#sa-browse-body").hidden = true;
+    const ggBody = $("#sa-gg-body");
+    if (ggBody) ggBody.hidden = true;
     const note = $("#subs-app-note");
     if (note) note.textContent = "搜应用名或包名（如：哔哩哔哩 / 微信 / douyin）——精确到单个规则组";
   });
   tabBrowse.addEventListener("click", () => {
     tabBrowse.classList.add("active");
     tabSearch.classList.remove("active");
+    if (tabGg) { tabGg.classList.remove("active"); tabGg.setAttribute("aria-selected", "false"); }
     tabBrowse.setAttribute("aria-selected", "true");
     tabSearch.setAttribute("aria-selected", "false");
     $("#sa-search-row").style.display = "none";
     $("#subs-app-body").style.display = "none";
     $("#sa-browse-body").hidden = false;
+    const ggBody = $("#sa-gg-body");
+    if (ggBody) ggBody.hidden = true;
     const note = $("#subs-app-note");
     if (note) note.textContent = "逐应用浏览订阅规则——总开关一键关停单应用，点行展开精调";
     /* v2.1.31（#2466）：进浏览视图同步「只看本机应用」开关回显 */
@@ -3391,6 +3412,25 @@ function bindSubsAppTabs() {
     saBrowseTotal = -1;
     saBrowseLoad();
   });
+  /* v2.1.49（阶段十六 R3）：全局组排除页签——切换即加载全局组清单 */
+  if (tabGg) {
+    tabGg.addEventListener("click", () => {
+      tabGg.classList.add("active");
+      tabSearch.classList.remove("active");
+      tabBrowse.classList.remove("active");
+      tabGg.setAttribute("aria-selected", "true");
+      tabSearch.setAttribute("aria-selected", "false");
+      tabBrowse.setAttribute("aria-selected", "false");
+      $("#sa-search-row").style.display = "none";
+      $("#subs-app-body").style.display = "none";
+      $("#sa-browse-body").hidden = true;
+      const ggBody = $("#sa-gg-body");
+      if (ggBody) ggBody.hidden = false;
+      const note = $("#subs-app-note");
+      if (note) note.textContent = "全局组默认在所有应用生效——按应用精确排除/强制启用（GKD ExcludeData 通道）";
+      renderSaGgGroups();
+    });
+  }
   /* v2.1.31（#2466）：本机过滤开关——切换即整段重置重拉（total/分页口径
    * 随过滤变化，不能只改文案）。 */
   const installedSw = document.getElementById("sa-installed-only");
@@ -3480,6 +3520,181 @@ function bindSubsAppTabs() {
     });
   }
 }
+
+/* ══════════ v2.1.49（阶段十六 R3）全局组排除（ExcludeData 通道 H5 化）══════════
+ * 上游 SubsGlobalGroupExcludePage 的等价物：全局组默认在<b>所有应用</b>上生效，
+ * 本页签按应用三态控制（开=强制启用〔!pkg〕/ 关=排除〔pkg〕/ 恢复默认=清键），
+ * 数据与写入全走 GKD 原生通道（subsGlobalGroupsJson / subsGlobalGroupAppsJson
+ * / subsGlobalGroupAppSetAsync → RuleGroupConfigService prepare→apply）。
+ * P12 同族确认链：对「作者已停用 / 被组名覆盖」的应用做强制启用时，原生层
+ * needConfirm 回传警告 → 页内确认弹窗（uiConfirm——P7 禁 window.confirm）→
+ * confirmed=true 重发才落库；未确认不落库。 */
+let saGgCurrent = null; // 当前编辑组 {subsId, groupKey, groupName}
+let saGgSearchTimer = null;
+function renderSaGgGroups() {
+  const list = $("#sa-gg-list");
+  if (!list) return;
+  saGgCurrent = null;
+  const detail = $("#sa-gg-detail");
+  if (detail) detail.hidden = true;
+  list.hidden = false;
+  if (!HAS_BRIDGE) { list.innerHTML = '<div class="empty">仅 APK 内可管理</div>'; return; }
+  let d = null;
+  try { d = JSON.parse(AndroidApp.subsGlobalGroupsJson()); } catch (e) {}
+  if (!d || !d.ok) {
+    list.innerHTML = '<div class="empty">' + esc((d && d.error) || "全局组加载失败，稍后重试") + "</div>";
+    return;
+  }
+  const groups = d.groups || [];
+  if (!groups.length) {
+    list.innerHTML = '<div class="empty">当前订阅没有全局组（全局组=在所有应用上生效的规则组）</div>';
+    return;
+  }
+  let html = "";
+  groups.forEach(g => {
+    const badge = g.enableOverride === true ? '<span class="sc-badge sc-badge-on">组已强制开</span>'
+      : g.enableOverride === false ? '<span class="sc-badge sc-badge-off">组已强制关</span>'
+      : (g.groupEnable ? '<span class="sc-badge sc-badge-author-on">组生效中</span>' : '<span class="sc-badge sc-badge-author-off">组级默认关</span>');
+    html += '<div class="subs-grp">' +
+      '<div class="subs-grp-hd">' +
+        '<span class="subs-grp-name">' + esc(g.groupName) + '</span>' +
+        '<span class="chip">' + esc(g.subsName || ("订阅#" + g.subsId)) + '</span>' + badge +
+      '</div>' +
+      '<div class="subs-grp-bd"><div class="sub-note" style="padding:2px 0">点开按应用排除——' +
+        '全局组默认在所有应用生效；被排除的应用该组规则即刻退出评估</div>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;padding:4px 0">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-sa-gg-open data-subs="' + g.subsId +
+        '" data-gkey="' + g.groupKey + '" data-gname="' + esc(g.groupName) + '">按应用排除</button>' +
+      "</div></div></div>";
+  });
+  list.innerHTML = html;
+}
+/* 组详情（按应用排除编辑面） */
+function saGgOpenDetail(subsId, groupKey, groupName) {
+  saGgCurrent = { subsId: subsId, groupKey: groupKey, groupName: groupName };
+  const list = $("#sa-gg-list");
+  const detail = $("#sa-gg-detail");
+  if (list) list.hidden = true;
+  if (!detail) return;
+  detail.hidden = false;
+  const title = $("#sa-gg-title");
+  if (title) title.textContent = "「" + groupName + "」· 按应用排除";
+  const search = $("#sa-gg-search");
+  if (search) search.value = "";
+  saGgLoadApps();
+}
+function saGgLoadApps() {
+  if (!saGgCurrent) return;
+  const box = $("#sa-gg-apps");
+  if (!box) return;
+  if (!HAS_BRIDGE) { box.innerHTML = '<div class="empty">仅 APK 内可管理</div>'; return; }
+  const q = ($("#sa-gg-search") && $("#sa-gg-search").value || "").trim();
+  let d = null;
+  try {
+    d = JSON.parse(AndroidApp.subsGlobalGroupAppsJson(JSON.stringify({
+      subsId: saGgCurrent.subsId, groupKey: saGgCurrent.groupKey, query: q,
+    })));
+  } catch (e) {}
+  if (!d || !d.ok) {
+    box.innerHTML = '<div class="empty">' + esc((d && d.error) || "应用清单加载失败，稍后重试") + "</div>";
+    return;
+  }
+  const apps = d.apps || [];
+  if (!apps.length) {
+    box.innerHTML = '<div class="empty">' + (q
+      ? "没有匹配的应用——试试包名片段（如 com.ss）；不输查询可看作者声明/已覆写的应用"
+      : "该组没有声明应用——搜索应用名/包名后可排除任意已安装应用") + "</div>";
+    return;
+  }
+  let html = "";
+  apps.forEach(a => {
+    const overridden = a.override === "on" || a.override === "off";
+    const badge = a.override === "off" ? '<span class="sc-badge sc-badge-off">已排除</span>'
+      : a.override === "on" ? '<span class="sc-badge sc-badge-on">已强制启用</span>'
+      : a.authorDisabled ? '<span class="sc-badge sc-badge-author-off">作者已停用</span>'
+      : a.nameDisabled ? '<span class="sc-badge sc-badge-author-off">被同名应用组覆盖</span>' : "";
+    const meta = [a.appId, a.declared ? "组声明应用" : "已安装/搜索命中"].join(" · ") +
+      (d.truncated ? "" : "");
+    html += '<div class="cr-item sg-row' + (a.override === "off" ? " off" : "") + '"' +
+      ' data-subs="' + saGgCurrent.subsId + '" data-gkey="' + saGgCurrent.groupKey +
+      '" data-app="' + esc(a.appId) + '"' +
+      (a.authorDisabled || a.nameDisabled ? ' data-gg-warn="1"' : '') + '>' +
+      '<div class="cr-main">' +
+        '<div class="sc-line1"><span class="cr-name">' + esc(a.appName) + '</span>' + badge + '</div>' +
+        '<div class="cr-meta">' + esc(meta) + '</div>' +
+      '</div>' +
+      '<div class="cr-ops">' +
+        (overridden ? '<button type="button" class="sc-reset" data-gg-reset aria-label="恢复默认">恢复默认</button>' : "") +
+        '<label class="switch"><input type="checkbox" data-gg-toggle ' +
+          (a.override === "off" ? "" : "checked") +
+          ' aria-label="该应用启用全局组「' + esc(saGgCurrent.groupName) + '」"><span class="slider"></span></label>' +
+      '</div>' +
+    '</div>';
+  });
+  if (d.truncated) {
+    html += '<div class="sub-note" style="margin-top:6px">结果超过 ' + apps.length +
+      ' 条被截断——用更精确的搜索词缩小范围</div>';
+  }
+  box.innerHTML = html;
+}
+/* 三态写入（含 needConfirm 确认链） */
+function ggSet(item, action, confirmed) {
+  if (!saGgCurrent) return;
+  netCall("subsGlobalGroupAppSetAsync", JSON.stringify({
+    subsId: saGgCurrent.subsId, groupKey: saGgCurrent.groupKey,
+    appId: item.dataset.app, action: action, confirmed: !!confirmed,
+  })).then(r => {
+    if (r && r.ok) {
+      toast(action === "off" ? "已排除该应用（组规则即刻退出评估）"
+        : action === "on" ? "已强制启用该应用"
+        : "已恢复默认（作者设定/组默认生效）");
+      saGgLoadApps();
+    } else if (r && r.needConfirm) {
+      uiConfirm("强制启用该应用？",
+        (r.error || "该应用已被订阅作者停用，强制启用将覆盖作者设定（可能引发误触）。") +
+        (r.warnings ? "\n\n" + r.warnings : ""),
+        () => { ggSet(item, "on", true); }, "强制启用");
+    } else {
+      toast((r && r.error) || "操作失败，稍后重试");
+    }
+  });
+}
+/* 事件绑定（幂等：dataset.bound 守卫——与 bindSubsAppTabs 同模式） */
+(function () {
+  const ggBody = $("#sa-gg-body");
+  if (!ggBody || ggBody.dataset.bound) return;
+  ggBody.dataset.bound = "1";
+  ggBody.addEventListener("click", ev => {
+    const open = ev.target.closest("[data-sa-gg-open]");
+    if (open) {
+      saGgOpenDetail(+open.dataset.subs, +open.dataset.gkey, open.dataset.gname);
+      return;
+    }
+    const back = ev.target.closest("#sa-gg-back");
+    if (back) { renderSaGgGroups(); return; }
+    const reset = ev.target.closest("[data-gg-reset]");
+    if (reset) {
+      const item = reset.closest(".sg-row");
+      if (!item) return;
+      uiConfirm("恢复默认？", "该应用将回到全局组的默认生效状态（所有应用默认生效；作者已停用的恢复停用）。",
+        () => { ggSet(item, "follow"); }, "恢复默认");
+    }
+  });
+  ggBody.addEventListener("change", ev => {
+    const t = ev.target.closest("[data-gg-toggle]");
+    if (!t) return;
+    const item = t.closest(".sg-row");
+    if (!item) return;
+    ggSet(item, t.checked ? "on" : "off");
+  });
+  const search = $("#sa-gg-search");
+  if (search) {
+    search.addEventListener("input", () => {
+      if (saGgSearchTimer) clearTimeout(saGgSearchTimer);
+      saGgSearchTimer = setTimeout(saGgLoadApps, 400);
+    });
+  }
+})();
 
 /* v2.1.18 自定义规则页服务未运行警示（#2234「自定义规则跳过无效」根因
  * 实锤：该用户与 #2238/#2239（v2.1.17）上传日志均显示「无障碍服务未运行

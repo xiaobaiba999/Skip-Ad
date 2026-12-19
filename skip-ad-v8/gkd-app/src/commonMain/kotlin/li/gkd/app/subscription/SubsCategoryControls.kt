@@ -58,6 +58,9 @@ object SubsCategoryControls {
      * MAX_SEARCH_APPS 封顶同一防御口径。 */
     internal const val APP_LIST_PAGE_SIZE = 30
 
+    /** v2.1.49（阶段十六 R3）：单全局组「按应用排除」行上限（桥 JSON 防御口径）。 */
+    internal const val MAX_GLOBAL_EXCLUDE_ROWS = 50
+
     /**
      * v2.1.43 应用广告规则一键开（#2902/#2901/#2882/#2897 微信全家桶实锤
      * 驱动——「微信所有都用不了」的根因即广告类分类默认关 + 逐组翻开关
@@ -454,7 +457,301 @@ object SubsCategoryControls {
             }
         }
 
+    /**
+     * v2.1.49（阶段十六 R3）：全局组排除——全局组清单（H5「按应用精确开关」
+     * 第三页签「全局组排除」入口数据面）。
+     *
+     * 语义（上游 SubsGlobalGroupExcludePage 的 H5 等价物 · §二十八.2 纪律——
+     * 数据层全部复用既有 GKD 构件，零新引擎面）：
+     * · 只列**可管理启用订阅**的全局组（manageableSubsItems 与搜索/浏览同口径）；
+     * · enableOverride 三态：globalGroupConfigs 覆写（null=跟随组默认）；
+     * · groupEnable = 组级开关覆写 ?: 组作者 enable ?: true（[RuleGroupPolicy
+     *   .getGroupEnabled] 同源语义——展示面）。
+     */
+    suspend fun globalGroupsJson(): String =
+        withContext(Dispatchers.IO) {
+            val loaded = SubscriptionRepository.snapshotFlow.value
+            val snapshot = (loaded as? Loadable.Ready)?.value
+            if (snapshot == null) {
+                return@withContext "{\"ok\":false,\"error\":\"订阅库未就绪，请稍后重试\"}"
+            }
+            val items =
+                try {
+                    manageableSubsItems(Db.subsItemDao.queryAll())
+                } catch (_: Throwable) {
+                    emptyList()
+                }
+            val configs =
+                try {
+                    SubscriptionConfigStore.capture()
+                } catch (_: Throwable) {
+                    null
+                }
+            val ggConfigs =
+                configs?.globalGroupConfigs.orEmpty()
+                    .associateBy { it.subsId to it.groupKey }
+            val entries = mutableListOf<String>()
+            for (item in items) {
+                val sub = snapshot.subscriptions[item.id] ?: continue
+                sub.globalGroups.forEach { g ->
+                    val config = ggConfigs[item.id to g.key]
+                    entries +=
+                        "{\"subsId\":${item.id}" +
+                            ",\"subsName\":" + jsonStr(sub.name) +
+                            ",\"groupKey\":${g.key}" +
+                            ",\"groupName\":" + jsonStr(g.name) +
+                            ",\"enableOverride\":" + (config?.enable?.toString() ?: "null") +
+                            ",\"groupEnable\":" +
+                            (config?.enable ?: g.enable ?: true) +
+                            "}"
+                }
+            }
+            if (entries.isEmpty()) {
+                "{\"ok\":true,\"groups\":[]}"
+            } else {
+                "{\"ok\":true,\"groups\":[${entries.joinToString(",")}]}"
+            }
+        }
+
+    /**
+     * v2.1.49（阶段十六 R3）：全局组排除——单组「按应用排除」编辑数据面。
+     *
+     * 行宇宙 = 组声明应用（group.apps ∪ rules' apps）∪ 用户覆写（excludeData
+     * .appIds/activityIds 的 app 键）∪ 安装目录搜索命中（installedApps 由桥层
+     * 传入——commonMain 不触 PackageManager）。空 query = 声明+覆写行；非空
+     * query = 全宇宙过滤（装了的应用可搜到再排除——上游同 UX）。
+     *
+     * 每行 override 三态：excludeData.appIds[appId] 上游语义（value==true 即
+     * 字符串「pkg」= 该组在此应用被排除/停用；value==false 即「!pkg」= 手动
+     * 强制启用——[RuleGroupPolicy.getGlobalGroupChecked] 的 `.not()` 消费链，
+     * 逐字节上游同源）；authorDisabled = 组 apps 声明 enable==false；
+     * nameDisabled = globalGroupAppGroupNameDisableMap（组名×应用组匹配停用）。
+     */
+    suspend fun globalGroupAppsJson(
+        subsId: Long,
+        groupKey: Int,
+        query: String,
+        installedApps: List<Pair<String, String?>> = emptyList(),
+    ): String =
+        withContext(Dispatchers.IO) {
+            val loaded = SubscriptionRepository.snapshotFlow.value
+            val snapshot = (loaded as? Loadable.Ready)?.value
+            if (snapshot == null) {
+                return@withContext "{\"ok\":false,\"error\":\"订阅库未就绪，请稍后重试\"}"
+            }
+            val sub = snapshot.subscriptions[subsId]
+            if (sub == null) {
+                return@withContext "{\"ok\":false,\"error\":\"订阅不存在或未加载完成\"}"
+            }
+            val group = sub.globalGroups.firstOrNull { it.key == groupKey }
+            if (group == null) {
+                return@withContext "{\"ok\":false,\"error\":\"全局组不存在（组键不匹配）\"}"
+            }
+            val config =
+                try {
+                    SubscriptionConfigStore.capture().globalGroupConfigs
+                        .firstOrNull { it.subsId == subsId && it.groupKey == groupKey }
+                } catch (_: Throwable) {
+                    null
+                }
+            val exclude = li.gkd.app.model.ExcludeData.parse(config?.exclude)
+            buildGlobalGroupAppsJson(sub, group, exclude, query, installedApps)
+        }
+
+    /**
+     * v2.1.49（阶段十六 R3）：全局组排除——单应用三态写入。
+     *
+     * 底层 = GKD 原生 [RuleGroupConfigService] 的 prepare→apply 链（上游
+     * SubsGlobalGroupExcludeViewModel.prepareSwitches/applySwitches 的等价物）：
+     * · on = Enabled（exclude 字段写「!pkg」——强制启用）；
+     * · off = Disabled（exclude 字段写「pkg」——排除该应用）；
+     * · follow = FollowDefault（移除键）。
+     *
+     * **启用确认链（P12 同族纪律）**：目标当前非启用态且 prepare 出现
+     * enableWarnings（作者在组 apps 声明停用 / 组名×应用组匹配停用 / 存在
+     * 同名应用组——上游 GlobalAppEnableWarning 三源）时，on 动作必须携带
+     * confirmed=true（H5 弹窗确认后重发）才落库；未确认 → 回传警告文案由
+     * H5 展示确认弹窗（上游 applyRuleSwitchWithConfirmation 的 H5 等价链）。
+     * off/follow 无确认要求（停用/恢复默认是收敛方向，不越权作者意图）。
+     */
+    suspend fun setGlobalGroupAppJson(
+        subsId: Long,
+        groupKey: Int,
+        appId: String,
+        action: String,
+        confirmed: Boolean,
+    ): String =
+        withContext(Dispatchers.IO) {
+            if (action !in setOf(ACTION_ON, ACTION_OFF, ACTION_FOLLOW)) {
+                return@withContext "{\"ok\":false,\"error\":\"未知操作：$action\"}"
+            }
+            if (appId.isBlank()) {
+                return@withContext "{\"ok\":false,\"error\":\"应用包名为空\"}"
+            }
+            val loaded = SubscriptionRepository.snapshotFlow.value
+            val snapshot = (loaded as? Loadable.Ready)?.value
+            if (snapshot == null) {
+                return@withContext "{\"ok\":false,\"error\":\"订阅库未就绪，请稍后重试\"}"
+            }
+            val sub = snapshot.subscriptions[subsId]
+                ?: return@withContext "{\"ok\":false,\"error\":\"订阅不存在或未加载完成\"}"
+            val group = sub.globalGroups.firstOrNull { it.key == groupKey }
+                ?: return@withContext "{\"ok\":false,\"error\":\"全局组不存在（组键不匹配）\"}"
+            val setting =
+                when (action) {
+                    ACTION_ON -> li.gkd.app.rule.RuleSetting.Enabled
+                    ACTION_OFF -> li.gkd.app.rule.RuleSetting.Disabled
+                    else -> li.gkd.app.rule.RuleSetting.FollowDefault
+                }
+            try {
+                val configSnapshot = SubscriptionConfigStore.capture()
+                val request =
+                    li.gkd.app.rule.RuleGroupConfigService.prepare(
+                        listOf(li.gkd.app.rule.RuleSwitchTarget.GlobalApp(subsId, groupKey, appId)),
+                        listOf(sub),
+                        configSnapshot,
+                    )
+                if (setting == li.gkd.app.rule.RuleSetting.Enabled &&
+                    request.enableWarnings.isNotEmpty() &&
+                    !confirmed
+                ) {
+                    // P12 确认链：未确认的「强制启用」不落库——回传警告供 H5 弹窗确认
+                    val warnings = request.enableWarnings.joinToString("\n") { w ->
+                        val parts = mutableListOf<String>()
+                        if (w.builtInDisabled) parts.add("订阅作者已在该组中停用此应用")
+                        if (w.excludedByGroupName) parts.add("此应用被同名应用组规则覆盖停用")
+                        if (w.similarGroups.isNotEmpty()) {
+                            parts.add("存在同名/相近应用组：" + w.similarGroups.joinToString("、") { it.name })
+                        }
+                        "「${w.groupName}」组：${parts.joinToString("；")}"
+                    }
+                    return@withContext "{\"ok\":false,\"needConfirm\":true" +
+                        ",\"error\":" + jsonStr("该应用已被订阅作者停用，强制启用将覆盖作者设定（可能引发误触）——请在弹窗中确认后重试") +
+                        ",\"warnings\":" + jsonStr(warnings) + "}"
+                }
+                val result = li.gkd.app.rule.RuleGroupConfigService.apply(request, setting)
+                val excludeAfter =
+                    SubscriptionConfigStore.capture().globalGroupConfigs
+                        .firstOrNull { it.subsId == subsId && it.groupKey == groupKey }?.exclude
+                val excludeData = li.gkd.app.model.ExcludeData.parse(excludeAfter)
+                val override =
+                    when (excludeData.appIds[appId]) {
+                        true -> "off" // 上游语义：字段值 true（字符串「pkg」）= 排除/停用
+                        false -> "on" // 字段值 false（字符串「!pkg」）= 强制启用
+                        null -> null
+                    }
+                "{\"ok\":true,\"action\":" + jsonStr(action) +
+                    ",\"override\":" + (override?.let { jsonStr(it) } ?: "null") +
+                    ",\"changed\":${result.changed}" +
+                    ",\"unchanged\":${result.unchanged}" +
+                    ",\"invalid\":${result.invalid}" +
+                    ",\"restricted\":${result.restricted}}"
+            } catch (e: SubscriptionException) {
+                "{\"ok\":false,\"error\":" + jsonStr(e.reason.h5Message()) + "}"
+            } catch (e: Throwable) {
+                "{\"ok\":false,\"error\":" + jsonStr(e.message ?: "操作异常") + "}"
+            }
+        }
+
     /* ───────── 纯函数核心（jvmTest 直测——不触 Db/仓库）───────── */
+
+    /**
+     * v2.1.49（阶段十六 R3）：[globalGroupAppsJson] 的纯函数核心——单全局组
+     * 的「按应用排除」行清单组装（jvmTest 直测）。
+     *
+     * 契约：
+     * · 行宇宙 = 组声明应用（group.apps + rules' apps）∪ excludeData 键 ∪
+     *   安装目录命中（installedApps 过 query 或覆写命中——桥层注入的
+     *   (appId, appName) 对）；
+     * · 空 query → 声明 + 覆写行（安装目录全量行不倾倒）；非空 query →
+     *   宇宙内 appId/name contains(query) 过滤；
+     * · override 三态（ExcludeData 上游语义）："on"=强制启用（字段值 false/
+     *   「!pkg」）、"off"=已排除（字段值 true/「pkg」）、null=跟随默认；
+     * · authorDisabled = 组 apps 声明 enable==false；nameDisabled =
+     *   globalGroupAppGroupNameDisableMap 覆盖（二者置 true 时「强制启用需
+     *   确认」提示由 H5 依 override==null 判定渲染）；
+     * · 行序：包名字典序稳定；上限 [MAX_GLOBAL_EXCLUDE_ROWS] 封顶
+     *   （桥 JSON 防御口径）。
+     */
+    internal fun buildGlobalGroupAppsJson(
+        subscription: RawSubscription,
+        group: RawSubscription.RawGlobalGroup,
+        excludeData: li.gkd.app.model.ExcludeData,
+        query: String,
+        installedApps: List<Pair<String, String?>> = emptyList(),
+    ): String {
+        val q = query.trim()
+        data class Row(
+            val appId: String,
+            val name: String?,
+            val override: String?,
+            val authorDisabled: Boolean,
+            val nameDisabled: Boolean,
+            val declared: Boolean,
+        )
+        val nameDisabledSet = subscription.globalGroupAppGroupNameDisableMap[group.key].orEmpty()
+        val rows = mutableMapOf<String, Row>()
+        fun rowOf(appId: String, override: String?, declared: Boolean, authorDisabled: Boolean) {
+            val name = subscription.apps.firstOrNull { it.id == appId }?.name
+            rows[appId] = Row(appId, name, override, authorDisabled, appId in nameDisabledSet, declared)
+        }
+        // ① 组声明应用（group.apps 显式 enable + rules' apps 声明）
+        group.apps.orEmpty().forEach { rowOf(it.id, null, declared = true, authorDisabled = it.enable == false) }
+        group.rules.flatMap { it.apps.orEmpty().map { a -> a.id } }
+            .forEach { rowOf(it, null, declared = true, authorDisabled = false) }
+        // ② 用户覆写（exclude 字段键——override 三态）
+        excludeData.appIds.keys.forEach { appId ->
+            val override = when (excludeData.appIds[appId]) {
+                true -> "off"
+                false -> "on"
+                null -> null
+            }
+            if (rows.containsKey(appId)) {
+                rows[appId] = rows.getValue(appId).copy(override = override)
+            } else {
+                rowOf(appId, override, declared = false, authorDisabled = false)
+            }
+        }
+        excludeData.activityIds.map { it.first }.forEach { appId ->
+            if (!rows.containsKey(appId)) rowOf(appId, null, declared = false, authorDisabled = false)
+        }
+        // ③ 安装目录（空 query 不倾倒全量安装应用——仅当与覆写/声明/搜索命中相关）
+        if (q.isNotEmpty()) {
+            installedApps.forEach { (appId, appName) ->
+                val hit = appId.contains(q, ignoreCase = true) ||
+                    appName?.contains(q, ignoreCase = true) == true
+                if (hit && !rows.containsKey(appId)) {
+                    rows[appId] = Row(appId, appName, null, false, appId in nameDisabledSet, declared = false)
+                }
+            }
+        }
+        val filtered =
+            if (q.isEmpty()) {
+                rows.values.toList()
+            } else {
+                rows.values.filter {
+                    it.appId.contains(q, ignoreCase = true) ||
+                        it.name?.contains(q, ignoreCase = true) == true ||
+                        // 安装目录命中行（name 来自目录而非订阅 apps）已在 universe 内
+                        installedApps.any { (id, name) ->
+                            id == it.appId &&
+                                (id.contains(q, true) || name?.contains(q, true) == true)
+                        }
+                }
+            }
+        val sorted = filtered.sortedBy { it.appId }.take(MAX_GLOBAL_EXCLUDE_ROWS)
+        val entries = sorted.joinToString(",") { r ->
+            "{\"appId\":" + jsonStr(r.appId) +
+                ",\"appName\":" + jsonStr(r.name ?: r.appId) +
+                ",\"override\":" + (r.override?.let { jsonStr(it) } ?: "null") +
+                ",\"authorDisabled\":" + r.authorDisabled +
+                ",\"nameDisabled\":" + r.nameDisabled +
+                ",\"declared\":" + r.declared + "}"
+        }
+        return "{\"ok\":true,\"apps\":[$entries]" +
+            ",\"total\":${filtered.size}" +
+            ",\"truncated\":" + (filtered.size > sorted.size) + "}"
+    }
 
     /**
      * v2.1.29（#2431）：[appListJson] 的纯函数核心——分页组装应用清单 JSON。
@@ -611,16 +908,32 @@ object SubsCategoryControls {
      * ①[listJson] 的 `it.enable` 过滤使新行 H5 不可见；②H5 无行级订阅开关可开；
      * ③引擎（usedSubscriptions = enable && hasRule）永不评估——「添加成功但永不
      * 生效」即 P12 模式（v2.1.1 官方补充规则从未生效同款病灶）。故添加成功后经
-     * [SubscriptionRepository.requestEnabled] 拉起：confirmed=true 的语义依据 =
-     * H5 添加弹窗已含功耗披露文案（与订阅卡「功耗与开启的订阅挂钩」同口径），
-     * 与上游订阅列表开关的功耗警告确认链等效。启用步骤失败（理论不可达：行
-     * 并发删除等）不回滚添加——行仍在，下次刷新/重启可拉起，仅如实回传 enabled。
+     * [SubscriptionRepository.requestEnabled] 拉起。
+     *
+     * 确认链（阶段十六 P12 独立审查修正——v2.1.49）：上游 GKD 的功耗警告确认链
+     * 是「用户在订阅列表拨开关 → requestEnabled(confirmed=false) → 门闸触发 →
+     * 弹确认框 → 用户确认 → requestEnabled(confirmed=true)」——confirmed=true 恒
+     * 为用户明确确认交互的下游。阶段十五将 confirmed=true 硬编码于本层（未接收
+     * 任何 H5 确认信号），等价于「点击『添加』即隐式同意启用与功耗」——与上游
+     * 语义及阶段十六裁定不符（不能把点击添加等同同意启用）。修正：确认状态由
+     * H5 弹窗的显式勾选（默认不勾）经桥 payload 传入本层，本层对未确认请求
+     * 入口拒绝（不建行、不联网、不产生 enable=false 死态行——P12 陷阱另一形态）。
+     * 注：由于内嵌 667 恒为启用带规则的远端订阅，上游门闸对本入口恒会触发，
+     * 故弹窗披露为无条件展示（比上游「有其他启用订阅才提示」更保守，方向安全）。
+     * 启用步骤失败（理论不可达：行并发删除等）不回滚添加——行仍在，下次刷新/重启
+     * 可拉起，仅如实回传 enabled。
      */
-    suspend fun addSubscriptionJson(url: String): String =
+    suspend fun addSubscriptionJson(url: String, confirmed: Boolean): String =
         withContext(Dispatchers.IO) {
             val trimmed = url.trim()
             validateSubscriptionUrl(trimmed)?.let { err ->
                 return@withContext "{\"ok\":false,\"error\":" + jsonStr(err) + "}"
+            }
+            if (!confirmed) {
+                // P12 确认链原生二次校验（阶段十六）：未携带用户明确确认的请求
+                // 入口拒绝——零行写入、零网络请求（不制造 enable=false 死态行）。
+                return@withContext "{\"ok\":false,\"error\":" +
+                    jsonStr("请先在弹窗中勾选确认（含功耗影响）后再添加") + "}"
             }
             when (val result = SubscriptionRepository.addOrModifyRemote(trimmed)) {
                 is SubscriptionResult.Success -> {

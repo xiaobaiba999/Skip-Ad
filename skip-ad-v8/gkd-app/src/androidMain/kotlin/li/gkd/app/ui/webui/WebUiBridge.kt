@@ -1326,10 +1326,12 @@ class WebUiBridge(activity: MainActivity) {
     }
 
     /**
-     * v2.1.48（阶段十五 R2）：用户主动添加远端订阅（payload：{url}）。
+     * v2.1.48（阶段十五 R2）· v2.1.49（阶段十六 P12 确认链）：用户主动添加
+     * 远端订阅（payload：{url, confirmed}——confirmed 为 H5 弹窗显式勾选的功耗
+     * 影响确认，缺省 false 视为未确认，原生层入口拒绝）。
      *
-     * 架构（阶段十四审查定案）：H5 只传订阅 URL——原生终检（协议白名单/
-     * 长度闸）→ SubsCategoryControls.addSubscriptionJson →
+     * 架构（阶段十四审查定案）：H5 传订阅 URL + 确认状态——原生终检（协议
+     * 白名单/长度闸/确认闸）→ SubsCategoryControls.addSubscriptionJson →
      * SubscriptionRepository.addOrModifyRemote（零新解析链，既有事务/持久化/
      * 异常处理全复用）。桥线程零阻塞（P15）：JavaBridge 线程只做参数解析，
      * 业务在 appScope 后台协程（DB/文件 IO 在 Dispatchers.IO）。
@@ -1340,20 +1342,27 @@ class WebUiBridge(activity: MainActivity) {
     @JavascriptInterface
     fun subsAddAsync(payloadJson: String?, cb: String?) {
         val cbName = cb ?: return
-        val url =
+        val payload =
             try {
-                org.json.JSONObject(payloadJson.orEmpty()).optString("url")
+                org.json.JSONObject(payloadJson.orEmpty())
             } catch (_: Throwable) {
-                ""
+                null
             }
+        val url = payload?.optString("url").orEmpty()
         if (url.isBlank()) {
             netCb(cbName, "{\"ok\":false,\"error\":\"参数解析失败\"}")
             return
         }
+        // P12 确认链（阶段十六）：确认状态由 H5 显式勾选传入（optBoolean 缺省
+        // false——缺失即视为未确认，原生层入口拒绝；不默认放行）。
+        val confirmed = payload?.optBoolean("confirmed", false) ?: false
         appScope.launch {
             val json =
                 try {
-                    li.gkd.app.subscription.SubsCategoryControls.addSubscriptionJson(url)
+                    li.gkd.app.subscription.SubsCategoryControls.addSubscriptionJson(
+                        url,
+                        confirmed,
+                    )
                 } catch (e: Throwable) {
                     "{\"ok\":false,\"error\":${WebUiState.jsonStr(e.message ?: "操作异常")}}"
                 }
@@ -1415,6 +1424,108 @@ class WebUiBridge(activity: MainActivity) {
                         t.groupKey,
                         t.action,
                         t.groupType,
+                    )
+                } catch (e: Throwable) {
+                    "{\"ok\":false,\"error\":${WebUiState.jsonStr(e.message ?: "操作异常")}}"
+                }
+            netCb(cbName, json)
+        }
+    }
+
+    /**
+     * v2.1.49（阶段十六 R3）：全局组排除——全局组清单（H5「按应用精确开关」
+     * 第三页签数据面；上游 SubsGlobalGroupExcludePage 的 H5 等价物）。
+     * 只读短查（runBridge 限时——与 subsCategoriesJson 同口径）。
+     */
+    @JavascriptInterface
+    fun subsGlobalGroupsJson(): String =
+        runBridge("{\"ok\":false,\"error\":\"查询超时，请重试\"}") {
+            li.gkd.app.subscription.SubsCategoryControls.globalGroupsJson()
+        }
+
+    /**
+     * v2.1.49（阶段十六 R3）：全局组排除——单组按应用排除清单。
+     * payload：{subsId, groupKey, query}；安装目录（AppInfoRepository 快照——
+     * v2.1.35 canonical 源，零 binder IPC）注入 commonMain 业务层（其不触
+     * PackageManager），非空 query 时参与搜索命中。
+     */
+    @JavascriptInterface
+    fun subsGlobalGroupAppsJson(payloadJson: String?): String =
+        runBridge("{\"ok\":false,\"error\":\"查询超时，请重试\"}") {
+            val subsId: Long
+            val groupKey: Int
+            val query: String
+            try {
+                val obj = org.json.JSONObject(payloadJson.orEmpty())
+                subsId = obj.optLong("subsId", 0L)
+                groupKey = obj.optInt("groupKey", Int.MIN_VALUE)
+                query = obj.optString("query", "")
+            } catch (_: Throwable) {
+                return@runBridge "{\"ok\":false,\"error\":\"参数解析失败\"}"
+            }
+            if (subsId == 0L || groupKey == Int.MIN_VALUE) {
+                return@runBridge "{\"ok\":false,\"error\":\"参数缺失（subsId/groupKey）\"}"
+            }
+            if (query.length > 40) {
+                return@runBridge "{\"ok\":false,\"error\":\"搜索词过长\"}"
+            }
+            // 安装目录注入（AppInfoRepository canonical 快照——v2.1.35 源，
+            // 零 binder IPC；快照未就绪 = 空 → 搜索面回落「声明+覆写」行）
+            val installed =
+                li.gkd.app.app.AppInfoRepository.snapshot?.apps?.values
+                    ?.map { it.id to it.name } ?: emptyList()
+            li.gkd.app.subscription.SubsCategoryControls.globalGroupAppsJson(
+                subsId,
+                groupKey,
+                query,
+                installed,
+            )
+        }
+
+    /**
+     * v2.1.49（阶段十六 R3）：全局组排除——单应用三态写入。
+     * payload：{subsId, groupKey, appId, action:"on"|"off"|"follow",
+     * confirmed}。on 动作遇上游 GlobalAppEnableWarning（作者停用/组名覆盖/
+     * 同名应用组）且未确认 → needConfirm:true 回传警告文案（H5 弹窗确认后
+     * 携 confirmed=true 重发——上游 applyRuleSwitchWithConfirmation 等价链）。
+     * 桥线程零阻塞（P15）：JavaBridge 线程只解析参数，业务后台协程。
+     */
+    @JavascriptInterface
+    fun subsGlobalGroupAppSetAsync(payloadJson: String?, cb: String?) {
+        val cbName = cb ?: return
+        data class Target(
+            val subsId: Long,
+            val groupKey: Int,
+            val appId: String,
+            val action: String,
+            val confirmed: Boolean,
+        )
+        val t =
+            try {
+                val obj = org.json.JSONObject(payloadJson.orEmpty())
+                Target(
+                    obj.optLong("subsId", 0L),
+                    obj.optInt("groupKey", Int.MIN_VALUE),
+                    obj.optString("appId"),
+                    obj.optString("action"),
+                    obj.optBoolean("confirmed", false),
+                )
+            } catch (_: Throwable) {
+                null
+            }
+        if (t == null || t.subsId == 0L || t.groupKey == Int.MIN_VALUE || t.appId.isBlank()) {
+            netCb(cbName, "{\"ok\":false,\"error\":\"参数解析失败\"}")
+            return
+        }
+        appScope.launch {
+            val json =
+                try {
+                    li.gkd.app.subscription.SubsCategoryControls.setGlobalGroupAppJson(
+                        t.subsId,
+                        t.groupKey,
+                        t.appId,
+                        t.action,
+                        t.confirmed,
                     )
                 } catch (e: Throwable) {
                     "{\"ok\":false,\"error\":${WebUiState.jsonStr(e.message ?: "操作异常")}}"

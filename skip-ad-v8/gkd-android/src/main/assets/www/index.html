@@ -495,6 +495,7 @@
         <div class="sa-tabs" role="tablist" aria-label="按应用开关视图">
           <button type="button" class="sa-tab active" id="sa-tab-search" role="tab" aria-selected="true">搜索</button>
           <button type="button" class="sa-tab" id="sa-tab-browse" role="tab" aria-selected="false">全部应用</button>
+          <button type="button" class="sa-tab" id="sa-tab-gg" role="tab" aria-selected="false">全局组排除</button>
         </div>
         <div class="subs-cat-search-row" style="margin-top:8px" id="sa-search-row">
           <input type="search" id="subs-app-search" class="wl-search" placeholder="搜索应用（如：哔哩哔哩 / 微信 / douyin）" aria-label="按应用搜索订阅规则" autocomplete="off">
@@ -515,6 +516,21 @@
           <div class="sub-note" style="margin:0 0 6px">只看本机应用<span id="sa-installed-label"></span>——关掉开关显示全部（含未安装）</div>
           <div id="sa-list-rows"></div>
           <button type="button" class="btn btn-ghost btn-block" id="sa-list-more" style="display:none">加载更多应用</button>
+        </div>
+        <!-- v2.1.49（阶段十六 R3）全局组排除：全局组（如「开屏广告-全局」）
+             默认在所有应用上生效——本页签按应用精确排除/强制启用（数据走
+             GKD 原生 ExcludeData 通道，引擎 RuleGroupPolicy 同源消费）。 -->
+        <div id="sa-gg-body" hidden>
+          <div id="sa-gg-list"></div>
+          <div id="sa-gg-detail" hidden>
+            <div class="row-between" style="margin:2px 0 6px;align-items:center">
+              <button type="button" class="btn btn-ghost btn-sm" id="sa-gg-back">← 返回全局组列表</button>
+              <div class="sub-note" id="sa-gg-title"></div>
+            </div>
+            <div class="sub-note" style="margin:0 0 6px">全局组默认在<b class="hl">所有应用</b>上生效——在此按应用排除（关）或强制启用（开）；「作者已停用」的应用强制启用需二次确认</div>
+            <input type="search" id="sa-gg-search" class="wl-search" placeholder="搜索应用名或包名（如：抖音 / com.ss）——不输看已声明/已覆写" aria-label="在全局组内搜索应用" autocomplete="off">
+            <div id="sa-gg-apps" style="margin-top:8px"></div>
+          </div>
         </div>
       </div>
 

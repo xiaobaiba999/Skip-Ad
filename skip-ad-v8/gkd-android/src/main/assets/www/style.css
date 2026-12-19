@@ -1327,6 +1327,12 @@ html[data-theme="dark"] .tip-scope b { color: #FFDF9E; text-decoration-color: rg
  * 原生终检失败走 toast——两层提示分工；§三十八.3 同步落地规则）。 */
 .subs-add-hint { color: #DC2626; text-align: left; margin-top: 6px; padding: 0 2px; }
 html[data-theme="dark"] .subs-add-hint { color: #F87171; }
+/* v2.1.49（阶段十六 P12 确认链）：添加订阅弹窗的显式功耗确认勾选行
+ * （默认不勾——无默认勾选/无自动确认；§三十八.3 同步落地规则）。 */
+.subs-add-consent { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; text-align: left; }
+.subs-add-consent input { flex: none; margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--brand); }
+.subs-add-consent span { flex: 1; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
+html[data-theme="dark"] .subs-add-consent span { color: var(--ink); }
 .fb-textarea { min-height: 96px; resize: vertical; line-height: 1.6; }
 /* v8.2.10：诊断日志固定附带徽标（复选框退役——用户指令，Sentry/GitHub
  * 反馈主流实践：上下文默认随反馈上送，静态告知而非让用户选择）。 */
