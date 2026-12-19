@@ -59,11 +59,14 @@ for vc in $(echo "$CODES" | tr ' ' '\n' | sort -n | uniq); do
   PREV="$vc"
 done
 MAX_CODE=$(echo "$CODES" | tr ' ' '\n' | sort -n | tail -1)
-[ $MONO_OK -eq 1 ] && ok "U1a/U2b versionCode 全程单调（最大 $MAX_CODE；v2.1.48 须 > $MAX_CODE）" \
+[ $MONO_OK -eq 1 ] && ok "U1a/U2b versionCode 全程单调（最大 $MAX_CODE；下一版须 > $MAX_CODE）" \
   || no "U1a/U2b versionCode 回落/重复：$DUP"
 
 # ── U1b latest.json ↔ 最新 dist APK 一致性（版本三件 + SHA-256 + 大小）──
-LATEST_APK="$ROOT/dist/adshield-v2.1.47.apk"
+# 阶段十二修订（去硬编码）：最新 APK 由 latest.json versionName 动态派生——
+# v2.1.48+ 发布后无需改脚本即可复用（原文硬编码 adshield-v2.1.47.apk）。
+LATEST_VER="$(python3 -c "import json;print(json.load(open('$ROOT/update/latest.json'))['versionName'])" 2>/dev/null)"
+LATEST_APK="$ROOT/dist/adshield-v$LATEST_VER.apk"
 if [ -f "$ROOT/update/latest.json" ] && [ -f "$LATEST_APK" ]; then
   LJ_NAME="$(python3 -c "import json;d=json.load(open('$ROOT/update/latest.json'));print(d['versionName'])")"
   LJ_CODE="$(python3 -c "import json;d=json.load(open('$ROOT/update/latest.json'));print(d['versionCode'])")"
@@ -74,7 +77,7 @@ if [ -f "$ROOT/update/latest.json" ] && [ -f "$LATEST_APK" ]; then
   APK_NAME="$($AAPT dump badging "$LATEST_APK" 2>/dev/null | grep -o "versionName='[^']*'" | head -1 | sed "s/versionName='//;s/'$//")"
   APK_CODE="$($AAPT dump badging "$LATEST_APK" 2>/dev/null | grep -o "versionCode='[0-9]*'" | head -1 | grep -o '[0-9]*')"
   if [ "$LJ_NAME" = "$APK_NAME" ] && [ "$LJ_CODE" = "$APK_CODE" ] && [ "$LJ_SHA" = "$APK_SHA" ] && [ "$LJ_SIZE" = "$APK_SIZE" ]; then
-    ok "U1b latest.json ↔ $LATEST_APK 四项一致（$LJ_NAME/$LJ_CODE/SHA/size）"
+    ok "U1b latest.json ↔ $(basename "$LATEST_APK") 四项一致（$LJ_NAME/$LJ_CODE/SHA/size）"
   else
     no "U1b latest.json ↔ dist 不一致（name $LJ_NAME/$APK_NAME · code $LJ_CODE/$APK_CODE · sha ${LJ_SHA:0:8}/${APK_SHA:0:8} · size $LJ_SIZE/$APK_SIZE）"
   fi
@@ -106,7 +109,14 @@ MIN_SUP="$(python3 -c "import json;d=json.load(open('$ROOT/update/latest.json'))
   || no "U2e minSupportedVersionCode=$MIN_SUP（旧客户端将被静默跳过）"
 
 # ── U1c 权限集不变（最新两个正式 APK 的 uses-permission 差集为空）──
-NEW_APK="$ROOT/dist/adshield-v2.1.47.apk"; OLD_APK="$ROOT/dist/adshield-v2.1.46.apk"
+# 阶段十二修订（去硬编码）：对比对动态派生——NEW = latest.json 对应 APK；
+# OLD = dist 内 versionCode 次高的 APK（与 NEW 不同），v2.1.48+ 免改复用。
+NEW_APK="$LATEST_APK"
+OLD_APK="$(for f in "$ROOT"/dist/adshield-v*.apk; do
+  [ -f "$f" ] || continue; [ "$f" = "$NEW_APK" ] && continue
+  vc="$($AAPT dump badging "$f" 2>/dev/null | grep -o "versionCode='[0-9]*'" | head -1 | grep -o '[0-9]*')"
+  [ -n "$vc" ] && echo "$vc $f"
+done | sort -n | tail -1 | cut -d' ' -f2-)"
 if [ -f "$NEW_APK" ] && [ -f "$OLD_APK" ]; then
   P_NEW="$($AAPT dump permissions "$NEW_APK" 2>/dev/null | grep -o "permission\.[A-Z._]*" | sort -u)"
   P_OLD="$($AAPT dump permissions "$OLD_APK" 2>/dev/null | grep -o "permission\.[A-Z._]*" | sort -u)"
@@ -124,7 +134,7 @@ DB_P="skip-ad-v8/gkd-db/src/commonMain/kotlin/li/gkd/db/AppDb.kt"
 V_BASE="$(cd "$ROOT" && git show "$BASE_TAG:$DB_P" 2>/dev/null | grep -oP 'AppDbVersion = \K[0-9]+')"
 V_HEAD="$(grep -oP 'AppDbVersion = \K[0-9]+' "$ROOT/$DB_P")"
 if [ -n "$V_BASE" ] && [ "$V_BASE" = "$V_HEAD" ]; then
-  ok "U1d DB schema 版本不变（v$V_BASE == v$V_HEAD——v2.1.47 升 v2.1.48 零迁移触发）"
+  ok "U1d DB schema 版本不变（v$V_BASE == v$V_HEAD——基线升 HEAD 零迁移触发）"
 else
   no "U1d DB schema 版本变化：$V_BASE → $V_HEAD（必须核对迁移链与破坏性迁移面）"
 fi
