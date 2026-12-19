@@ -231,19 +231,31 @@ class TestLegitimateVersions(BaseCase):
 
 
 class TestMirrorChain(BaseCase):
-    """apkMirrors 下载镜像链结构闸（v2.1.21 Gitee 官方镜像首道）。
+    """apkMirrors 下载镜像链结构闸（v2.1.44 权威定序 · 阶段十一夹具同步）。
 
-    背景（用户指令 2026-12-08「下载一直很慢然后失败，不断循环失败重试，
-    能不能把下载放到我的gitee上」）：GitHub 六通道（三代理 + jsDelivr 三线）
-    全境外中转，高峰期集体劣化。Gitee 官方镜像仓（gitee.com/
-    zhao-zhao-lu123/skid-ad · 公开 · raw @cdn 直出）实测 206 Range + ETag +
-    2.2MB/s + SHA-256 与 Release 资产逐字节全等——收编为首道。
+    背景（用户指令 2026-12-08「下载一直很慢然后失败…把下载放到我的gitee上」）：
+    Gitee 官方镜像仓（gitee.com/zhao-zhao-lu123/skid-ad · 公开）收编；
+    v2.1.44 死道剪除（2026-12-16 · 用户实锤「下载不了 43 版本」）：ghfast.top
+    （整域 000 连接层全灭）与 gh.ddlc.top（恒 429 限流死循环）双道整链剪除
+    ——镜像链收敛 6 镜像 + 官方殿后。
+
+    现行权威定序（CLAUDE.md §一 · v2.1.44 修订）：
+      ① Gitee Release 附件直链（大陆直连首选，发布即可用无缓存窗）
+      ② Gitee raw @cdn（备线，缓存窗外 206+ETag）
+      ③ gh-proxy.com（Release 资产代理）
+      ④ gcore / testingcf / cdn.jsdelivr.net @cdn 孤儿分支（CDN 三线）
+      （GitHub 官方 apkUrl 恒殿后，由客户端拼接，不进 apkMirrors）
+
+    阶段十一（2026-12-19）夹具同步：v2.1.44 通道重构后本测试期望未同步
+    （v2.1.45/46/47 三版发布时即红——镜像链结构三断言仍钉旧七通道序）。
+    本轮期望对齐现行权威结构，恢复发布预检可用性。
 
     铁律（与 GitHub @cdn 同源）：清单上线 Gitee 首道【之前】当版 APK 必须
     已在 Gitee `cdn` 分支——本测试只锁生成器结构（URL 形态/顺序/https 全
     https），线上 APK 在位由发布流程 push-gitee-mirror.sh 保证。
     """
 
+    GITEE_RELEASE = "https://gitee.com/zhao-zhao-lu123/skid-ad/releases/download/"
     GITEE_MIRROR = "https://gitee.com/zhao-zhao-lu123/skid-ad/raw/cdn/"
 
     def _gen_and_read_mirrors(self, tag):
@@ -256,24 +268,32 @@ class TestMirrorChain(BaseCase):
         return m, rel
 
     def test_gitee_official_mirror_is_first_channel(self):
-        """Gitee 官方镜像恒为首道（大陆直连首选——静态序语义）。"""
+        """Gitee 官方镜像恒为首道（大陆直连首选——静态序语义）。
+
+        v2.1.44 起首道 = Gitee **Release 附件直链**（发布即可用、无缓存窗）；
+        raw @cdn 降为第二道（备线）。
+        """
         m, rel = self._gen_and_read_mirrors("v8.2.5")
         asset = [a for a in rel["assets"] if a["name"].endswith(".apk")][0]
         self.assertTrue(m["apkMirrors"], "apkMirrors 不应为空")
-        self.assertEqual(m["apkMirrors"][0], self.GITEE_MIRROR + asset["name"],
-                         "首道必须是 Gitee 官方镜像 raw @cdn 直链（apk 文件名内嵌）")
+        self.assertEqual(m["apkMirrors"][0],
+                         self.GITEE_RELEASE + rel["tag_name"] + "/" + asset["name"],
+                         "首道必须是 Gitee Release 附件直链（tag+文件名内嵌）")
+        self.assertEqual(m["apkMirrors"][1], self.GITEE_MIRROR + asset["name"],
+                         "第二道必须是 Gitee raw @cdn 备线（apk 文件名内嵌）")
 
-    def test_mirror_chain_structure_seven_channels(self):
-        """七通道结构：Gitee → 三代理（gh-proxy/ghfast/gh.ddlc）→ jsDelivr 三线。"""
+    def test_mirror_chain_structure_six_channels(self):
+        """六通道结构：Gitee 双道（Release 直链 + raw@cdn 备线）→ gh-proxy →
+        jsDelivr @cdn 三线（v2.1.44 剪除 ghfast/gh.ddlc 双死道后的现行结构）。
+        """
         m, rel = self._gen_and_read_mirrors("v8.2.5")
         asset = [a for a in rel["assets"] if a["name"].endswith(".apk")][0]
         dl = asset["browser_download_url"]
         name = asset["name"]
         self.assertEqual(m["apkMirrors"], [
+            self.GITEE_RELEASE + rel["tag_name"] + "/" + name,
             self.GITEE_MIRROR + name,
             "https://gh-proxy.com/%s" % dl,
-            "https://ghfast.top/%s" % dl,
-            "https://gh.ddlc.top/%s" % dl,
             "https://gcore.jsdelivr.net/gh/xiaobaiba999/Skip-Ad@cdn/%s" % name,
             "https://testingcf.jsdelivr.net/gh/xiaobaiba999/Skip-Ad@cdn/%s" % name,
             "https://cdn.jsdelivr.net/gh/xiaobaiba999/Skip-Ad@cdn/%s" % name,
@@ -303,14 +323,20 @@ class TestMirrorChain(BaseCase):
         self.assertNotIn("apkMirrors", m, "apkUrl 缺失时不得产出镜像链")
 
     def test_gitee_url_uses_asset_name_only(self):
-        """Gitee URL 只内嵌资产文件名（防资产名携带路径构造——与 @cdn 三线同闸）。"""
+        """Gitee URL 只内嵌资产文件名/当版 tag（防资产名携带路径构造——与
+        @cdn 三线同闸）；Release 直链道与 raw @cdn 备线双道同闸。"""
         m, rel = self._gen_and_read_mirrors("v8.2.5")
         asset = [a for a in rel["assets"] if a["name"].endswith(".apk")][0]
         self.assertNotIn("/", asset["name"].replace("adshield-", "").replace(".apk", ""),
                          "夹具资产名应为纯文件名（夹具自洽断言）")
-        gitee = m["apkMirrors"][0]
-        self.assertIn(asset["name"], gitee)
-        self.assertTrue(gitee.startswith(self.GITEE_MIRROR))
+        release_direct = m["apkMirrors"][0]
+        raw_cdn = m["apkMirrors"][1]
+        self.assertIn(asset["name"], release_direct)
+        self.assertIn(asset["name"], raw_cdn)
+        self.assertTrue(release_direct.startswith(self.GITEE_RELEASE),
+                        "首道应为 Gitee Release 直链形态")
+        self.assertTrue(raw_cdn.startswith(self.GITEE_MIRROR),
+                        "第二道应为 Gitee raw @cdn 备线形态")
 
 
 class TestIllegalRejections(BaseCase):
