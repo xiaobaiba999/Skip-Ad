@@ -518,14 +518,20 @@
         </div>
       </div>
 
-      <!-- 订阅规则分类（v2.1.13 分组容器 + 两行制；功耗挂钩描述 v2.1.14） -->
+      <!-- 订阅规则分类（v2.1.13 分组容器 + 两行制；功耗挂钩描述 v2.1.14；
+           v2.1.48（阶段十五 R2）卡头新增「添加订阅」入口——用户第三方远端
+           订阅直链添加，不计入内置源上限（用户已批准口径），走原生
+           subsAddAsync → addOrModifyRemote 既有链） -->
       <div class="card" id="subs-cat-card">
         <div class="row-between">
           <div>
             <div class="card-title">订阅规则分类</div>
             <div class="sub-note" style="margin-top:4px"><b class="hl">功耗与开启的订阅挂钩</b>：开的分类越多、代点越频繁、耗电越多——按需开启；<b class="hl">每个分类是干什么的</b>见「订阅规则分类使用说明」</div>
           </div>
-          <button class="btn btn-ghost btn-sm" id="subs-cat-refresh" type="button">刷新</button>
+          <div class="card-ops">
+            <button class="btn btn-primary btn-sm" id="subs-cat-add" type="button">添加订阅</button>
+            <button class="btn btn-ghost btn-sm" id="subs-cat-refresh" type="button">刷新</button>
+          </div>
         </div>
         <div id="subs-cat-body"><div class="empty">加载中…</div></div>
       </div>

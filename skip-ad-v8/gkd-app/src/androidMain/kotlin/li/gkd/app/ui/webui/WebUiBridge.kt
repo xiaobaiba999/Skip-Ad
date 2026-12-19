@@ -1325,6 +1325,42 @@ class WebUiBridge(activity: MainActivity) {
         }
     }
 
+    /**
+     * v2.1.48（阶段十五 R2）：用户主动添加远端订阅（payload：{url}）。
+     *
+     * 架构（阶段十四审查定案）：H5 只传订阅 URL——原生终检（协议白名单/
+     * 长度闸）→ SubsCategoryControls.addSubscriptionJson →
+     * SubscriptionRepository.addOrModifyRemote（零新解析链，既有事务/持久化/
+     * 异常处理全复用）。桥线程零阻塞（P15）：JavaBridge 线程只做参数解析，
+     * 业务在 appScope 后台协程（DB/文件 IO 在 Dispatchers.IO）。
+     * 回调安全：netCb 三重防护（activityRef 弱引用/实例身份/IllegalStateException
+     * 兜底）——页面销毁后回调静默丢弃不崩溃。防抖三闸：弹窗即关 + H5 按钮
+     * disabled + 原生 tryWithStateLock（锁忙即 Busy）。
+     */
+    @JavascriptInterface
+    fun subsAddAsync(payloadJson: String?, cb: String?) {
+        val cbName = cb ?: return
+        val url =
+            try {
+                org.json.JSONObject(payloadJson.orEmpty()).optString("url")
+            } catch (_: Throwable) {
+                ""
+            }
+        if (url.isBlank()) {
+            netCb(cbName, "{\"ok\":false,\"error\":\"参数解析失败\"}")
+            return
+        }
+        appScope.launch {
+            val json =
+                try {
+                    li.gkd.app.subscription.SubsCategoryControls.addSubscriptionJson(url)
+                } catch (e: Throwable) {
+                    "{\"ok\":false,\"error\":${WebUiState.jsonStr(e.message ?: "操作异常")}}"
+                }
+            netCb(cbName, json)
+        }
+    }
+
     /** 按应用搜索规则组（query 匹配应用名/包名；返回应用 + 全部组及三态开关状态）。 */
     @JavascriptInterface
     fun subsAppGroupsJson(query: String?): String =

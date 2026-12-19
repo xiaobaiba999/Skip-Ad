@@ -40,6 +40,12 @@ object SubsCategoryControls {
     private const val ACTION_OFF = "off"
     private const val ACTION_FOLLOW = "follow"
 
+    /**
+     * v2.1.48（R2）：订阅 URL 长度上限（防御性闸——上游无此闸；正常订阅直链
+     * 远小于此量级，超长输入直接拒绝，防极端 payload 打满网络层）。
+     */
+    internal const val MAX_SUBSCRIPTION_URL_LENGTH = 2048
+
     /** 单订阅分类条目上限保险丝（防御异常订阅撑爆 H5 列表——正常 ≤11 类）。 */
     private const val MAX_CATEGORIES = 32
 
@@ -586,6 +592,114 @@ object SubsCategoryControls {
             } catch (e: Throwable) {
                 "{\"ok\":false,\"error\":\"删除失败：${(e.message ?: e.javaClass.simpleName).take(60)}\"}"
             }
+        }
+
+    /**
+     * v2.1.48（阶段十五 R2）：用户主动添加远端订阅——H5「订阅规则分类」卡
+     * 「添加订阅」入口的唯一原生业务层。
+     *
+     * 架构（阶段十四审查定案 §9）：桥 → 本方法 → [SubscriptionRepository.addOrModifyRemote]
+     * 添加模式——零新解析链、零 DB 结构变更、零种子逻辑触碰；解析/校验/持久化/
+     * 事务回滚全部复用既有 GKD 构件（§二十八.2「用户规则只走 GKD 构件」纪律）。
+     *
+     * 隔离语义（用户已批准口径，阶段十四 §8）：内置源上限 2 只约束
+     * [EmbeddedSubscriptions.seeds]（编译期构成纪律，当前仅 667）；用户订阅行是
+     * subs_item 普通行，与种子数组零关联——天然不计入上限，无需任何隔离代码。
+     *
+     * 启用链（P12「载体订阅启用链核查」五步全锚定）：[SubscriptionRepository.addOrModifyRemote]
+     * 构造 SubsItem 未显式传 enable（SubsItem.kt 默认 false）——若停在 false：
+     * ①[listJson] 的 `it.enable` 过滤使新行 H5 不可见；②H5 无行级订阅开关可开；
+     * ③引擎（usedSubscriptions = enable && hasRule）永不评估——「添加成功但永不
+     * 生效」即 P12 模式（v2.1.1 官方补充规则从未生效同款病灶）。故添加成功后经
+     * [SubscriptionRepository.requestEnabled] 拉起：confirmed=true 的语义依据 =
+     * H5 添加弹窗已含功耗披露文案（与订阅卡「功耗与开启的订阅挂钩」同口径），
+     * 与上游订阅列表开关的功耗警告确认链等效。启用步骤失败（理论不可达：行
+     * 并发删除等）不回滚添加——行仍在，下次刷新/重启可拉起，仅如实回传 enabled。
+     */
+    suspend fun addSubscriptionJson(url: String): String =
+        withContext(Dispatchers.IO) {
+            val trimmed = url.trim()
+            validateSubscriptionUrl(trimmed)?.let { err ->
+                return@withContext "{\"ok\":false,\"error\":" + jsonStr(err) + "}"
+            }
+            when (val result = SubscriptionRepository.addOrModifyRemote(trimmed)) {
+                is SubscriptionResult.Success -> {
+                    val item =
+                        try {
+                            Db.subsItemDao.queryAll().firstOrNull { it.updateUrl == trimmed }
+                        } catch (_: Throwable) {
+                            null
+                        }
+                    if (item == null) {
+                        // 理论不可达（Success(Added) 落库后才返回）：如实上报，行由用户刷新自查
+                        "{\"ok\":false,\"error\":\"添加结果丢失，请刷新订阅列表后重试\"}"
+                    } else {
+                        val enabled =
+                            try {
+                                SubscriptionRepository.requestEnabled(item.id, true, confirmed = true)
+                            } catch (_: Throwable) {
+                                false
+                            }
+                        val name =
+                            SubscriptionRepository.snapshotFlow.value.value
+                                ?.subscriptions?.get(item.id)?.name.orEmpty()
+                        runCatching {
+                            li.gkd.app.record.EngineEventLogWriter.log(
+                                kind = "subscription_user_added",
+                                message =
+                                    "➕ 已添加订阅 #${item.id}「$name」· 源：$trimmed" +
+                                        "——分类开关已就绪，可在 功能 → 规则 → 订阅规则分类 管理/按需关闭",
+                            )
+                        }
+                        "{\"ok\":true,\"id\":${item.id}" +
+                            ",\"name\":" + jsonStr(name) +
+                            ",\"enabled\":" + enabled + "}"
+                    }
+                }
+                SubscriptionResult.Busy ->
+                    "{\"ok\":false,\"error\":\"订阅同步正在进行中，请稍候再试\"}"
+                is SubscriptionResult.Failure ->
+                    "{\"ok\":false,\"error\":" + jsonStr(result.reason.h5AddMessage()) + "}"
+            }
+        }
+
+    /**
+     * 订阅 URL 入口闸（v2.1.48 R2）——原生终检权威层（H5 前端预检仅为体验层，
+     * 最终验证在原生可信业务层，前端校验不代替本闸）。
+     *
+     * ① 空 → 提示输入；② 协议白名单 http/https（上游 [li.gkd.app.network.LocalNetworkUrls]
+     * .isNetworkUrl 同语义，大小写不敏感——拒 file:/content:/javascript:/gkd:/ftp: 等）；
+     * ③ 长度 ≤ [MAX_SUBSCRIPTION_URL_LENGTH]（防御性叠加，上游无此闸）。
+     * 返回 null = 通过；非 null = 失败中文文案。URL 形态异常（含内嵌空格等）不在
+     * 本闸拦截——网络层是其权威裁决（如实回传下载失败，不伪造成功）。
+     */
+    internal fun validateSubscriptionUrl(url: String): String? {
+        if (url.isEmpty()) return "请输入订阅地址（http/https 直链）"
+        if (!li.gkd.app.network.LocalNetworkUrls.isNetworkUrl(url)) {
+            return "链接无效：仅支持 http/https 订阅地址"
+        }
+        if (url.length > MAX_SUBSCRIPTION_URL_LENGTH) {
+            return "链接过长（超过 $MAX_SUBSCRIPTION_URL_LENGTH 字符）——请使用订阅直链地址"
+        }
+        return null
+    }
+
+    /** 添加订阅场景的失败文案映射（compose 资源需 UI 环境——桥层固定中文）。 */
+    private fun SubscriptionResult.FailureReason.h5AddMessage(): String =
+        when (this) {
+            SubscriptionResult.FailureReason.DuplicateUrl -> "该订阅链接已存在，请勿重复添加"
+            SubscriptionResult.FailureReason.AlreadyExists ->
+                "订阅已存在（内容 ID 相同）——如需更新请用「刷新」"
+            SubscriptionResult.FailureReason.InvalidId ->
+                "订阅内容声明了保留 ID，无法添加"
+            SubscriptionResult.FailureReason.Download ->
+                "下载失败：地址不可达或网络异常，请检查链接后重试"
+            SubscriptionResult.FailureReason.Parse ->
+                "解析失败：内容不是有效的 GKD 订阅（JSON5）"
+            SubscriptionResult.FailureReason.Save -> "保存失败，请稍后重试"
+            SubscriptionResult.FailureReason.NetworkUnavailable ->
+                "网络不可用，请检查网络后重试"
+            else -> "操作未完成（${name}），请稍后重试"
         }
 
     /**

@@ -156,6 +156,10 @@ body {
 
 .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
 .row-between { display: flex; align-items: center; justify-content: space-between; }
+/* v2.1.48（阶段十五 R2）：卡头操作钮组（flex 容器 + 间距——订阅分类卡
+ * 「添加订阅/刷新」两钮并排；§三十八.3 新增 class 必须同步落地规则）。
+ * flex:none 保证窄屏下操作钮组不收缩换行挤压标题。 */
+.card-ops { display: flex; gap: 8px; flex: none; }
 
 /* ───────── 首页：守护状态 ───────── */
 .battery-banner {
@@ -1319,6 +1323,10 @@ html[data-theme="dark"] .tip-scope b { color: #FFDF9E; text-decoration-color: rg
 }
 .fb-input:focus { outline: none; border-color: var(--brand); }
 .fb-input::placeholder { color: #9FBCAA; }
+/* v2.1.48（阶段十五 R2）：添加订阅弹窗的前端预检错误提示行（输入下方红字，
+ * 原生终检失败走 toast——两层提示分工；§三十八.3 同步落地规则）。 */
+.subs-add-hint { color: #DC2626; text-align: left; margin-top: 6px; padding: 0 2px; }
+html[data-theme="dark"] .subs-add-hint { color: #F87171; }
 .fb-textarea { min-height: 96px; resize: vertical; line-height: 1.6; }
 /* v8.2.10：诊断日志固定附带徽标（复选框退役——用户指令，Sentry/GitHub
  * 反馈主流实践：上下文默认随反馈上送，静态告知而非让用户选择）。 */

@@ -1641,6 +1641,11 @@ if (crAddSnapBtn) crAddSnapBtn.addEventListener("click", () => { openSnapPicker(
 const subsCatRefreshBtn = $("#subs-cat-refresh");
 if (subsCatRefreshBtn) subsCatRefreshBtn.addEventListener("click", () => { renderSubsCategories(); });
 
+/* v2.1.48（阶段十五 R2）：添加订阅入口——弹窗收集 URL 后走原生
+ * subsAddAsync 链（防抖/超时兜底见 subsAddRun 头注释）。 */
+const subsCatAddBtn = $("#subs-cat-add");
+if (subsCatAddBtn) subsCatAddBtn.addEventListener("click", () => { openSubsAddDialog(); });
+
 $("#btn-resume").addEventListener("click", () => {
   if (!HAS_BRIDGE) return;
   renderHero(heroLast.running, heroLast.enabled, true); // 乐观：立即呈守护中
@@ -2873,6 +2878,103 @@ function scSet(item, action, okMsg) {
     if (r && r.ok) { toast(okMsg); }
     else { toast((r && r.error) || "操作失败"); }
     renderSubsCategories();
+  });
+}
+
+/* ══════════ v2.1.48（阶段十五 R2）用户添加远端订阅 ══════════
+ * 入口：订阅规则分类卡头「添加订阅」按钮；JS 侧零订阅解析逻辑（前端只做
+ * 体验预检——空值/协议/含空格，最终校验与全部业务在原生层：subsAddAsync
+ * → SubsCategoryControls.addSubscriptionJson → addOrModifyRemote 既有链）。
+ * 防抖三闸：弹窗确认即关（重开才能再发）+ 卡头按钮 disabled 至回调 +
+ * 原生 tryWithStateLock（锁忙返回 Busy）。
+ * 硬超时兜底（§十桥回调铁律）：原生 ktor requestTimeout 15s——JS 侧 30s
+ * 死线（15s + 15s 余量），回调丢失（Activity 重建/WebView 换实例）时按钮
+ * 与 pending 标志必复位，不永卡禁用态。 */
+let subsAddPending = false;
+const SUBS_ADD_DEADLINE_MS = 30000;
+function openSubsAddDialog() {
+  if (subsAddPending) { toast("正在添加上一条订阅，请稍候…"); return; }
+  dlgClose();
+  const wrap = dlgOpen("subs-add-dialog",
+    '<div class="dlg-card" aria-label="添加订阅地址">' +
+      '<div class="dlg-head">' +
+        '<div class="dlg-title">添加订阅地址</div>' +
+        '<div class="dlg-sub">粘贴第三方 GKD 订阅直链（.json5）——添加后立即可用，不占用内置订阅名额</div>' +
+      "</div>" +
+      '<div class="dlg-body">' +
+        '<div class="cr-form">' +
+          '<input class="fb-input" id="subs-add-url" type="url" maxlength="2096" ' +
+            'placeholder="https://example.com/gkd.json5" autocomplete="off" inputmode="url">' +
+        "</div>" +
+        '<div class="sub-note subs-add-hint" id="subs-add-hint" style="display:none"></div>' +
+        '<div class="sub-note" style="margin-top:6px">仅支持 http/https 地址；<b class="hl">功耗与开启的订阅挂钩</b>——分类开的越多耗电越多，添加后可在分类开关里按需关闭</div>' +
+      "</div>" +
+      '<div class="dlg-foot">' +
+        '<button type="button" class="btn btn-ghost" data-act="no">取消</button>' +
+        '<button type="button" class="btn btn-primary" data-act="yes">添加</button>' +
+      "</div>" +
+    "</div>");
+  const input = () => wrap.querySelector("#subs-add-url");
+  const hint = (msg) => {
+    const h = wrap.querySelector("#subs-add-hint");
+    if (!h) return;
+    h.textContent = msg || "";
+    h.style.display = msg ? "" : "none";
+  };
+  /* 前端预检（体验层——原生 validateSubscriptionUrl 是权威终检） */
+  function preflight(url) {
+    if (!url) return "请输入订阅地址";
+    if (/\s/.test(url)) return "链接中不能有空格——请粘贴完整直链";
+    if (!/^https?:\/\//i.test(url)) return "仅支持 http/https 订阅地址";
+    if (url.length > 2048) return "链接过长——请使用订阅直链";
+    return "";
+  }
+  wrap.addEventListener("input", () => hint(""));
+  wrap.addEventListener("keydown", ev => {
+    if (ev.key === "Enter" && ev.target === input()) {
+      ev.preventDefault();
+      wrap.querySelector('[data-act="yes"]').click();
+    }
+  });
+  wrap.addEventListener("click", ev => {
+    if (ev.target === wrap) { dlgClose(); return; }
+    const act = ev.target.getAttribute && ev.target.getAttribute("data-act");
+    if (act === "no") { dlgClose(); return; }
+    if (act === "yes") {
+      const url = (input() && input().value.trim()) || "";
+      const err = preflight(url);
+      if (err) { hint(err); return; }
+      dlgClose();
+      subsAddRun(url);
+    }
+  });
+}
+function subsAddRun(url) {
+  const btn = $("#subs-cat-add");
+  subsAddPending = true;
+  if (btn) { btn.disabled = true; btn.textContent = "添加中…"; }
+  let settled = false;
+  const finish = (r, timedOut) => {
+    if (settled) return;
+    settled = true;
+    subsAddPending = false;
+    if (btn) { btn.disabled = false; btn.textContent = "添加订阅"; }
+    if (r && r.ok) {
+      toast("已添加订阅「" + (r.name || ("#" + r.id)) + "」——分类开关已就绪，可按需关闭");
+      renderSubsCategories();
+    } else if (timedOut) {
+      toast("添加请求超时未返回——请稍后在列表确认结果或重试");
+    } else {
+      toast((r && r.error) || "添加失败，请稍后重试");
+    }
+  };
+  const timer = setTimeout(() => finish(null, true), SUBS_ADD_DEADLINE_MS);
+  netCall("subsAddAsync", JSON.stringify({ url: url })).then(r => {
+    clearTimeout(timer);
+    finish(r, false);
+  }).catch(() => {
+    clearTimeout(timer);
+    finish(null, false);
   });
 }
 
