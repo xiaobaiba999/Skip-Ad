@@ -1,44 +1,41 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-secret-scan v3（阶段九整改）——密钥泄露扫描内核
+secret-scan v3.1（阶段十强化）——密钥泄露扫描内核
 ════════════════════════════════════════════════════════════════════
-整改背景（阶段八 P0 审计实证的五个缺陷）：
-  ① 扫描面排除了 android-app/keystore/ 目录——官方 keystore 被跟踪从未被
-     扫描面覆盖；
-  ② 无任何口令变量形态扫描——GKD_*_PASSWORD / ks-pass pass: / 中文「密码」
-     等形态全部漏过（release-build.sh 明文口令在眼皮底下全绿）；
-  ③ 无 XOR 等简单混淆检测——FeedbackUploader.kt 双层 XOR+Base64 令牌（公开
-     源码可还原）从未命中；
-  ④ 只扫当前跟踪文件，不扫历史提交；
-  ⑤ ②号红线只查 v7 遗留 src/lib/credentials.ts（v8 树不存在）。
+v3（阶段九整改）修复的五个缺陷：keystore 目录排除 / 无口令形态 / 无 XOR
+检测 / 不扫历史 / 红线只查 v7 遗留文件。
 
-v3 设计：
-  A. 扫描面 = 全部 git 跟踪文本文件（含 keystore 目录与 .agents 参考快照，
-     无目录级排除；keystore 二进制以 KS 检查族正面覆盖）；
-  B. 检查族：TOKEN / CERT / PW / XOR / KS + 策略不变量 LOCAL/VAULT/VAULTREF/
-     CREDTS（后者无基线语义，直接失败）；
-  C. 基线机制（scripts/secret-scan-baseline.txt）：已知暴露逐文件登记 →
-     WARN 持续可见不阻断；基线外任何新命中 → 硬失败 exit 1。基线收窄到
-     文件粒度——语义是「已知暴露持续可见 + 新增零容忍」，非排除规则；
-  D. --history [N]：对最近 N 个提交 git grep 粗粒度检测（默认 30）。历史
-     命中 exit 1——修复工作树 ≠ 清除历史，处置须所有者批准；
-  E. --repo PATH 供自测（临时仓库）。
+v3.1（阶段十独立复核后强化）修复的四个新缺口：
+  ⑥ 文件粒度基线的同文件盲区——基线 key = (检查族, 文件路径)，同一文件内
+     新增第二个秘密（或修改已有秘密值）时仍命中同一 key → WARN 豁免，无法
+     发现。修复：基线第 4 字段 = 值指纹集合（SHA-256 前 8 位，永不回显值）；
+     当前命中值的指纹出现基线集合外的 → 硬失败（新增秘密/篡改均可检出）；
+  ⑦ 二进制后缀伪装绕过——秘密改名为 .apk/.png 等后缀的纯文本文件时被
+     BINARY_SUFFIXES 直接跳过。修复：以内容是否含 \x00 判定真二进制（前 8KB
+     探测，大文件不全读），纯文本内容无论后缀一律扫描；
+  ⑧ 历史扫描范围缺口——只扫 HEAD 线性最近 N 提交，不覆盖其他分支/Tag 引用
+     可达历史。修复：--history all 走 rev-list --all（全引用含分支与 Tag）；
+  ⑨ 浅克隆无提示——.git/shallow 在场时历史不完整但从未警示。修复：浅克隆
+     检测 + 明确打印「扫描范围受浅化边界限制」警告。
 
-退出码：0 = 干净或仅基线 WARN；1 = 基线外命中（或历史命中）；2 = 用法错误。
-凭据纪律：任何输出不含凭据值——只输出检查族 ID + 文件路径 + 提交哈希。
+v3.1 保留不变量：
+  - 基线机制语义不变：基线外新命中（文件级）→ 硬失败；已知暴露 WARN 可见；
+  - --add-fingerprints 只为【已有】基线条目补充值指纹，绝不新增条目——
+    自动豁免新泄漏是绝对禁区；
+  - 凭据纪律：任何输出不含凭据值——只输出检查族 ID + 文件路径 + 提交哈希
+    + 值指纹（单向哈希前 8 位十六进制）。
+
+退出码：0 = 干净或仅基线 WARN；1 = 基线外命中（或历史命中/指纹外新值）；
+2 = 用法错误。
 """
 import argparse
+import hashlib
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-BINARY_SUFFIXES = {
-    ".apk", ".jar", ".png", ".webp", ".jpg", ".jpeg", ".gif", ".zip", ".gz",
-    ".so", ".ttf", ".otf", ".bin", ".exe", ".dll", ".dylib", ".ipa", ".dex",
-    ".class", ".wasm", ".pdf", ".mp4", ".webm", ".psd", ".ico",
-}
 KEYSTORE_SUFFIXES = {".jks", ".keystore", ".p12", ".pfx"}
 
 TOKEN_PATTERNS = [
@@ -92,6 +89,8 @@ SELF_EXCLUDE = {
     "scripts/secret-scan.sh",
     "scripts/test-secret-scan.sh",
 }
+# 值指纹机制覆盖的检查族（文件粒度无值语义的 XOR/KS/CERT 不参与）。
+FINGERPRINT_CHECKS = {"TOKEN", "PW"}
 
 
 def git(repo, *args, check=True):
@@ -101,7 +100,24 @@ def git(repo, *args, check=True):
     return r
 
 
+def value_fp(value: str) -> str:
+    """值的单向指纹（SHA-256 前 8 位十六进制）——输出安全，不可还原。"""
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()[:8]
+
+
+def extract_secret_value(matched: str) -> str:
+    """从匹配串中提取「值」段：优先取 =/:/：/空白 分隔符后的值 token；
+    引号包裹形态回退到「最后一个长 token」（引号与中文关键词不在值字符类，
+    天然分隔）。指纹对纯值计算，稳定且不受行内上下文漂移影响。"""
+    m = re.search(r"[=：:\s]([A-Za-z0-9@#$%^&+=!._-]{4,})\s*$", matched)
+    if m:
+        return m.group(1)
+    frags = re.findall(r"[A-Za-z0-9@#$%^&+=!._-]{4,}", matched)
+    return frags[-1] if frags else matched
+
+
 def load_baseline(path: Path):
+    """条目 = {(check, path): (reason, fingerprints set)}；第 4 字段可选。"""
     entries = {}
     if not path.is_file():
         return entries
@@ -109,28 +125,35 @@ def load_baseline(path: Path):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        parts = line.split("|", 2)
+        parts = line.split("|", 3)
         if len(parts) < 2:
             print(f"  ⚠ 基线格式错误（忽略）: {line[:60]}")
             continue
-        entries[(parts[0].strip(), parts[1].strip())] = (
-            parts[2].strip() if len(parts) > 2 else "已登记暴露（未注原因）")
+        check, path_ = parts[0].strip(), parts[1].strip()
+        reason = parts[2].strip() if len(parts) > 2 else "已登记暴露（未注原因）"
+        fps = set()
+        if len(parts) > 3 and parts[3].strip():
+            fps = {t.strip() for t in parts[3].split(",") if t.strip()}
+        entries[(check, path_)] = (reason, fps)
     return entries
 
 
 def read_text(path: Path):
-    """返回 (text, is_binary)。二进制不参与文本扫描。"""
+    """返回 (text, is_binary)。真二进制（前 8KB 含 \\x00）不参与文本扫描；
+    纯文本内容即使带 .apk/.png 等二进制后缀也照常扫描（阶段十：防后缀伪装）。"""
     try:
+        with open(path, "rb") as f:
+            head = f.read(8192)
+        if b"\x00" in head:
+            return None, True
         data = path.read_bytes()
     except OSError:
-        return None, True
-    if b"\x00" in data[:8192]:
         return None, True
     return data.decode("utf-8", errors="replace"), False
 
 
-def pw_hit_lines(text: str):
-    """返回命中行号列表（模式 + 值含数字 + 行无安全引用形态）。"""
+def pw_hits(text: str):
+    """返回 [(行号, 值)]（模式 + 值含数字 + 行无安全引用形态）。"""
     out = []
     for lineno, line in enumerate(text.splitlines(), 1):
         for pat in PW_PATTERNS:
@@ -141,7 +164,7 @@ def pw_hit_lines(text: str):
                 break  # 值不含数字 → 散文/代码引用，非凭据字面量
             if any(re.search(ex, line) for ex in PW_LINE_EXCLUDES):
                 break  # 属性引用/占位符/变量引用形态
-            out.append(lineno)
+            out.append((lineno, extract_secret_value(m.group(0))))
             break
     return out
 
@@ -154,8 +177,10 @@ def xor_is_obfuscated(text: str):
 
 
 def scan_tree(repo: Path):
+    """返回 (per_check 命中文件集, per_file_values 值指纹集, local/vault/ref 杂项)。"""
     tracked = [f for f in git(repo, "ls-files").stdout.splitlines() if f]
     per_check = {k: set() for k in ("TOKEN", "CERT", "PW", "XOR", "KS")}
+    per_file_values = {}  # (check, file) -> {值指纹}
     local_tracked = [f for f in tracked if f.startswith(LOCAL_PREFIX)]
     vault_refs = []
     for rel in tracked:
@@ -167,36 +192,63 @@ def scan_tree(repo: Path):
         if p.suffix.lower() in KEYSTORE_SUFFIXES:
             per_check["KS"].add(rel)
             continue
-        if p.suffix.lower() in BINARY_SUFFIXES:
-            continue
         text, is_binary = read_text(p)
         if is_binary or text is None:
             continue
-        if any(re.search(pat, text) for pat in TOKEN_PATTERNS):
+        token_fps = set()
+        for pat in TOKEN_PATTERNS:
+            for m in re.finditer(pat, text):
+                token_fps.add(value_fp(m.group(0)))
+        if token_fps:
             per_check["TOKEN"].add(rel)
+            per_file_values[("TOKEN", rel)] = token_fps
         if any(re.search(pat, text) for pat in CERT_PATTERNS):
             per_check["CERT"].add(rel)
-        if pw_hit_lines(text):
+        pw = pw_hits(text)
+        if pw:
             per_check["PW"].add(rel)
+            per_file_values[("PW", rel)] = {value_fp(v) for _, v in pw}
         if xor_is_obfuscated(text):
             per_check["XOR"].add(rel)
         if re.search(r"\.(mjs|cjs|js|ts|tsx|sh|py)$", rel) and re.search(VAULT_IMPORT_RE, text):
             vault_refs.append(rel)
-    return per_check, local_tracked, vault_refs, tracked
+    return per_check, per_file_values, local_tracked, vault_refs, tracked
 
 
-def scan_history(repo: Path, n: int):
-    revs = git(repo, "rev-list", f"-{n}", "HEAD").stdout.split()
-    hist_pat = "|".join([
-        r"ghp_[A-Za-z0-9]{30,}", r"github_pat_[A-Za-z0-9_]{60,}",
-        r"gho_[A-Za-z0-9]{30,}", r"ghu_[A-Za-z0-9]{30,}",
-        r"ghs_[A-Za-z0-9]{30,}", r"ghr_[A-Za-z0-9]{30,}",
-        r"AKIA[0-9A-Z]{16}",
-        r"-P[A-Z]+_(STORE|KEY)_PASSWORD=[^[:space:]\"']+",
-        r"pass:[A-Za-z0-9@#$%^&+=!._-]{6,}",
-        r"(密码|口令)[[:space:]:=：`\[]+[A-Za-z0-9@#$%^&+=!._-]{4,}",
-        r"-----BEGIN (RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY",
-    ])
+HIST_PICKAXE = "|".join([
+    r"ghp_[A-Za-z0-9]{30,}", r"github_pat_[A-Za-z0-9_]{60,}",
+    r"gho_[A-Za-z0-9]{30,}", r"ghu_[A-Za-z0-9]{30,}",
+    r"ghs_[A-Za-z0-9]{30,}", r"ghr_[A-Za-z0-9]{30,}",
+    r"AKIA[0-9A-Z]{16}",
+    r"-P[A-Z]+_(STORE|KEY)_PASSWORD=[^[:space:]\"']+",
+    r"pass:[A-Za-z0-9@#$%^&+=!._-]{6,}",
+    r"(密码|口令)[[:space:]:=：`\[]+[A-Za-z0-9@#$%^&+=!._-]{4,}",
+    r"-----BEGIN (RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY",
+])
+
+
+def scan_history(repo: Path, mode):
+    """mode = int N（HEAD 线性最近 N，逐提交 git grep）或 'all'（全引用 pickaxe）。
+    all 模式：git log --all -G（内容级 diff 搜索）一次进程覆盖全部本地分支/
+    Tag 可达历史与已删除文件——实测 3784 提交 8.5s，远快于逐提交树遍历
+    （>300s 超时）；语义 = 秘密的引入/移除/变更点（含旁支与删除文件）。"""
+    if mode == "all":
+        rev_count = git(repo, "rev-list", "--all", "--count").stdout.strip()
+        out = git(repo, "log", "--all", "--format=COMMIT:%H", "--name-only",
+                  f"-G{HIST_PICKAXE}").stdout.splitlines()
+        hits = {}
+        cur_rev = None
+        for line in out:
+            if line.startswith("COMMIT:"):
+                cur_rev = line[7:]
+            elif line.strip() and cur_rev:
+                f = line.strip()
+                if f in SELF_EXCLUDE:
+                    continue  # 扫描器自身/夹具携带形态示例，历史命中无意义
+                hits.setdefault(f, []).append(cur_rev[:8])
+        return rev_count, hits
+    revs = git(repo, "rev-list", f"-{int(mode)}", "HEAD").stdout.split()
+    hist_pat = HIST_PICKAXE
     hits = {}
     for rev in revs:
         r = git(repo, "grep", "-I", "-i", "-l", "-E", hist_pat, rev, check=False)
@@ -209,11 +261,59 @@ def scan_history(repo: Path, n: int):
     return revs, hits
 
 
+def warn_shallow(repo: Path):
+    if (repo / ".git" / "shallow").is_file():
+        print("  ⚠ 浅克隆仓库（.git/shallow 在场）：git 历史不完整——")
+        print("     历史扫描范围仅覆盖浅化边界内可见提交，浅化边界之前的泄露不可见。")
+        return True
+    return False
+
+
+def add_fingerprints(repo: Path, baseline_path: Path, baseline, per_check, per_file_values):
+    """只为【已在基线】的 TOKEN/PW 条目补充当前命中值的指纹——绝不新增条目。"""
+    if not baseline_path.is_file():
+        print("  ✗ 基线文件不存在，无条目可补充指纹")
+        return 1
+    lines = baseline_path.read_text(encoding="utf-8").splitlines()
+    out, changed = [], 0
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            out.append(raw)
+            continue
+        parts = line.split("|", 3)
+        if len(parts) < 2:
+            out.append(raw)
+            continue
+        check, path_ = parts[0].strip(), parts[1].strip()
+        key = (check, path_)
+        reason = parts[2].strip() if len(parts) > 2 and parts[2].strip() else "已登记暴露（未注原因）"
+        old_fps = ({t.strip() for t in parts[3].split(",") if t.strip()}
+                   if len(parts) > 3 else set())
+        if (check in FINGERPRINT_CHECKS and key in baseline and not old_fps
+                and path_ in per_check.get(check, set())):
+            fps = sorted(per_file_values.get(key, old_fps))
+            if fps:
+                out.append(f"{check}|{path_}|{reason}|{','.join(fps)}")
+                changed += 1
+                continue
+        out.append(raw)
+    if changed:
+        baseline_path.write_text("\n".join(out) + "\n", encoding="utf-8")
+        print(f"  ✓ 已为 {changed} 条既有基线条目补充值指纹（值不回显；只补既有条目，未新增任何豁免）")
+    else:
+        print("  ℹ 无需补充：无「已在基线且缺指纹且当前命中」的 TOKEN/PW 条目")
+    return 0
+
+
 def main():
-    ap = argparse.ArgumentParser(description="secret-scan v3（阶段九整改版）")
+    ap = argparse.ArgumentParser(description="secret-scan v3.1（阶段十强化版）")
     ap.add_argument("--repo", default=None, help="目标仓库（默认=脚本所在仓库根）")
-    ap.add_argument("--history", nargs="?", type=int, const=30, default=None, metavar="N")
+    ap.add_argument("--history", nargs="?", const="30", default=None, metavar="N|all",
+                    help="历史扫描：N=HEAD 线性最近 N 个提交；all=全引用（分支+Tag）")
     ap.add_argument("--baseline", default=None)
+    ap.add_argument("--add-fingerprints", action="store_true",
+                    help="为既有基线 TOKEN/PW 条目补充当前命中值指纹（不新增条目）")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve() if args.repo else Path(__file__).resolve().parent.parent
@@ -223,13 +323,30 @@ def main():
         print(f"✗ 目标不是 git 仓库: {repo}")
         return 2
     baseline = load_baseline(baseline_path)
-    print("==> 密钥泄露扫描（secret-scan v3 · 阶段九整改版）")
+    print("==> 密钥泄露扫描（secret-scan v3.1 · 阶段十强化版）")
     print(f"    仓库: {repo}")
+
+    # ── 基线指纹补充模式（只补既有条目）──
+    if args.add_fingerprints:
+        per_check, per_file_values, _, _, _ = scan_tree(repo)
+        return add_fingerprints(repo, baseline_path, baseline, per_check, per_file_values)
 
     # ── 历史模式 ──
     if args.history is not None:
-        revs, hits = scan_history(repo, args.history)
-        print(f"    历史扫描：最近 {len(revs)} 个提交（粗粒度形态）")
+        hist_arg = str(args.history).strip().lower()
+        try:
+            mode = int(hist_arg)
+        except ValueError:
+            if hist_arg == "all":
+                mode = "all"
+            else:
+                print(f"✗ --history 参数无效（{args.history}）：应为整数 N 或 all")
+                return 2
+        warn_shallow(repo)
+        revs, hits = scan_history(repo, mode)
+        scope = (f"全引用 pickaxe（git log --all -G：本地分支 + Tag 可达全部 {revs} 个提交，含已删除文件与旁支）"
+                 if mode == "all" else f"HEAD 线性最近 {len(revs)} 个提交")
+        print(f"    历史扫描：{scope}")
         if hits:
             print("  ❌ 历史提交中存在泄露形态（修复工作树 ≠ 清除历史；处置须所有者批准的重写）:")
             for f, rev_list in sorted(hits.items()):
@@ -240,7 +357,7 @@ def main():
         return 0
 
     # ── 当前树模式 ──
-    per_check, local_tracked, vault_refs, tracked = scan_tree(repo)
+    per_check, per_file_values, local_tracked, vault_refs, tracked = scan_tree(repo)
     vault_present = (repo / VAULT_FILE).exists() or VAULT_FILE in tracked
     cred_ts_hits = []
     if (repo / CRED_TS).is_file():
@@ -248,13 +365,19 @@ def main():
         if t and any(re.search(p, t) for p in CRED_TS_PATTERNS):
             cred_ts_hits.append(CRED_TS)
 
-    findings, warns, seen = [], [], set()
+    findings, warns, seen, new_values = [], [], set(), []
     for check in ("TOKEN", "CERT", "PW", "XOR", "KS"):
         for f in sorted(per_check[check]):
             key = (check, f)
             if key in baseline:
-                warns.append((check, f, baseline[key]))
+                reason, baseline_fps = baseline[key]
+                warns.append((check, f, reason))
                 seen.add(key)
+                if baseline_fps:  # 值指纹比对（阶段十：同文件新秘密/篡改检出）
+                    cur = per_file_values.get(key, set())
+                    extra = cur - baseline_fps
+                    if extra:
+                        new_values.append((check, f, sorted(extra)))
             else:
                 findings.append((check, f))
     for f in local_tracked:
@@ -270,12 +393,15 @@ def main():
         print(f"  ⚠ 已知暴露（基线登记 · 处置待批）: [{check}] {f} — {reason}")
     for check, f in findings:
         print(f"  ❌ 新命中（基线外，硬失败）: [{check}] {f}")
+    for check, f, fps in new_values:
+        print(f"  ❌ 新秘密值（基线指纹外，硬失败）: [{check}] {f} — {len(fps)} 个未登记值指纹 {fps}")
     for key in baseline:
         if key not in seen and key not in findings:
             print(f"  ℹ 基线条目已无命中（可清理）: {key[0]}|{key[1]}")
 
-    if findings:
-        print(f"密钥泄露扫描未通过：{len(findings)} 个基线外新命中（阻断测试/构建）")
+    if findings or new_values:
+        total = len(findings) + len(new_values)
+        print(f"密钥泄露扫描未通过：{total} 个基线外新命中/新值（阻断测试/构建）")
         return 1
     print(f"  ✓ 密钥泄露扫描通过（基线已知暴露 {len(warns)} 项持续可见 · 新增零命中）")
     return 0
