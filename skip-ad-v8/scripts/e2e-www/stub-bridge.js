@@ -316,5 +316,69 @@
       localStorage.setItem("stubkv_snapshots", "[]");
       setTimeout(() => window.__netCb(cbName, { ok: true, count }), 0);
     },
+
+    // —— v2.1.48（阶段十五 R2）订阅管理面（复刻原生语义最小面）——
+    // 数据源：localStorage stubkv_subs（与自定义规则同持久化口径）；默认给一条
+    // 667 种子行（removable=false——保护规则渲染依据）。
+    // __e2e.subsAddBehavior 可注入：'ok'（默认）| 'duplicate' | 'parse' | 'download' | 'busy'。
+    subsCategoriesJson: () => {
+      let subs = [];
+      try { subs = JSON.parse(localStorage.getItem("stubkv_subs")); } catch (e) {}
+      if (!subs || !subs.length) {
+        subs = [{ id: 667, name: "id667的GKD订阅🚀", version: 654, removable: false,
+          categories: [
+            { key: 0, name: "开屏广告", authorDefault: true, override: null, effective: true, groups: 3, apps: 40 },
+            { key: 8, name: "分段广告", authorDefault: false, override: null, effective: false, groups: 2, apps: 12 },
+          ] }];
+        try { localStorage.setItem("stubkv_subs", JSON.stringify(subs)); } catch (e) {}
+      }
+      return JSON.stringify({ ok: true, subscriptions: subs });
+    },
+    subsCategorySetAsync: (payload, cbName) => {
+      setTimeout(() => window.__netCb(cbName, { ok: true, override: true, action: "on" }), 0);
+    },
+    subsRemoveAsync: (payload, cbName) => {
+      let p = null;
+      try { p = JSON.parse(payload); } catch (e) {}
+      let subs = [];
+      try { subs = JSON.parse(localStorage.getItem("stubkv_subs") || "[]"); } catch (e) {}
+      const next = subs.filter(s => s.id !== (p && p.subsId));
+      try { localStorage.setItem("stubkv_subs", JSON.stringify(next)); } catch (e) {}
+      setTimeout(() => window.__netCb(cbName, { ok: true }), 0);
+    },
+    subsAddAsync: (payload, cbName) => {
+      window.__e2e.subsAddCalls = (window.__e2e.subsAddCalls || 0) + 1;
+      const delay = window.__e2e.subsAddDelayMs || 0;
+      let p = null;
+      try { p = JSON.parse(payload); } catch (e) {}
+      window.__e2e.lastSubsAdd = p;
+      const url = p && p.url ? String(p.url) : "";
+      const behavior = window.__e2e.subsAddBehavior || "ok";
+      // 桩层协议闸（复刻原生 validateSubscriptionUrl 语义——非 http/https 拒绝）
+      if (behavior === "ok" && !/^https?:\/\//i.test(url.trim() || "")) {
+        setTimeout(() => window.__netCb(cbName, { ok: false, error: "链接无效：仅支持 http/https 订阅地址" }), delay);
+        return;
+      }
+      if (behavior !== "ok") {
+        const errors = {
+          duplicate: "该订阅链接已存在，请勿重复添加",
+          parse: "解析失败：内容不是有效的 GKD 订阅（JSON5）",
+          download: "下载失败：地址不可达或网络异常，请检查链接后重试",
+          busy: "订阅同步正在进行中，请稍候再试",
+        };
+        setTimeout(() => window.__netCb(cbName, { ok: false, error: errors[behavior] || "操作异常" }), delay);
+        return;
+      }
+      const id = 555000 + (window.__e2e.subsAddCalls || 1);
+      let subs = [];
+      try { subs = JSON.parse(localStorage.getItem("stubkv_subs") || "[]"); } catch (e) {}
+      subs.push({ id: id, name: "E2E 订阅 " + id, version: 1, removable: true,
+        categories: [
+          { key: 0, name: "开屏广告", authorDefault: true, override: null, effective: true, groups: 1, apps: 1 },
+          { key: 8, name: "分段广告", authorDefault: false, override: null, effective: false, groups: 1, apps: 1 },
+        ] });
+      try { localStorage.setItem("stubkv_subs", JSON.stringify(subs)); } catch (e) {}
+      setTimeout(() => window.__netCb(cbName, { ok: true, id: id, name: "E2E 订阅 " + id, enabled: true }), delay);
+    },
   };
 })();

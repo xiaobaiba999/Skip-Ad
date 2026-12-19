@@ -3,6 +3,8 @@ package li.gkd.app.subscription
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import li.gkd.db.SubsCategoryConfig
 
@@ -330,5 +332,51 @@ class SubsCategoryControlsTest {
         val localEntry =
             SubsCategoryControls.buildSubscriptionEntry(-2L, "本地订阅", 19, fixture, emptyList())
         assertTrue(localEntry.contains("\"removable\":false"), "本地订阅 #−2 不可删")
+    }
+
+    /* ───────── v2.1.48（阶段十五 R2）：订阅 URL 入口闸（validateSubscriptionUrl 纯函数）───────── */
+
+    @Test
+    fun subscriptionUrlGateAcceptsHttpAndHttpsOnly() {
+        // 合法：http 与 https 直链（含大小写协议前缀——上游 isNetworkUrl 语义）
+        assertNull(SubsCategoryControls.validateSubscriptionUrl("http://example.com/gkd.json5"))
+        assertNull(SubsCategoryControls.validateSubscriptionUrl("https://example.com/gkd.json5"))
+        assertNull(SubsCategoryControls.validateSubscriptionUrl("HTTPS://example.com/sub.json5"))
+        // 拒绝：非 http/https 协议全集（file/content/javascript/gkd/ftp/相对路径/空 scheme）
+        assertNotNull(SubsCategoryControls.validateSubscriptionUrl("ftp://example.com/gkd.json5"))
+        assertNotNull(SubsCategoryControls.validateSubscriptionUrl("file:///data/local/gkd.json5"))
+        assertNotNull(SubsCategoryControls.validateSubscriptionUrl("content://com.app.provider/gkd"))
+        assertNotNull(SubsCategoryControls.validateSubscriptionUrl("javascript:alert(1)"))
+        assertNotNull(SubsCategoryControls.validateSubscriptionUrl("gkd://subscription?url=1"))
+        assertNotNull(SubsCategoryControls.validateSubscriptionUrl("example.com/gkd.json5"), "无 scheme 相对路径必须拒绝")
+        // 空值拒绝（体验层空值也是闸的一环——两层同语义）
+        assertNotNull(SubsCategoryControls.validateSubscriptionUrl(""))
+    }
+
+    @Test
+    fun subscriptionUrlGateEnforcesLengthLimit() {
+        // 恰好 2048 = 通过；2049 = 拒绝（边界逐一钉死）
+        val atLimit = "https://example.com/" + "a".repeat(2048 - "https://example.com/".length)
+        assertEquals(2048, atLimit.length)
+        assertNull(SubsCategoryControls.validateSubscriptionUrl(atLimit))
+        val overLimit = atLimit + "a"
+        assertNotNull(SubsCategoryControls.validateSubscriptionUrl(overLimit))
+    }
+
+    @Test
+    fun subscriptionUrlGateMessagesAreUserReadable() {
+        // 失败文案对用户有意义（非「添加失败」一句话糊脸）——逐条形态断言
+        assertTrue(
+            SubsCategoryControls.validateSubscriptionUrl("javascript:alert(1)")!!.contains("http/https"),
+            "协议拒绝必须说明白名单",
+        )
+        assertTrue(
+            SubsCategoryControls.validateSubscriptionUrl("")!!.contains("请输入"),
+            "空值提示必须引导输入",
+        )
+        assertTrue(
+            SubsCategoryControls.validateSubscriptionUrl("https://" + "a".repeat(3000))!!.contains("过长"),
+            "超长拒绝必须说明原因",
+        )
     }
 }
