@@ -92,13 +92,25 @@ android {
      *     → 不产出任何产物，铁闸不触发。
      * 结论：Debug 隔离（上方 debug 块改动）+ 铁闸收窄，两者合并满足
      * 「Debug 构建绝不触碰官方 keystore、Release 缺凭据明确失败」。 */
+    /* ═══ 阶段十补丁（聚合任务绕过封堵）═══
+     * 阶段十独立复核实测：`./gradlew :gkd-android:assembleGkd`（flavor 级聚合
+     * 任务，产出 gkdDebug + gkdRelease 两个变体）不命中上述任何关键词——铁闸
+     * 未触发，release 变体被 GkdSigning 静默回退 debug 签名完成构建（v2.1.31
+     * 事故形态复现：CN=Android Debug 的 release APK 产出，BUILD SUCCESSFUL）。
+     * 补丁规则：assemble/package 前缀且任务名不含 debug = 覆盖 release 变体
+     * 的聚合任务（assembleGkd / packageGkd 等）——同样视为 release-producing，
+     * 必须过闸；变体名带 debug 后缀的任务（assembleGkdDebug 等）不受影响。 */
     afterEvaluate {
-        val requestedTasks = gradle.startParameter.taskNames.map { it.lowercase() }
+        // 任务名规范化：剥离模块路径前缀（":gkd-android:assembleGkd" → "assembleGkd"）
+        // ——阶段十实测：带前缀的任务名使 startsWith 系列判定失效（聚合任务绕过的第二成因）。
+        val requestedTasks = gradle.startParameter.taskNames.map {
+            it.substringAfterLast(':').lowercase()
+        }
         val releaseProducing = requestedTasks.any { task ->
-            task.contains("release") || task.endsWith(":build") || task == "build" ||
-                task.endsWith(":assemble") || task == "assemble" ||
+            task.contains("release") || task == "build" || task == "assemble" ||
                 task.contains("bundle") || task.startsWith("publish") ||
-                task.endsWith(":publish")
+                (task.startsWith("assemble") && !task.contains("debug")) ||
+                (task.startsWith("package") && !task.contains("debug"))
         }
         if (releaseProducing) {
             val officialStore = rootProject.file("../android-app/keystore/adshield.keystore")

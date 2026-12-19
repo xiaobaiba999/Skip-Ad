@@ -125,7 +125,12 @@
    - 签名铁闸触发面同步收窄：仅当请求任务名含
      release/build/assemble/bundle/publish 时校验（release 缺凭据仍在配置
      期硬失败，v2.1.31 事故语义不变）；纯 debug/jvmTest 任务与 IDE sync
-     无需任何签名凭据。
+     无需任何签名凭据。**阶段十补丁（2026-12-19）**：flavor 级聚合任务
+     （`assembleGkd`/`packageGkd`——产出全部变体含 release）曾被实测绕过
+     铁闸（release 变体静默回退 debug 签名，v2.1.31 事故形态复现）；铁闸
+     判定已补「assemble/package 前缀且任务名不含 debug = release-producing」
+     规则 + 任务名先剥离模块路径前缀——**任何产出 release 变体的调用
+     （含聚合任务）都必须过闸**。
    - secret-scan v3（`scripts/secret_scan.py` + `secret-scan-baseline.txt`
      基线机制）：口令/Token/私钥/证书/XOR 混淆/keystore 材料全形态扫描
      + `--history N` 历史提交扫描；基线=已知暴露（R2/P11 在案）WARN
