@@ -14,9 +14,9 @@
 | --- | --- | --- |
 | 仓库 / 分支 | /home/z/my-project/Skip-Ad · `main` | git remote -v / git branch |
 | 工作区 / 暂存区 | 干净（porcelain 0 行） | git status 实测 |
-| HEAD | `e3206939…`（阶段十一测试资产提交） | git rev-parse HEAD |
-| 本地 vs 远端 | **领先 origin/main 9 提交 / 落后 0**（阶段九 3 + 阶段十 3 + 阶段十一 3），未推送 | git rev-list --count 双向实测 |
-| 阶段十"领先 5 vs 6"矛盾 | **已查明，非矛盾**：报告 §一"5"写于报告提交落地前（3+2 代码提交时点），§十一"6"为含报告提交的终态；另注意 `origin/master` 是 v7 旧线远程跟踪分支（`origin/master..HEAD`=628，与 main 无关）——对 origin/main 实际领先恒为 6→9 单调递增 | git rev-list / git merge-base 逐项 |
+| HEAD | 报告写作时点 `e3206939…`（测试资产提交；报告提交落地后实际 HEAD = `f78e30cd…` 本报告） | git rev-parse HEAD |
+| 本地 vs 远端 | **领先 origin/main 10 提交 / 落后 0**（阶段九 3 + 阶段十 3 + 阶段十一 4〔含本报告提交〕），未推送；另一远程跟踪分支 origin/master 为 v7 旧线（`origin/master..HEAD`=628，与 main 无关，勿混淆） | git rev-list --count 双向实测 |
+| 阶段十"领先 5 vs 6"矛盾 | **已查明，非矛盾**：报告 §一"5"写于报告提交落地前（3+2 代码提交时点），§十一"6"为含报告提交的终态——对 origin/main 实际领先单调递增 | git rev-list / git merge-base 逐项 |
 | 阶段九/十提交真实性 | 6 个提交全哈希逐一核验、父链连续（63d75c88→ac75871f→09bda0f8→62083b54→a6faa3d5→74a12406→dbff324a） | git rev-parse / git log --format=%p |
 | 阶段十报告声明复验 | 铁闸聚合封堵代码在场（build.gradle.kts L95-114）；secret-scan v3.1 自测复跑 **34/34 ALL-PASS**；keystore 跟踪/口令 7 处当时在场（本阶段已出仓，见 §三） | 源码阅读 + 复跑实测 |
 | v2.1.47 基线 | versionName 2.1.47 / versionCode 97900 / APK SHA-256 `f0c54eca…` / apksigner 证书 == 官方基线 `05ada6e3f7a4fc6bf77449611c24f51e1ef4caa0a91a5cdd02c4d877738e6f79`（CN=AdShield）——build.gradle.kts / latest.json / dist 三方一致 | aapt + apksigner + latest.json 实测 |
@@ -135,15 +135,15 @@
 | # | 提交 | 主题 |
 | --- | --- | --- |
 | 1 | `16beed22347893fd718e145a80b64a1f56ee64a4` | fix(signing) 官方签名材料出仓治理（keystore 出仓+口令 7 处清零+凭据链仓库外化+铁闸内容指纹化） |
-| 2 | `5886b823…`（完整哈希见 git log） | test(fixtures) 镜像链结构断言对齐 v2.1.44 权威定序（存量夹具漂移修复，58/58） |
-| 3 | `e3206939…`（完整哈希见 git log） | feat(test) 升级链矩阵 + jvmTest 全量跑器入库 |
-| 4 | （本报告提交，哈希见 git log -1） | docs(stage11) 阶段十一执行报告 |
+| 2 | `5886b8237c4ccd3c4ef10296cabfe18fb6117a5d` | test(fixtures) 镜像链结构断言对齐 v2.1.44 权威定序（存量夹具漂移修复，58/58） |
+| 3 | `e3206939e45a1da99e5c908e571e7c2d860dc036` | feat(test) 升级链矩阵 + jvmTest 全量跑器入库 |
+| 4 | `f78e30cd38303c15aeffa7bde9bdab3fbff6008e` | docs(stage11) 阶段十一执行报告（本提交；阶段十二核验补录完整哈希） |
 
-（历史完整哈希：2=`5886b823`，3=`e3206939`——见 git log -3 --format=%H 复核；报告自身哈希按阶段九先例不预写无法预知值。）
+（完整哈希已由阶段十二核验补录：2=5886b8237c4c…，3=e3206939e45a…，4=本报告提交 f78e30cd3830…——报告自身哈希在提交前无法预知，阶段十二补录属正常时序。）
 
 ## 十、领先远端状态
 
-**领先 origin/main 9 提交 / 落后 0，未推送**（阶段九 3 + 阶段十 3 + 阶段十一 3；推送冻结纪律延续——建议随 v2.1.48 发布周期一并评估）。远端推送 = 0 次；正式 APK 发布 = 0 次；force push = 0 次；密钥轮换 = 0 次；PAT 吊销 = 0 次。
+**领先 origin/main 10 提交 / 落后 0，未推送**（阶段九 3 + 阶段十 3 + 阶段十一 4〔含本报告提交〕；推送冻结纪律延续——建议随 v2.1.48 发布周期一并评估）。远端推送 = 0 次；正式 APK 发布 = 0 次；force push = 0 次；密钥轮换 = 0 次；PAT 吊销 = 0 次。
 
 ## 十一、状态汇总（DONE / PARTIAL / BLOCKED / NOT STARTED）
 
@@ -185,7 +185,7 @@
 4. **发布链凭据缺失**：GitHub Release / Gitee / cdn / extras 推送全部 BLOCKED（~/.config/skip-ad/gh-token 不在场）。
 5. **F 闸 App 令牌探活未做**（需网络与令牌授权——发布前实测三通道的 P11 铁律）。
 
-解除路径：授权推送 9 提交 → 冻结候选窗口 → 走 §六三轮提交抬码 98000 → release-build.sh 四闸（链路已验证）→ 真机三路径验证 → 凭据注入后走完整发布链。
+解除路径：授权推送 10 提交 → 冻结候选窗口 → 走 §六三轮提交抬码 98000 → release-build.sh 四闸（链路已验证）→ 真机三路径验证 → 凭据注入后走完整发布链。
 
 ---
 *报告完毕。纪律执行：零推送/零发布/零密钥变更/零 PAT 吊销/零历史重写；每项结论附实测证据；真机 BLOCKED 如实标注；全篇无凭据原文回显。*
