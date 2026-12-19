@@ -17,6 +17,7 @@
 | HEAD（报告提交） | `1c773bdc…`（本报告自身提交；写作时点 HEAD 为 7503b7ce） | git rev-parse HEAD |
 | 本地 vs 远端 | **领先 origin/main 15 提交 / 落后 0**（报告提交 1c773bdc 落地后实测；阶段九 3 + 阶段十 3 + 阶段十一 4 + 阶段十二 5），未推送；`origin/master` 为 v7 旧线远程跟踪分支（勿混淆） | git rev-list --count 双向 |
 | 计数自指规约 | **领先数以 `git rev-list --count origin/main..HEAD` 实时输出为唯一权威；本报告任何计数均为时点快照**（报告提交/修正提交自身使计数+1——阶段十一「5 vs 6」「9 vs 10」两轮疑点均系此时间序问题，本规约为其终局预防） | 实测规约 |
+| 终态快照（76a50607 时点） | **领先 16 / 落后 0 · v2.1.47..HEAD = 23（7 已推送 + 16 本地）· 阶段十二含修正提交共 6 提交**——终态核验报告另立（reports/architecture/STAGE12-FINAL-STATE-VERIFICATION.md，含 16 提交全哈希/父提交与全部复验证据） | git rev-list 实测（2026-12-19 阶段十二终核） |
 | v2.1.47 基线 | tag 指向 `99d716e0`（dist 正式归档提交） | git rev-parse v2.1.47 |
 | v2.1.48 候选窗口 | **v2.1.47..HEAD = 22 提交**（报告提交 1c773bdc 时点：7 已推送 origin/main + 15 本地未推送；候选窗口随任何新提交增长——以 git rev-list --count v2.1.47..HEAD 实时值为准） | git rev-list --count v2.1.47..HEAD |
 
@@ -34,12 +35,14 @@
 | 十一 | 8 | 5886b8237c4ccd3c4ef10296cabfe18fb6117a5d | test(fixtures) 镜像链夹具对齐 |
 | 十一 | 9 | e3206939e45a1da99e5c908e571e7c2d860dc036 | feat(test) 升级矩阵+全量跑器入库 |
 | 十一 | 10 | f78e30cd38303c15aeffa7bde9bdab3fbff6008e | docs(stage11) 阶段十一报告 |
-| 阶段十二 | 11 | c4d80989…（完整哈希见 git log） | docs(stage11-fix) 领先数 9→10 修正 |
-| 十二 | 12 | 80f47b0c…（完整哈希见 git log） | docs(stage11-fix2) 候选窗口计数修正 |
-| 十二 | 13 | 33b8bf41…（完整哈希见 git log） | fix(stage12) 引擎补点边界精确化+矩阵去硬编码 |
-| 十二 | 14 | 7503b7ce…（完整哈希见 git log） | docs(stage11-fix3) 状态表计数终核 |
+| 阶段十二 | 11 | c4d809895bc4d4d95107fb22493e8d3f8db31409 | docs(stage11-fix) 领先数 9→10 修正 |
+| 十二 | 12 | 80f47b0c3c29494135386d57777b4c3ebc9efcec | docs(stage11-fix2) 候选窗口计数修正 |
+| 十二 | 13 | 33b8bf4181b4a3520a1d5fd5ac77fd9c6ff1b195 | fix(stage12) 引擎补点边界精确化+矩阵去硬编码 |
+| 十二 | 14 | 7503b7ce48b364d6cf2cfea93b7a5897b42ed1af | docs(stage11-fix3) 状态表计数终核 |
 | 十二 | 15 | 1c773bdcf96b97c5c5a8ffa6fbda3c15ccaf3d93 | docs(stage12) 阶段十二执行报告（本报告提交） |
-| 十二 | 16 | （本修正提交，哈希见 git log -1） | docs(stage12-fix) 计数自指规约终核修正 |
+| 十二 | 16 | 76a50607f593ed6a75821c005dc949e87e34b80e | docs(stage12-fix) 计数自指规约终核修正 |
+
+（#11–#14/#16 完整哈希由阶段十二终态核验补录并逐个 git rev-parse 实证；16 提交父链连续（每提交父 = 前一提交，#1 父 = origin/main=63d75c88）。）
 
 ## 二、阶段十一提交数量疑点的最终结论——**已解决（DONE）**
 
@@ -93,7 +96,7 @@
 
 | # | 检查项 | 实测 |
 | --- | --- | --- |
-| 1 | keystore 只在仓库外 | ✓ git ls-files 零命中 + android-app/keystore/ 目录不存在 + 三副本（~/.config/skip-ad/ 主用 + ~/.local/share/skip-ad-backup/ + 工作区 keystore-official-backup/，均 0600）文件 SHA-256 三等 `734a4c12…` |
+| 1 | keystore 只在仓库外 | ✓ git ls-files 零命中 + android-app/keystore/ 目录不存在 + 三副本（~/.config/skip-ad/ 主用 + ~/.local/share/skip-ad-backup/ + 工作区 keystore-official-backup/，均 0600）文件 SHA-256 三等 `734a4c12…`【终态核验补充 2026-12-19：三副本 keytool 证书指纹均 == 官方基线 05ada6e3…6f79；⚠风险在案：工作区备份位于沙箱元仓库 /home/z/my-project（git）范围内且被其跟踪（commit 7d87d97，该元仓库无 remote 零推送）——Skip-Ad 仓库本身零跟踪属实，但「只在仓库外」的表述对工作区副本不完整，详见终态核验报告 §5】 |
 | 2 | 构建脚本外部凭据读取 | ✓ release-build.sh 闸3（环境变量 > signing.env）+ build.sh KS_PASS/KS_FILE 同链 |
 | 3 | Debug 恒 Debug 签名 | ✓ assembleGkdDebug 无凭据 SUCCESS；apksigner CN=Android Debug `a787c84a…` |
 | 4 | Release 必须官方签名 | ✓ 无凭据 assembleGkdRelease 配置期 FAILURE（铁闸） |
@@ -121,6 +124,8 @@
 | 9 | Release 构建链端到端（临时本地 tag vstage12-verify） | 闸1 干净树 ✓ 闸2 精确 tag ✓ 闸3 凭据链+keytool 预验 ✓ BUILD SUCCESSFUL（3m23s）闸4a/4b ✓（官方证书 05ada6e3 + 版本名无后缀）闸4c 正确拦同码（97900≤97900 预期行为）；临时 tag/产物已清理，dist 零污染 |
 
 （引擎自愈专项 = record 域 40/40 含于全量 751；所有 XML 为本轮新建非历史复读。）
+
+【终态核验补充（2026-12-19）】：①上述测试对应的代码面 = 33b8bf41（15:11:11 提交，末笔非文档提交）——jvmTest 末批 XML 时间戳 15:12:10 在其后，其后的 7503b7ce/1c773bdc/76a50607 三笔均为纯文档提交，代码面零变动；②终态核验会话对全部测试项独立复跑：751/751（120 类 0 失败）、secret-scan 当前树 exit 0（4 XOR 基线零新增）、--history 30→11 文件 / all→13 文件（exit 1 如实）、自测 34/34、清单 58/58、升级矩阵 12/12、隔离铁闸三失败路径（assembleGkdRelease / assembleGkd / 大写 assembleGKD 无凭据）全部拦截、Release 链端到端全形态复现（临时 tag vstage12-verify → 闸 1/2/3 过 → BUILD SUCCESSFUL 3m23s → 闸 4a/4b 过 → 闸 4c 正确拦同码；产物独立验签官方证书 05ada6e3、versionName 2.1.47 无后缀；临时 tag/产物已清理）；③跑器已知形态：批 6（li.gkd.app.network.inspection.*）为空模式——该包仅含辅助函数无 @Test 类，Gradle 报「No tests found」BUILD FAILED，聚合不受影响（751 计数不含任何批 6 贡献）。
 
 ## 七、升级兼容性结果——**DONE（12/12 复跑全过）**
 
