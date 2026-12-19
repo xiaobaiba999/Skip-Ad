@@ -203,9 +203,10 @@ H5「添加订阅」按钮 → openSubsAddDialog（页内弹窗收集 URL + 前�
 | 项 | 值 |
 |---|---|
 | 分支 | `maintenance/stage15-r2-implementation`（建前 ls-remote 确认远端不存在；自核验过的阶段十四远端 HEAD `994c72a3` 创建） |
-| 提交策略 | 三提交：代码（业务+桥+H5+样式）/ 测试（jvmTest×2 + E2E 桩 + 截图）/ 报告+路线图 |
-| 推送 | 用户交付 PAT（stage10-pat.txt 探活 200）→ 仅推新分支；不推 main、不推父仓库、无 force、无 tag |
-| 远端核验 | 推送后 fetch + ls-remote + 本地/远端 HEAD 逐字比对 + 远端树含代码/测试/报告/路线图核验（终值回填见本节） |
+| 提交策略 | 三提交：代码（`6021c879`——业务+桥+H5+样式 5 文件 +268）/ 测试（`f9f8bc81`——jvmTest×2 + E2E 桩 + 截图 4 文件 +441）/ 报告+路线图（`f7d1c6b1`，+242/-5） |
+| 推送 | 用户交付 PAT（stage10-pat.txt 探活 `token` 形式 200——`Bearer` 形式 401 为探活语法差异非令牌失效）→ 仅推新分支成功（`* [new branch]`）；不推 main、不推父仓库、无 force、无 tag；GIT_ASKPASS 注入（令牌零入命令参数/零入 git 配置，askpass 临时文件用后即删） |
+| 远端核验（全部实测） | 推送后单引用 fetch 成功；本地 HEAD `f7d1c6b16bc6a7621b94a2b64fcf338a38ba5be0` == 远端 ls-remote HEAD == `origin/` 跟踪引用（**逐字相等**）；远端分支提交列表 = 三提交全在；`git diff HEAD origin/maintenance/stage15-r2-implementation` 零输出（**树逐字节一致**）；远端树含本报告/路线图/代码/测试/E2E 桩与截图/阶段十四报告；keystore/.env/令牌/signing.env 均不在树内（树内 `ghp_` 形态描述命中均为基点 994c72a3 既有内容——非本阶段新增，值均为省略形态） |
+| main 未动 | `refs/heads/main` 推送前后恒 `63d75c888db4103bf9e6b74d56f14cfbae147935`（ls-remote 实测） |
 | R1 | 本阶段零触碰（actionMaximum/RuleTransition.Reset/ResolvedRule/RuleStatus/EngineActionEffectTracker/补点配额全禁令遵守——git diff 实证引擎域零修改） |
 
 **上游基线检查（§F-1 义务执行）**：gkd-kit/gkd main HEAD = `301e7e0a`（= 基准，零新提交）；仓库内快照 SHA256SUMS 全量校验 0 失败。
