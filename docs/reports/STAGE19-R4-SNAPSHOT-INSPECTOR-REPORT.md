@@ -204,3 +204,21 @@ H5 app.js openSnapNodes（快照详情视图）
 - 提交策略（对齐阶段十五~十八惯例）：`feat(r4)`（代码+测试+桩+证据）→ `docs(stage19)`（报告+路线图+真机清单）→ 推送 → fetch/ls-remote 逐字核验 → `docs` 回填终值（回填提交 SHA 在 git 历史可查——本节即回填锚点）。
 - 提交前：secret-scan 新增零命中（基线 4 项持续可见）；`git status`/`git diff` 逐文件审阅；APK 二进制不入树；main 与父仓库零改动。
 - **远端终值核验记录（推送后回填，见文末追加节）**。
+
+---
+
+## 16. 远端终值核验记录（推送后回填）
+
+| 项 | 实测值（2026-12-20 推送后现场命令） |
+|---|---|
+| 本阶段提交 1（代码+测试+桩+证据） | `2d4dc767`（feat(r4): 快照检查器 9 文件 608 行） |
+| 本阶段提交 2（报告+路线图+清单） | `b5c226d77dbb29f3b9a0558fa7cfd9bb613c4d60`（docs(stage19)——**推送时分支 HEAD**） |
+| `git ls-remote refs/heads/maintenance/stage19-r4-snapshot-inspector` | `b5c226d77dbb29f3b9a0558fa7cfd9bb613c4d60` —— **与本地 HEAD 逐字相等** |
+| `git fetch` 后 origin 引用 | `b5c226d77dbb29f3b9a0558fa7cfd9bb613c4d60`（逐字相等） |
+| 树哈希（本地 vs 远端） | `e4aa155b0dc44cb1a5b87120d02efdd34079845e` 两侧相等 |
+| 远端树内容核验 | `STAGE19-R4-SNAPSHOT-INSPECTOR-REPORT.md` / `R4-REAL-DEVICE-TEST-CHECKLIST.md` / `GKD-CORE-INTEGRATION-ROADMAP.md` / `SnapshotNodeInspectRender.kt` / `SnapshotNodeInspectRenderTest.kt` / `WebUiBridge.kt` / `app.js` / `style.css` / `stub-bridge.js` / `e2e-r4-inspect-*.png` ×3 —— 全部在远端树（ls-tree 实证） |
+| 远端敏感扫描 | 树内敏感模式命中仅历史基线（`scripts/gh-token.mjs` 令牌链辅助脚本——阶段十七/十八树同位置同存在；gkd-selector SelectorToken.kt 为词法 Token 类名误命中非凭据）；token/keystore/.env/hprof **零新增**；APK 二进制不入树 |
+| 远端 main | `63d75c888db4103bf9e6b74d56f14cfbae147935` —— 恒未动 |
+| 父仓库 /home/z/my-project | 零提交零推送（仅子仓库工作 + download/ 本地 APK 交付物） |
+
+**结论：阶段十九两提交已上远端——REMOTE_VERIFIED**（推送令牌 = 仓库外授权维护凭据 `~/.config/skip-ad/gh-token`，值未打印）。本节为回填提交（其 SHA 在 git 历史可查——报告无法自引用自身 SHA，同阶段十八结构性口径）。
