@@ -34,8 +34,8 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "
 var fbInited = false;
 var fbSubmitting = false;
 var fbAppListDone = false;
-function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.1.47"; }
-function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "97900"; }
+function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.1.48"; }
+function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "98000"; }
 
 /* ══════════ 吉祥物（v4.1.0 全新形象：白机器人小侠 + 绿披风跳跃） ══════════
  * 与启动器图标同源；state: on（跳跃浮动）/ off（灰度待命） */
@@ -980,10 +980,15 @@ injectSwitchFx();
  * 更新，不要嘟嘟拉拉一大串字显示在记录里」）：功能条目改为一句话短条目
  * （每条 ≤ 20 字）；详细证据与发布核验一律不入记录（在 docs/release-evidence-v816.md）。 */
 const CURRENT_RELEASE = {
-  version: "2.1.47",
-  versionCode: 97900,
-  date: "2026-12-18",
-  title: "订阅删除入口·孤儿订阅自救版",
+  version: "2.1.48",
+  versionCode: 98000,
+  date: "2026-12-20",
+  title: "GKD 核心引擎专项修复版",
+  /* v2.1.48（98000）：阶段二十 GKD 核心引擎专项。
+  * 七段运行链审计（订阅加载→规则解析→注册→匹配→调度→动作→状态）
+  * 与 GKD 上游 @301e7e0a 逐文件对照：引擎核心同源，六个点名上游
+  * 修复全部在场；唯实证缺口 = 单订阅解析失败静默（P0-2）——本版
+  * 根治（引擎日志 + 首页 ⚠️ + 恢复播报）+ 七段链端到端回归钉。 */
   /* v2.1.47（97900）：#2913 订阅清理异常终局 + 订阅生效链修复
   * （fb200 专项 + 修复轮闭环）。
   * ① 订阅删除入口（#2913 根治）：此前全 App 无任何订阅删除入口
@@ -999,14 +1004,12 @@ const CURRENT_RELEASE = {
   * ④ 开屏提示纠偏：「七大分类默认已开启」失实口径回归真实
   *  默认态（默认只跳开屏，其余按需开启）。 */
   features: [
-    "新增订阅删除入口（#2913 根治）",
-    "主订阅与本地规则删除保护",
-    "误触规则组停用自动自愈",
-    "本地规则一键开盲区修复",
-    "开屏提示文案纠偏",
+    "单订阅解析失败不再静默（首页⚠️+引擎日志）",
+    "七段运行链端到端回归测试",
+    "GKD 上游逐文件对照实证引擎同源",
   ],
-  summary: "v2.1.47：新增订阅删除入口（#2913 根治——老版本遗留的失效订阅现在可以在「功能 → 规则 → 订阅规则分类」一键删除，主订阅与本地规则受保护不可删）+ 上游误触规则组停用自动自愈（#3075）+ 本地规则一键开盲区与恢复入口修复 + 开屏提示文案纠偏",
-  notes: "v2.1.47 实现：【订阅删除 #2913】isUserRemovableSubscription 保护裁决（现行种子 667/本地 #−2/#−1 不可删）+ removeSubscriptionJson 删除链（文件+行+级联配置+快照同步）+ subsRemoveAsync 桥 + H5 删除按钮（确认弹窗+防抖+刷新）；【治理自愈 #3075】ensureUpstreamGroupGovernance 每启动幂等核验（行缺失按组名锚定重写 off，显式开启永不覆盖）；【本地单向门】manageableSubsItems 纳入 #−2 + isAdCategoryGroup 组名兜底 + 浏览行订阅 chip；【诊断增强】漏网种子行与订阅更新失败日志带源地址；【测试】订阅域 21 类 159 用例全绿 + check-appjs + secret-scan 通过；v2.1.46 全部修复全量继承",
+  summary: "v2.1.48：GKD 核心引擎专项——七段运行链审计与 GKD 上游逐文件对照实证引擎同源，根治单订阅解析失败静默缺口（首页 ⚠️ 可见 + 引擎日志 + 恢复播报），新增七段链端到端回归测试",
+  notes: "v2.1.48 实现：【FIX-1a】refreshRawSubscriptions 解析失败落 subscription_parse_failed 引擎日志（EngineRateGate 限频 24h/订阅，带 id/名称/错误摘要/自愈指引）；【FIX-1b】subState 新增 parseFailed 数组（仅非空时下发，旧客户端零影响）；【FIX-1c】H5 首页订阅行 ⚠️ 订阅#N 解析失败提示；【测试】SubscriptionParseFailureVisibilityTest（解析失败→日志→注册闸→恢复全链）+ CoreEngineChainScenarioTest（订阅 JSON5→解析→注册→调度→节点→选择器→动作→actionMaximum 状态全链）；【审计】1023 条反馈/日志证据索引 + GKD 35 项能力差距矩阵 + 七段链逐段审计报告；v2.1.47 全部修复全量继承",
 };
 
 
@@ -5205,6 +5208,10 @@ function renderHelpDynamic() {
       if (sub.remoteOk) subLine = "订阅自动导入中：" + (sub.remoteName || "社区订阅")
         + "（每日后台自动，" + (sub.snapshot ? "当前离线快照兜底" : "在线最新版") + "）";
       else subLine = "订阅自动导入：尚未完成首次导入（后台自动重试，内置快照兜底）";
+      /* v2.1.48（阶段二十 FIX-1c）：单订阅解析失败可见化——订阅显示正常但规则
+         静默缺席是「订阅已开启、广告没跳过」的第一大静默面（P0-2）。 */
+      if (sub.parseFailed && sub.parseFailed.length)
+        subLine += " ⚠️订阅#" + sub.parseFailed.join("/#") + "解析失败（该订阅规则未生效，详情见引擎日志）";
     } catch (e) {}
   } else {
     subLine = "订阅自动导入：每日后台自动（演示环境）";

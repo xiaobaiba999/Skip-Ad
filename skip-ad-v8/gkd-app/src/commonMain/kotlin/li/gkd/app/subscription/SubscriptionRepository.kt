@@ -875,9 +875,47 @@ object SubscriptionRepository {
                     files.write(RawSubscription(item.id, initialName, 0))
                 }
                 subscriptions[item.id] = load(item.id)
-                errors.remove(item.id)
+                // v2.1.48（阶段二十 P0-2 · FIX-1a）：解析失败→恢复的状态翻转
+                // 落一条恢复播报（与 RuleStateSelfHeal 的 broken→healthy 播报同款语义；
+                // 仅在上次快照确有错误时触发，初始化空 errors 不会误报）。
+                if (errors.remove(item.id) != null) {
+                    runCatching {
+                        EngineEventLogWriter.log(
+                            kind = "subscription_parse",
+                            message =
+                                "✅ 订阅 #${item.id}（${subscriptions[item.id]?.name ?: ""}）解析恢复——规则重新参与评估",
+                        )
+                    }
+                }
             } catch (e: Exception) {
                 errors[item.id] = e
+                // v2.1.48（阶段二十 P0-2 · FIX-1a）：单订阅解析失败不得静默——
+                // 旧链路：loadErrors 只进 snapshot 内部状态，H5 subState 的 error 字段
+                // 恒空串、引擎日志零输出，仅当【全部】订阅归零时 RuleStateSelfHeal 才
+                // 可见化；主订阅单独失败（其余源正常）时规则静默缺席，用户侧表象
+                // “订阅已加载、广告没跳过”（本阶段 600 条反馈审计定位的实缺口）。
+                // 修复：EngineRateGate 限频（每订阅 24h 至多一条）落 WARNING，带 id /
+                // 名称 / 错误摘要与自愈/反馈指引。
+                if (li.gkd.app.record.EngineRateGate.tryAcquire(
+                        "subs_parse_failed:${item.id}",
+                        24 * 60 * 60_000L,
+                    )
+                ) {
+                    runCatching {
+                        EngineEventLogWriter.log(
+                            kind = "subscription_parse_failed",
+                            level = 1,
+                            message =
+                                "⚠️ 订阅内容解析失败（id=${item.id}" +
+                                    "${previous.subscriptions[item.id]?.name?.let { " $it" } ?: ""}）" +
+                                    "：${(e.message ?: e.javaClass.simpleName).take(120)}——该订阅的规则未参与评估；" +
+                                    (if (SubscriptionIds.isRemote(item.id))
+                                        "零规则自愈与每日订阅更新会自动重建，持续失败请上传日志反馈"
+                                    else
+                                        "请检查最近的自定义规则修改（源码模式可直接回改）"),
+                        )
+                    }
+                }
             }
         }
         val nextSnapshot =

@@ -17,6 +17,7 @@ import li.gkd.app.service.A11yService
 import li.gkd.app.state.EngineRuntimeCounters
 import li.gkd.app.subscription.EmbeddedSubscriptions
 import li.gkd.app.subscription.RawSubscriptionParser
+import li.gkd.app.subscription.SubscriptionRepository
 
 /**
  * WebView UI 数据聚合层（v8.0.5）
@@ -315,6 +316,12 @@ object WebUiState {
             1 -> names[0]
             else -> names.joinToString(" / ") + " 等社区订阅"
         }
+        // v2.1.48（阶段二十 P0-2 · FIX-1b）：单订阅解析失败可见化——
+        // 旧链路 error 字段恒空串，单订阅解析失败时 remoteOk 仍 true、规则数只计
+        // 正常源，用户侧表象“订阅已加载”。新增 parseFailed 数组（失败订阅 id 升序），
+        // H5 首页订阅行据此展示 ⚠️（与 FIX-1a 引擎日志同源同口径）。
+        val parseFailed =
+            SubscriptionRepository.snapshotFlow.value.value?.loadErrors?.keys?.sorted() ?: emptyList()
         // 命中统计（RuleTriggerStats by subsId）
         val hits = HashMap<Long, Long>()
         for (st in Db.ruleTriggerStatsDao.queryAll()) {
@@ -346,6 +353,12 @@ object WebUiState {
         sb.append(",\"builtinHits\":").append(builtinHits)
         sb.append(",\"prunedApps\":0")
         sb.append(",\"error\":\"\"")
+        // v2.1.48（FIX-1b）：解析失败订阅 id 数组（仅非空时下发——旧客户端零影响）
+        if (parseFailed.isNotEmpty()) {
+            sb.append(",\"parseFailed\":[")
+                .append(parseFailed.joinToString(","))
+                .append("]")
+        }
         if (snapPending) sb.append(",\"snapshot\":true")
         sb.append("}")
         return sb.toString()

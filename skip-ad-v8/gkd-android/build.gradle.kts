@@ -114,9 +114,18 @@ android {
     afterEvaluate {
         // 任务名规范化：剥离模块路径前缀（":gkd-android:assembleGkd" → "assembleGkd"）
         // ——阶段十实测：带前缀的任务名使 startsWith 系列判定失效（聚合任务绕过的第二成因）。
-        val requestedTasks = gradle.startParameter.taskNames.map {
-            it.substringAfterLast(':').lowercase()
-        }
+        // v2.1.48（阶段二十 FIX-2）：Gradle 9.8 的 startParameter.taskNames 会把 `--tests`
+        // 与其过滤值（如 li.gkd.app.subscription.BundledSubscriptionAssetsTest）一并混入——
+        // 含 bundle/release/build 子串的测试类名即误判 release-producing 而硬失败（实测：
+        // jvmTest --tests BundledSubscriptionAssetsTest 被铁闸拦截，任何带该类过滤的
+        // 批次整批失败）。过滤值必含 '.'（包名）或 '*'（通配）；选项 token 以 '-' 开头；
+        // 真任务名不可能含 '.'/'*'——按此三规则清洗后再判定，误伤面归零、防线不收窄
+        // （清洗只会移除非任务 token，真任务名永不被清洗掉）。
+        val requestedTasks = gradle.startParameter.taskNames
+            .filter { name -> !name.startsWith("-") && !name.contains(".") && !name.contains("*") }
+            .map {
+                it.substringAfterLast(':').lowercase()
+            }
         val releaseProducing = requestedTasks.any { task ->
             task.contains("release") || task == "build" || task == "assemble" ||
                 task.contains("bundle") || task.startsWith("publish") ||

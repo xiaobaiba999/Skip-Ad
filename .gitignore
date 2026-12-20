@@ -80,3 +80,6 @@ tool-results/bash_*
 # (gkd-snapshot/docs/local-development.md、gkd-snapshot/scripts/desktop/lib/local-paths.ts)
 !.agents/skills/skip-ad-project/references/gkd-snapshot/docs/local-development.md
 !.agents/skills/skip-ad-project/references/gkd-snapshot/scripts/desktop/lib/local-paths.ts
+
+# 阶段二十：本地 APK 交付目录（artifacts/——阶段十九起的 Debug/正式交付物均不入 git）
+artifacts/
