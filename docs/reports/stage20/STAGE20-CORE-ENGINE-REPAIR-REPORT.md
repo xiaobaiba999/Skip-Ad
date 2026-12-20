@@ -119,7 +119,15 @@
 - 提交链：`fix(engine)`（代码+测试+版本三元组+gitignore）→ `docs(stage20)`（六报告+路线图回写+CHANGELOG）。
 - 敏感信息扫描（提交前）：基线 4 项已知暴露、新增零命中（secret-scan.sh 实测）。
 - APK 二进制保留本地交付目录（download/ + artifacts 建议留档），不入 git。
-- 推送：`git push origin maintenance/stage20-gkd-core-engine-repair`（凭据 `~/.config/skip-ad/gh-token`）→ fetch 复核远端 HEAD/树哈希/报告在场/main 未动/父仓库零推送——终态以推送后回填为准（本节结论在推送完成后更新为 REMOTE_VERIFIED 或 PUSH_BLOCKED）。
+- 推送：`git push origin maintenance/stage20-gkd-core-engine-repair`（凭据 `~/.config/skip-ad/gh-token`）——**已完成并核验**。
+
+**REMOTE_VERIFIED（2026-12-20 推送后回填）**：
+- 远端分支名 = `maintenance/stage20-gkd-core-engine-repair` ✓
+- 远端 HEAD = `cad222d684b34a200f1bf9800bf2a7d92c85b741` == 本地 HEAD **逐字相等** ✓
+- 树哈希 `10161b2241ca4b7ea74a6875b6f3391dfeba7779` 两侧一致 ✓
+- 六份报告 + 真机清单均在远端树（git ls-tree 实测）✓
+- main = `63d75c88` 恒未动 ✓ · 父仓库零推送 ✓
+- 推送后 fetch 复核完成（单引用 fetch 成功、ls-remote 双通道对照）✓
 
 ## 十一、完成标准对照表
 
@@ -140,7 +148,7 @@
 | 官方签名一致性 | **通过（05ada6e3… == 基线 == 2.1.47）** |
 | 覆盖升级兼容性 | **通过（applicationId/证书/versionCode 三条件交叉验证）** |
 | APK 体积分析 | **完成（APK-SIZE-ANALYSIS.md：Debug 32.17 vs Release 4.34 构成拆解）** |
-| Git 远端持久化 | 见 §十（推送后回填：REMOTE_VERIFIED / PUSH_BLOCKED） |
+| Git 远端持久化 | **REMOTE_VERIFIED**（远端 HEAD == 本地 `cad222d6` 逐字相等 · 树 `10161b22` 两侧一致 · 六报告在远端 · main 未动 · 父仓库零推送） |
 | 真机验证 | **BLOCKED（无真机——2.1.48 Release APK 已就绪待用户执行 §九清单）** |
 
 ## 十二、诚实边界声明
