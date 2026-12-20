@@ -301,6 +301,16 @@
       ];
       setTimeout(() => window.__netCb(cbName, { ok: true, appId: "com.demo.adapp", appLabel: "演示广告应用", captureAt: id, nodes }), 0);
     },
+    // R5（阶段十八）：详情视图的截图直显最小面（1×1 PNG data URL——真实
+    // 形态走 snapshotImageAsync 返回的 data:image/jpeg;base64 链路；此处只为
+    // 让 openSnapNodes 的分享入口/截图区在 E2E 中真实渲染，不做图像内容断言）。
+    snapshotImageAsync: (id, cbName) => {
+      setTimeout(() => window.__netCb(cbName, {
+        ok: true,
+        img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+        w: 1, h: 1,
+      }), 0);
+    },
     // v2.1.19 单删与一键清空（与列表同源 stubkv_snapshots）
     snapshotDeleteAsync: (id, cbName) => {
       let items = [];
@@ -315,6 +325,24 @@
       try { count = (JSON.parse(localStorage.getItem("stubkv_snapshots") || "[]") || []).length; } catch (e) {}
       localStorage.setItem("stubkv_snapshots", "[]");
       setTimeout(() => window.__netCb(cbName, { ok: true, count }), 0);
+    },
+    // —— R5（阶段十八）快照分享——
+    // 断言面：__e2e.snapShareCalls / __e2e.lastSnapShareReq；
+    // 行为注入 __e2e.snapShareBehavior：'ok'（默认）| 'missing'（快照不存在）
+    // | 'oversize'（超体量闸）| 'nolaunch'（无接收应用/拉起失败）——
+    // 错误文案与 WebUiBridge.snapshotShareAsync 逐字对齐（E2E 断言用）。
+    snapshotShareAsync: (id, cbName) => {
+      window.__e2e.snapShareCalls = (window.__e2e.snapShareCalls || 0) + 1;
+      window.__e2e.lastSnapShareReq = id;
+      const behavior = window.__e2e.snapShareBehavior || "ok";
+      let resp;
+      if (behavior === "missing") resp = { ok: false, error: "快照不存在或已被删除" };
+      else if (behavior === "oversize") {
+        resp = { ok: false, error: "快照包 61MB 超过分享上限 50MB——截图可能异常，请删除这张快照后重新拍一张" };
+      } else if (behavior === "nolaunch") {
+        resp = { ok: false, error: "无法调起分享面板——设备上没有能接收 zip 的应用" };
+      } else resp = { ok: true };
+      setTimeout(() => window.__netCb(cbName, resp), 0);
     },
 
     // —— v2.1.48（阶段十五 R2）订阅管理面（复刻原生语义最小面）——

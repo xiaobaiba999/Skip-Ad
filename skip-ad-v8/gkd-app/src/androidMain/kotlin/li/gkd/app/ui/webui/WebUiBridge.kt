@@ -3,6 +3,7 @@ package li.gkd.app.ui.webui
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -2043,6 +2044,97 @@ class WebUiBridge(activity: MainActivity) {
                 }
             netCb(cbName, json)
         }
+    }
+
+    // ───────── R5 快照分享（阶段十八·GKD SnapshotPage 分享链 H5 化）─────────
+    /**
+     * R5 快照分享：把一张快照打包成 ZIP（节点 json + 截图，上游
+     * [li.gkd.app.snapshot.SnapshotStore.createArchive] 原格式原链路——
+     * GKD SnapshotViewModel.shareSnapshots 的单张形态）经系统分享面板发给
+     * 任意接收应用（微信/文件管理器/邮件……）。上游 Compose 面板在 Skip-Ad
+     * 是死代码（H5 唯一 UI），本桥把通路接到 H5：
+     *
+     * · 归档：`SnapshotStore.createArchive(id, appId, activityId)` → ZIP 落在
+     *   sharedCache/snapshot-<id>-<uuid>/（cache-path 在 FileProvider 白名单内）；
+     *   失败路径（快照不存在/文件不完整）→ createArchive 内部已清理半成品目录。
+     * · 分享 Intent：与上游 SnapshotActions.android.kt 完全同构——ACTION_SEND +
+     *   EXTRA_STREAM(content URI) + type "application/zip" + ClipData 单 URI +
+     *   FLAG_GRANT_READ_URI_PERMISSION + Intent.createChooser；authority 用
+     *   `${app.packageName}.provider`（manifest `${applicationId}.provider`
+     *   的运行时形态——Debug 后缀 .debug 与 Release 自动各自匹配，与
+     *   installUpdate 同一先例）。绝不暴露 file:// 或本地绝对路径。
+     * · 体量闸：[li.gkd.app.snapshot.SnapshotShareLimits]（50MB 病态兜底）。
+     * · 清理：未移交（拉起失败/异常）即删归档（[SnapshotStore.deleteArchive]
+     *   只动 cache 里的 snapshot-* 目录，原始快照零接触）；移交成功后文件留给
+     *   接收方延迟读取——cache 过期清理（StorageMaintenance.clearExpired，启动
+     *   时清 >1h 项）负责收尾，不无限积累。
+     * · 用户取消分享面板：createChooser 返回后不追加清理（接收方可能仍在读），
+     *   与上游「handoff 后 cache expiry 托管」同一语义。
+     *
+     * 成功 `{"ok":true}`；失败 `{"ok":false,"error":"…"}`（快照不存在/文件
+     * 不完整/超限/无接收应用/拉起失败）。
+     */
+    @JavascriptInterface
+    fun snapshotShareAsync(id: Long, cb: String?) {
+        val cbName = cb ?: return
+        appScope.launch {
+            var archive: File? = null
+            var handedOff = false
+            val json =
+                try {
+                    withContext(Dispatchers.IO) {
+                        val snapshot = Db.snapshotDao.queryAll().find { it.id == id }
+                        if (snapshot == null) {
+                            return@withContext "{\"ok\":false,\"error\":\"快照不存在或已被删除\"}"
+                        }
+                        val prepared =
+                            li.gkd.app.snapshot.SnapshotStore.createArchive(
+                                snapshot.id,
+                                snapshot.appId,
+                                snapshot.activityId,
+                            )
+                        archive = prepared
+                        val oversize =
+                            li.gkd.app.snapshot.SnapshotShareLimits.oversizeError(prepared.length())
+                        if (oversize != null) {
+                            return@withContext "{\"ok\":false,\"error\":${WebUiState.jsonStr(oversize)}}"
+                        }
+                        val uri =
+                            FileProvider.getUriForFile(app, "${app.packageName}.provider", prepared)
+                        val intent =
+                            Intent(Intent.ACTION_SEND).apply {
+                                type = "application/zip"
+                                putExtra(Intent.EXTRA_STREAM, uri)
+                                clipData = ClipData.newRawUri("", uri)
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            }
+                        val chooser = Intent.createChooser(intent, "分享快照文件")
+                        val launched = startActivitySafe(chooser)
+                        if (launched) {
+                            handedOff = true
+                            "{\"ok\":true}"
+                        } else {
+                            "{\"ok\":false,\"error\":\"无法调起分享面板——设备上没有能接收 zip 的应用\"}"
+                        }
+                    }
+                } catch (e: Throwable) {
+                    "{\"ok\":false,\"error\":${WebUiState.jsonStr(e.message ?: "分享快照失败")}}"
+                }
+            // 未移交的归档必须当场清理（拉起失败/超限/异常三路共用出口）；
+            // 已移交的留给接收方延迟读取，cache 过期收尾。
+            if (!handedOff) {
+                archive?.let { li.gkd.app.snapshot.SnapshotStore.deleteArchive(it) }
+            }
+            netCb(cbName, json)
+        }
+    }
+
+    /** [snapshotShareAsync] 的契约字面重载（cb 前 id 后）——与
+     * [snapshotDeleteAsync] 同款兜底：JavaBridge 按参数类型精确解析，
+     * 两形态互不歧义。 */
+    @JavascriptInterface
+    fun snapshotShareAsync(cb: String?, id: Long) {
+        snapshotShareAsync(id, cb)
     }
 
     // ───────── v2.1.23 订阅手动同步（反馈 #2363「订阅更新说会自动更新，

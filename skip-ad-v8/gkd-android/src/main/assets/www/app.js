@@ -4543,6 +4543,7 @@ function loadSnapList() {
   });
 }
 let snapItemsCache = null; // 最近一次快照列表（删除确认时取应用名）
+let snapShareBusy = false; // R5（阶段十八）：分享在途忙闸——防归档制备期间双击重复调起
 function deleteSnapshot(id) {
   const it = (snapItemsCache || []).find(x => x.id === id);
   const name = (it && (it.appLabel || it.appId)) || "这张快照";
@@ -4575,6 +4576,14 @@ function openSnapNodes(id) {
     const el = $("#snap-list");
     if (!el) return;
     let html = '<div class="cr-name" style="margin:2px 0 8px">' + esc((nd && (nd.appLabel || nd.appId)) || "快照") + "——在截图上点一下要自动点掉的按钮：</div>";
+    /* ── R5 分享入口（阶段十八·GKD SnapshotPage 分享链 H5 化）──
+     * 上游语义：单张分享（vm.shareSnapshots(listOf(snapshot))）→ 归档 ZIP
+     * （节点 json + 截图）→ ACTION_SEND 系统分享面板。入口放详情视图
+     * （截图所见即所发），列表页不塞多选（H5 保持单张直发——上游多选
+     * 面板是 Compose 死代码）。 */
+    html += '<div class="snap-share-row" style="display:flex;align-items:center;gap:8px;margin:0 0 10px">' +
+      '<button type="button" class="btn btn-ghost btn-sm" id="snap-share-btn">分享这张快照</button>' +
+      '<span class="sub-note" style="margin:0;flex:1;min-width:0">截图+节点数据打包 zip，发给朋友或维护者留证</span></div>';
     /* ── 截图点选主区 ── */
     if (img && img.ok && img.img) {
       html += '<div class="snap-shot-wrap">' +
@@ -4612,6 +4621,27 @@ function openSnapNodes(id) {
       '<div class="snap-tree" id="snap-tree-box"><div class="empty">展开后读取节点树…</div></div></details>';
     el.innerHTML = html;
     const appId = (nd && nd.appId) || "";
+
+    /* R5 分享按钮（阶段十八）：snapshotShareAsync → 归档 zip → 系统
+     * 分享面板。忙闸防双击（归档制备中二次点击不重复调起——上游
+     * shareProgress!=null 守卫的 H5 对应物）；三路反馈：成功 toast /
+     * 失败 toast error / 用户取消分享面板由原生 createChooser 返回后
+     * 自行兜底（接收方可能仍在读文件，归档留 cache 过期清理，H5 无事可做）。 */
+    const shareBtn = document.getElementById("snap-share-btn");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", () => {
+        if (snapShareBusy) return;
+        snapShareBusy = true;
+        shareBtn.disabled = true;
+        netCall("snapshotShareAsync", id).then(r => {
+          snapShareBusy = false;
+          const btn = document.getElementById("snap-share-btn");
+          if (btn) btn.disabled = false;
+          if (r && r.ok) toast("已调起分享面板——选要发送的应用（zip 含截图与节点数据）");
+          else toast((r && r.error) || "分享失败，请重试");
+        });
+      });
+    }
 
     /* 截图点选：相对坐标（0..1）→ snapshotHitAsync → 候选面板 */
     const shotEl = document.getElementById("snap-shot");
