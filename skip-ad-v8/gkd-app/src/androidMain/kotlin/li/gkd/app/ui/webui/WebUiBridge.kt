@@ -1859,6 +1859,43 @@ class WebUiBridge(activity: MainActivity) {
     }
 
     /**
+     * v2.1.50 快照节点检查器（阶段十九 R4 · GKD 上游
+     * GkSnapshotNodeInspector 属性面板能力的 H5 化——路线图 §B3-N3）。
+     * 输出整棵检查器树（形态闸与 [snapshotTreeAsync] 同口径：深度 ≤4 /
+     * 每层子 ≤12 / 总量 ≤200 / 仅可见节点），每节点附 `p` 属性对象 =
+     * AttrInfo 全 21 字段 + idQf/textQf（上游属性对话框 12 分组同源），
+     * H5 点节点行展开属性面板（null 值显示「—」、quickFind 标记）。
+     * netCb 异步回调（数据参数在前、回调名殿后——与 snapshotNodesAsync
+     * 同签名纪律）。
+     */
+    @JavascriptInterface
+    fun snapshotInspectAsync(id: Long, cb: String?) {
+        val cbName = cb ?: return
+        appScope.launch {
+            val json =
+                try {
+                    val snap = li.gkd.app.snapshot.SnapshotStore.getComplexSnapshot(id)
+                    if (snap == null) {
+                        "{\"ok\":false,\"error\":\"快照不存在或已清理——去广告页按音量下键重新拍一张\"}"
+                    } else {
+                        val apps = li.gkd.app.app.AppInfoRepository.snapshot?.apps ?: emptyMap()
+                        val sb = StringBuilder("{\"ok\":true")
+                        sb.append(",\"appId\":").append(WebUiState.jsonStr(snap.appId))
+                        sb.append(",\"appLabel\":").append(WebUiState.jsonStr(apps[snap.appId]?.name ?: snap.appId))
+                        sb.append(",\"captureAt\":").append(if (snap.id > 1_000_000_000_000L) snap.id else 0L)
+                        sb.append(",\"tree\":[")
+                        li.gkd.app.snapshot.SnapshotNodeInspectRender.appendInspect(sb, snap.nodes)
+                        sb.append("]}")
+                        sb.toString()
+                    }
+                } catch (e: Throwable) {
+                    "{\"ok\":false,\"error\":${WebUiState.jsonStr(e.message ?: "读取检查器数据失败")}}"
+                }
+            netCb(cbName, json)
+        }
+    }
+
+    /**
      * v2.1.41 快照点选·截图本体（用户实锤「拍屏识别不到按钮」根治——
      * v2.1.40 快照选择器只有文字清单，图标/无字钮不进 SnapshotRulePicks
      * 形态闸就永不可见）。返回快照截图的 base64 JPEG（长边 ≤720px 降采样，

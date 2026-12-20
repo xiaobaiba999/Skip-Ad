@@ -4619,6 +4619,14 @@ function openSnapNodes(id) {
     html += '<details class="cr-adv" id="snap-tree-wrap" style="margin-top:6px"><summary>浏览整棵节点树（实在找不到时的终极翻找）</summary>' +
       '<div class="sub-note" style="margin:6px 0">每一行是一个屏幕控件；缩进=层级。点行=按它建规则。</div>' +
       '<div class="snap-tree" id="snap-tree-box"><div class="empty">展开后读取节点树…</div></div></details>';
+    /* ── 节点检查器（R4 · 阶段十九）：GkSnapshotNodeInspector 属性面板 H5 化 ──
+     * 上游能力对等：点任意节点行 → 该节点全 21 属性分组面板（身份/位置/尺寸/
+     * 交互/结构——上游对话框 12 分组同源）；quickFind 节点带 ⚡ 标记；子树
+     * 可折叠（箭头钮）/属性面板可展开收起（点行主体）。只读检查器——建规则
+     * 走上方截图点选/清单/树三条既有路（R4 不动它们）。 */
+    html += '<details class="cr-adv" id="snap-inspect-wrap" style="margin-top:6px"><summary>节点检查器（GKD 检查器——看每个控件的全部属性）</summary>' +
+      '<div class="sub-note" style="margin:6px 0">每一行是一个控件。点行=展开/收起它的全部属性（身份 · 位置 · 尺寸 · 交互 · 结构 共 21 项——GKD 检查器同款）；点 <b class="hl">▾</b> 折叠子树。仅查看，不建规则。</div>' +
+      '<div class="snap-insp" id="snap-inspect-box"><div class="empty">展开后读取检查器数据…</div></div></details>';
     el.innerHTML = html;
     const appId = (nd && nd.appId) || "";
 
@@ -4764,6 +4772,111 @@ function openSnapNodes(id) {
               if (vd) { openCrDialog(null, { btnText: vd, btnVid: vd, appId: td.appId, snapshotId: id }); return; }
               if (dv) { openCrDialog(null, { btnText: row.querySelector(".snap-tr-lb") ? row.querySelector(".snap-tr-lb").textContent : "", appId: td.appId, fromDesc: true, snapshotId: id }); return; }
               toast("这个节点没有文字/控件 id/描述——回截图上点它本体，通常能按结构建规则");
+            });
+          });
+        });
+      });
+    }
+    /* ── 节点检查器加载与渲染（R4 · 阶段十九）──
+     * 首开懒加载（同树浏览模式）；渲染 = 先序 DFS 平铺（行 + 属性面板
+     * 成对）；点行主体 = 展开属性面板；点箭头 = 折叠/展开子树（全量
+     * 重算可见性——行 hidden = 任一祖先折叠）。全 esc() 出字（特殊字符
+     * 零注入）；null 值渲染「—」。 */
+    const inspWrap = document.getElementById("snap-inspect-wrap");
+    if (inspWrap) {
+      inspWrap.addEventListener("toggle", () => {
+        if (!inspWrap.open || inspWrap.dataset.loaded) return;
+        inspWrap.dataset.loaded = "1";
+        const inspBox = document.getElementById("snap-inspect-box");
+        netCall("snapshotInspectAsync", id).then(idata => {
+          if (!inspBox) return;
+          if (!idata || !idata.ok) {
+            inspBox.innerHTML = '<div class="empty">' + esc((idata && idata.error) || "读取检查器数据失败") + "——重新拍一张试试</div>";
+            return;
+          }
+          window.__snapInspect = idata;
+          const tree = idata.tree || [];
+          if (!tree.length) {
+            inspBox.innerHTML = '<div class="empty">这张快照没有可见节点（可能页面为空或数据损坏）——重新拍一张</div>';
+            return;
+          }
+          /* 属性分组（上游 GkSnapshotNodePropertiesDialog 12 分组同源合组） */
+          const INSP_GROUPS = [
+            ["身份", ["name", "id", "vid", "text", "desc"]],
+            ["位置", ["left", "top", "right", "bottom"]],
+            ["尺寸", ["width", "height"]],
+            ["交互", ["clickable", "longClickable", "visibleToUser", "checkable", "checked", "editable", "focusable"]],
+            ["结构", ["childCount", "index", "depth"]],
+          ];
+          const propVal = v => {
+            if (v == null) return '<span class="pg-v nullv">—</span>';
+            const s = String(v);
+            return '<span class="pg-v" title="' + esc(s) + '">' + esc(s.slice(0, 44)) + (s.length > 44 ? "…" : "") + "</span>";
+          };
+          const propRow = (k, p) =>
+            '<div class="pg-r"><span class="pg-k">' + esc(k) + (p.qf ? '<b class="pg-qf" title="quickFind 已索引——选择器命中更快">⚡</b>' : "") + "</span>" + propVal(p.v) + "</div>";
+          const renderProps = n => {
+            const p = n.p || {};
+            return '<div class="snap-insp-props" hidden>' +
+              INSP_GROUPS.map(g =>
+                '<div class="pg-g"><span class="pg-t">' + g[0] + "</span>" +
+                g[1].map(k => {
+                  const isVid = k === "vid", isText = k === "text";
+                  const qf = (isVid && p.idQf && p.vid) || (isText && p.textQf && p.text);
+                  return propRow(k, { v: p[k], qf: !!qf });
+                }).join("") + "</div>").join("") +
+              (n.pid ? '<div class="pg-hint">父节点 #' + esc(n.pid) + "（原样 pid——结构组可交叉对照）</div>" : '<div class="pg-hint">根节点（无父）</div>') +
+              "</div>";
+          };
+          const renderInsp = (kids, depth, plist) => (kids || []).map(k => {
+            if (k.more != null) {
+              return '<div class="snap-tr more" style="padding-left:' + (depth * 14 + 26) + 'px">… 还有 ' + k.more + " 个子节点（过深，上方树浏览或截图点选）</div>";
+            }
+            const p = k.p || {};
+            const label = p.text || p.vid || p.desc || k.nm || "?";
+            const hasKids = k.kids && k.kids.length;
+            const plistNext = (plist ? plist + "," : "") + k.id;
+            return '<div class="snap-insp-row' + (p.clickable ? " clk" : "") + '" role="button" tabindex="0" data-nid="' + esc(k.id) + '" data-dep="' + depth + '" data-plist="' + esc(plist) + '" data-coll="0" style="padding-left:' + (depth * 14 + 4) + 'px">' +
+              (hasKids ? '<button type="button" class="snap-insp-arrow" aria-label="折叠子树">▾</button>' : '<span class="snap-insp-leaf">·</span>') +
+              '<span class="snap-tr-nm">' + esc(k.nm || "?") + "</span>" +
+              '<span class="snap-tr-lb">' + esc(String(label).slice(0, 18)) + "</span>" +
+              '<span class="snap-dim">' + (p.width || 0) + "\u00d7" + (p.height || 0) + "</span>" +
+              (p.clickable ? "<i>可点</i>" : "") +
+              "</div>" + renderProps(k) + renderInsp(k.kids, depth + 1, plistNext);
+          }).join("");
+          inspBox.innerHTML = renderInsp(tree, 0, "") || '<div class="empty">这棵快照没有可见节点</div>';
+          /* 交互：点行=属性面板展开/收起；点箭头=子树折叠/展开。
+           * 折叠后全量重算可见性（行 hidden = 任一祖先折叠；面板跟随行 +
+           * 自身展开态）——200 节点闸内全量重算瞬时。 */
+          const rows = Array.prototype.slice.call(inspBox.querySelectorAll(".snap-insp-row"));
+          const rowByNid = {};
+          rows.forEach(r => { rowByNid[r.getAttribute("data-nid")] = r; });
+          const recalc = () => {
+            rows.forEach(r => {
+              const pl = (r.getAttribute("data-plist") || "").split(",").filter(Boolean);
+              r.hidden = pl.some(pid => { const pr = rowByNid[pid]; return pr && pr.getAttribute("data-coll") === "1"; });
+              const panel = r.nextElementSibling;
+              if (panel && panel.classList.contains("snap-insp-props")) {
+                panel.hidden = r.hidden || r.getAttribute("data-open") !== "1";
+              }
+            });
+          };
+          rows.forEach(r => {
+            r.addEventListener("click", ev => {
+              const arrow = ev.target.closest && ev.target.closest(".snap-insp-arrow");
+              if (arrow) {
+                const coll = r.getAttribute("data-coll") === "1";
+                r.setAttribute("data-coll", coll ? "0" : "1");
+                arrow.textContent = coll ? "▾" : "▸";
+                recalc();
+                ev.stopPropagation();
+                return;
+              }
+              const panel = r.nextElementSibling;
+              if (!panel || !panel.classList.contains("snap-insp-props")) return;
+              const open = r.getAttribute("data-open") === "1";
+              r.setAttribute("data-open", open ? "0" : "1");
+              panel.hidden = open || r.hidden;
             });
           });
         });

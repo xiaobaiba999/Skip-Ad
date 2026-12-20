@@ -345,6 +345,67 @@
       setTimeout(() => window.__netCb(cbName, resp), 0);
     },
 
+    // v2.1.40 树浏览（阶段十九补桩——既有 E2E 桩缺口：此前仅
+    // snapshotNodesAsync/ImageAsync/ShareAsync 在桩面，树浏览折叠区
+    // E2E 从未覆盖；R4 兼容回归需要）。输出格式对齐
+    // SnapshotTreeRender：nm/vid/text/desc/clk/w/h/kids/{more:N}。
+    snapshotTreeAsync: (id, cbName) => {
+      setTimeout(() => window.__netCb(cbName, {
+        ok: true, appId: "com.demo.adapp", appLabel: "演示广告应用",
+        tree: [
+          {
+            nm: "FrameLayout", vid: null, text: null, desc: null, clk: false, w: 1080, h: 2400,
+            kids: [
+              { nm: "ImageView", vid: "iv_close", text: null, desc: null, clk: true, w: 80, h: 40, kids: [] },
+              { nm: "TextView", vid: null, text: "跳过", desc: null, clk: true, w: 80, h: 40, kids: [] },
+            ],
+          },
+        ],
+      }), 0);
+    },
+    // —— R4（阶段十九）快照节点检查器——
+    // 断言面：__e2e.snapInspectCalls / __e2e.lastSnapInspectReq / window.__snapInspect；
+    // 行为注入 __e2e.snapInspectBehavior：'ok'（默认）| 'missing'（快照不存在）
+    // | 'empty'（空树）——错误文案与 WebUiBridge.snapshotInspectAsync 逐字对齐。
+    // 'ok' 树数据 = 上游 Inspector 形态最小面：多层级 + 特殊字符毒载荷 +
+    // null 属性节点（断言「属性全列与数据一致」+「特殊字符零注入」）。
+    snapshotInspectAsync: (id, cbName) => {
+      window.__e2e.snapInspectCalls = (window.__e2e.snapInspectCalls || 0) + 1;
+      window.__e2e.lastSnapInspectReq = id;
+      const behavior = window.__e2e.snapInspectBehavior || "ok";
+      let resp;
+      if (behavior === "missing") resp = { ok: false, error: "快照不存在或已清理——去广告页按音量下键重新拍一张" };
+      else if (behavior === "empty") resp = { ok: true, appId: "com.demo.adapp", appLabel: "演示广告应用", tree: [] };
+      else {
+        const p = extra => Object.assign({
+          name: "android.widget.ImageView", id: null, vid: null, text: null, desc: null,
+          left: 0, top: 0, right: 96, bottom: 96, width: 96, height: 96,
+          clickable: true, longClickable: false, visibleToUser: true,
+          checkable: false, checked: null, editable: false, focusable: false,
+          childCount: 0, index: 0, depth: 0, idQf: false, textQf: false,
+        }, extra);
+        resp = {
+          ok: true, appId: "com.demo.adapp", appLabel: "演示广告应用", captureAt: id,
+          tree: [
+            {
+              id: 1, pid: 0, nm: "FrameLayout", p: p({ name: "android.widget.FrameLayout", width: 1080, height: 2400, right: 1080, bottom: 2400, clickable: false, childCount: 3, depth: 0 }),
+              kids: [
+                {
+                  id: 2, pid: 1, nm: "ImageView", p: p({ vid: "iv_close", width: 80, height: 40, right: 80, bottom: 40, childCount: 1, depth: 1, idQf: true }),
+                  kids: [
+                    { id: 4, pid: 2, nm: "TextView", p: p({ name: "android.widget.TextView", text: "\"><script>alert('x')</script>&", vid: null, width: 60, height: 20, clickable: false, childCount: 0, depth: 2, textQf: true }), kids: [] },
+                  ],
+                },
+                { id: 3, pid: 1, nm: "TextView", p: p({ name: "android.widget.TextView", text: "跳过", width: 80, height: 40, right: 80, bottom: 40, childCount: 0, depth: 1 }), kids: [] },
+                { id: 5, pid: 1, nm: "", p: p({ name: null, text: null, vid: null, desc: null, id: null, width: 0, height: 0, clickable: false }), kids: [] },
+              ],
+            },
+          ],
+        };
+      }
+      setTimeout(() => window.__netCb(cbName, resp), 0);
+    },
+
     // —— v2.1.48（阶段十五 R2）订阅管理面（复刻原生语义最小面）——
     // 数据源：localStorage stubkv_subs（与自定义规则同持久化口径）；默认给一条
     // 667 种子行（removable=false——保护规则渲染依据）。
