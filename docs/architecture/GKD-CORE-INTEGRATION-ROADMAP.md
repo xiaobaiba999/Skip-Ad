@@ -16,6 +16,7 @@
 | **月检（2026-12-20 · 阶段十六）** | HEAD 仍 = `301e7e0a`，**零新提交**（基线后 37 天）；快照 SHA256SUMS 全量校验 **1196 文件 0 失败**（现场重跑） | `GET /repos/gkd-kit/gkd/commits/main` 现场实查 + `sha256sum -c` 现场 |
 | **交叉复验（2026-12-20 · 阶段十七）** | HEAD 仍 = `301e7e0a`，**零新提交**（同日第二查）；快照 SHA256SUMS 重跑 **1196 文件 0 失败**（基点 = gkd-snapshot 目录内执行——从仓库根执行会全量 `FAILED open or read`，属校验基点错误非快照损坏） | `GET /repos/gkd-kit/gkd/commits/main` 现场实查 + `sha256sum -c` 现场 |
 | **月检（2026-12-20 · 阶段十八）** | HEAD 仍 = `301e7e0a`，**零新提交**（同日第三查）；快照 SHA256SUMS 复跑 **0 失败**（目录基点执行） | `GET /repos/gkd-kit/gkd/commits/main` 现场实查 + `sha256sum -c` 现场 |
+| **阶段二十专项（2026-12-20 · 核心引擎审计）** | HEAD 仍 = `301e7e0a`，**零新提交**（同日第四查，浅克隆 50 提交实测拉取对照）；用户点名六个上游修复（837a4b9/145ba62/2aa8859/8fb7ed0/8c2b385/37e1b2a+07e18d2）逐一 diff 实证**全部在本仓 IDENT 在场** | 本阶段实测：git clone --depth 50 + 逐文件 diff（证据见 `docs/reports/stage20/GKD-CORE-PARITY-MATRIX.md`） |
 | 本次对照源码范围 | 仓库内固定快照 `.agents/skills/skip-ad-project/references/gkd-snapshot/`（1196 文件，`SHA256SUMS.txt` 全量校验 **0 失败**，本阶段实测）；Skip-Ad 侧 = `skip-ad-v8/` 全工程 | 快照完整性校验本阶段重跑 |
 | 对照方法 | `diff -rq`（目录级）+ `diff`（文件级）+ 桥方法/Manifest/可达性 grep 实测 | 见各域表「证据」列 |
 | 既有对照资产（继续有效） | `upstream-comparison/module-mapping.md`（文件级五源分类 A/B/C/D/E）、`behavior-differences.md`（20 项行为差异）、`GKD-UPSTREAM-INDEX.md`（15 问题域入口）、`UPSTREAM-METADATA.md`（版本权威） | 2026-12-18 二轮复核版 |
@@ -229,6 +230,17 @@
 6. **迁移记录**：每完成本路线图一项 → 回写 §C 矩阵状态 + `git log` 留提交 + 真机验证证据入 `docs/release-evidence-*`。
 
 ---
+
+## G. 阶段二十 · GKD 核心引擎专项审计（2026-12-20）
+
+> 用户指令（2026-12-20）：以「订阅规则已经开启，但实际广告没有被识别、匹配和跳过」为最高优先级专项——七段运行链逐段审计 + GKD 能力差距矩阵 + 证据检索 + 修复 + 正式签名 2.1.48 APK 本地真机交付。
+> 证据链：`docs/reports/stage20/`（FEEDBACK-LOG-INDEX.jsonl 1023 条 · FEEDBACK-LOG-REVIEW.md · CORE-ISSUE-CLUSTERING.md · GKD-CORE-PARITY-MATRIX.md · STAGE20-CORE-ENGINE-REPAIR-REPORT.md · APK-SIZE-ANALYSIS.md）。
+
+**结论**：
+1. **引擎本体与 GKD 上游 @301e7e0a 同源**（35 项能力矩阵全 COMPLETE，用户点名六个上游修复全部在场）——七段运行链（订阅加载→解析→注册→匹配→调度→动作→状态）逐段代码审计 + 端到端测试实证无断点。
+2. 「规则不生效」的实测根因分布：①作者默认关（已停用组信号 1,263/7 天·80 台）②规则内容缺口（not_matched 4,959/7 天）③**单订阅解析失败静默（本阶段实证缺口，FIX-1a/b/c 已根治：引擎日志 + H5 首页 ⚠️ + 恢复播报）**。
+3. 附带修复：签名铁闸 `--tests` 过滤值泄漏误触发（FIX-2，jvmTest --tests 含 bundle/release 子串类名被误判 release-producing）。
+4. 正式签名 2.1.48 APK（98000，官方证书）本地交付（不发版——update/latest.json 维持 2.1.47）。
 
 ## 附：本阶段审查的可复验命令
 

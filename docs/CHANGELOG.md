@@ -1,3 +1,14 @@
+## v2.1.48（2026-12-20）· GKD 核心引擎专项修复版（本地测试版·未发布）
+
+> 用户指令驱动（「现在开始执行 Skip-Ad 2.1.48 核心引擎专项修复……订阅规则已经开启，但实际广告没有被识别、匹配和跳过」）· versionCode 98000 · **本地真机覆盖测试专用——未发布**（update/latest.json 维持 2.1.47；APK 仅本地交付）
+
+- **七段运行链审计 + GKD 35 项能力差距矩阵（阶段二十专项）**：订阅加载→规则解析→注册→匹配→调度→动作→状态逐段代码审计 + 上游 @301e7e0a 逐文件 diff——**引擎核心与上游逐字节同源**（gkd-selector 全模块/MatchNodeReader/RuleSelectorMatcher/MatchingRuntime/AppRuleGroupCopy/诊断双文件 IDENT），用户点名六个上游修复全部在场；「规则不生效」实测根因 = 作者默认关（已停用组信号 1,263/7 天·80 台）+ 规则内容缺口（not_matched 4,959/7 天）——1023 条反馈/日志证据索引在 docs/reports/stage20/
+- **单订阅解析失败静默根治（FIX-1·P0-2 实证缺口）**：主订阅单独解析损坏时 H5 仍显示「订阅已加载」、引擎日志零输出、规则静默缺席（全量归零才被自愈哨兵发现）——用户表象「订阅已开启、广告没跳过」。三面根治：①引擎日志 subscription_parse_failed 行（EngineRateGate 限频 24h/订阅，带 id/名称/错误摘要/自愈指引）+ 解析恢复播报；②subState 新增 parseFailed 数组（仅非空下发，旧客户端零影响）；③H5 首页订阅行 ⚠️订阅#N 解析失败提示（E2E mock 桥断言全绿）
+- **签名铁闸 --tests 过滤值泄漏修复（FIX-2·构建面）**：Gradle 9.8 startParameter.taskNames 混入 --tests 与其值——含 bundle/release/build 子串的测试类名被误判 release-producing 整批硬失败（BundledSubscriptionAssetsTest 实测复现）；三规则清洗（非 '-'/不含 '.'/不含 '*'）后双向验证：jvmTest 过滤恢复 + assembleGkdRelease 干跑仍拦（防线未收窄）
+- **七段链端到端回归钉**：CoreEngineChainScenarioTest（订阅 JSON5→解析→注册→调度→节点读取→选择器→动作接口→actionMaximum 状态全链 + enable 闸/未命中负路径）+ SubscriptionParseFailureVisibilityTest（解析失败→日志→注册闸→恢复全链）
+- **测试门禁**：jvmTest 全量分批 6/6（122 类 778 用例含新增 3 用例）；单进程口径 1 失败 = ApplicationIntegrationTest↔SubscriptionAddIntegrationTest 既有顺序依赖互踩（实测两类单独连跑同样互踩，历史形态归因在案）；check-appjs/check-version-record/secret-scan 全绿
+- **正式签名 Release APK（本地交付）**：release-build.sh 四闸全过（干净树/tag v2.1.48-build/官方凭据链/产物验证）——4,343,061 B · SHA-256 19b116d2…c01801cc · 证书=官方基线（05ada6e3…，与 2.1.47 一致）· applicationId/覆盖升级链不变 · download/skip-ad-2.1.48-release.apk；Debug 32.17MB vs Release 4.34MB 构成拆解见 APK-SIZE-ANALYSIS.md
+
 ## v2.1.47（2026-12-18）· 订阅删除入口·孤儿订阅自救版
 
 > 任务驱动（「正式启动 Skip-Ad 版本更新与发布任务。本次必须发布包含 #2913 订阅删除修复的正式版本」）· versionCode 97900 · 全用户正式推送
