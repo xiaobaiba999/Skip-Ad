@@ -254,3 +254,21 @@ app.js #snap-share-btn click
 - 未 force push、未重写历史、未改远端配置；阶段十七现场证据保全并先行裁定（§1），未做任何 reset/覆盖。
 - 未触碰官方签名/keystore/Release/版本号；未推父仓库；未动 main。
 - 所有阶段产物（代码/测试/报告/路线图/证据截图）进入本阶段分支。
+
+---
+
+## 15. 远端终值核验记录（推送后回填）
+
+| 项 | 实测值（2026-12-20 推送后现场命令） |
+|---|---|
+| 本阶段提交 1（代码+测试+桩+证据） | `113aaa5f`（feat(r5): 快照分享） |
+| 本阶段提交 2（报告+路线图） | `807988184eb44dec9039c23c639d700b383cba28`（docs(stage18)——**推送时分支 HEAD**） |
+| `git ls-remote refs/heads/maintenance/stage18-r5-snapshot-sharing` | `807988184eb44dec9039c23c639d700b383cba28` —— **与本地 HEAD 逐字相等** |
+| `git fetch` 后 origin 引用 | `807988184eb44dec9039c23c639d700b383cba28`（逐字相等） |
+| 树哈希（本地 vs 远端） | `047d6ef342cb952aaa6dafa7ca21480649384a95` 两侧相等 |
+| 远端树内容核验 | `STAGE18-R5-SNAPSHOT-SHARING-REPORT.md` / `GKD-CORE-INTEGRATION-ROADMAP.md` / `SnapshotShareLimits.kt` / `SnapshotShareLimitsTest.kt` / `WebUiBridge.kt` / `app.js` / `stub-bridge.js` / `e2e-r5-share-*.png` ×3 —— 全部在远端树 |
+| 远端敏感扫描 | 树内敏感模式命中仅 `scripts/gh-token.mjs`（令牌链辅助脚本，**阶段十七树同位置同存在——历史基线**，非凭据本体）；token/keystore/.env/hprof 零新增 |
+| 远端 main | `63d75c888db4103bf9e6b74d56f14cfbae147935` —— 恒未动 |
+| 父仓库 /home/z/my-project | 零推送（仅子仓库工作，父仓库未 push） |
+
+**结论：阶段十八两提交已上远端——REMOTE_VERIFIED**（推送令牌 = 仓库外授权维护凭据 `~/.config/skip-ad/gh-token`，值未打印）。本节为回填提交（其 SHA 在提交信息与 git 历史中可查——补齐阶段十七「回填未记 SHA」的同类缺口）。
