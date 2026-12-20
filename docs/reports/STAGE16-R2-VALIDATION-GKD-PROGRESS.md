@@ -148,7 +148,7 @@ H5 弹窗（app.js openSubsAddDialog L2895——URL 输入 + 披露文案 + 单�
 |---|---|
 | 分支 | `maintenance/stage16-r2-validation-gkd-progress`（自核验 f805f897 创建） |
 | 提交策略 | 三提交：代码（P12+R3 原生/桥/H5/样式）/ 测试（jvmTest×3 + E2E 桩 + 截图）/ 报告+矩阵+方案+路线图 |
-| 凭据 | **PUSH_BLOCKED**：`~/.config/skip-ad/gh-token` 不存在、仓库根 `local-gh-token` 不存在、环境变量 GH_*/GITHUB_* 零命中（三级链全空，2026-12-20 实测）。阶段十五可用的 `~/.config/skip-ad/stage10-pat.txt` 本会话亦不存在。本地提交+完整报告保留；**不声称已上传、不使用 APK 内置 token、不改远端配置、不推父仓库**。凭据重注入后执行推送 + fetch 核验（6 项：本地/远端 SHA 逐字比对、提交列表、报告路线图在树、代码测试在树、终值回填再提交再核验） |
+| 凭据 | **PUSH_BLOCKED（阶段十六当时）→ 阶段十七补推完成（2026-12-20 终值回填）**：阶段十六终态时 `~/.config/skip-ad/gh-token` 不存在、仓库根 `local-gh-token` 不存在、环境变量零命中（三级链全空）。**阶段十七（2026-12-20）用户重注入维护 PAT 后补推**：分支 `maintenance/stage16-r2-validation-gkd-progress` 已推送远端（本地三提交 5dfdaced/ea419111/793fcede 原样在远端，无重做无重写）；推送后重新 fetch——本地 HEAD `793fcede51dd9cd7a453341afbbc1cf2bb2e627d` 与远端 HEAD **逐字相等**；报告/路线图/R2 矩阵/R1 方案/代码/测试/截图经 GitHub contents API 逐文件核验在场（200）；敏感文件（local-gh-token/local-app-token/keystore/adshield.keystore）不在远端树（404）。详见 `STAGE17-DELIVERY-HARDENING-REPORT.md` §2。APK 内置 token 全程零提取/零使用；维护 PAT 不写入代码/Git/日志/报告/Issue |
 | 红线 | 无 force push / 无历史重写 / 无签名材料改动 / 不发布 APK / 不抬版本号（2.1.47/97900 未动） |
 
 ## 11. BLOCKED / PARTIAL 项汇总（第九部分·12）
