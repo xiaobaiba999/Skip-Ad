@@ -56,7 +56,7 @@
 |---|---|---|---|---|---|---|---|
 | N1 | 快照数据层（存储/文件布局/节点树/目录事务） | `snapshot/SnapshotStore.kt` 等 6 文件 + `platform/` | A 类继承 + C 类新增 `SnapshotPickSupport.kt`（截图点选命中链）`SnapshotTreeRender.kt`（纯函数树渲染） | COMPLETE | — | 既有 jvmTest | — |
 | N2 | 快照采集（media projection 截屏服务） | `service/ScreenshotService.kt` + Manifest `FOREGROUND_SERVICE_MEDIA_PROJECTION` | A 类继承；触发三通道：音量下键消费制（**E 类超越上游**，v2.1.7 定案）→ 广播兜底 → 快设磁贴（`SnapshotTileService` A 类保留）；拍屏回流 60s 直达（v2.1.46） | COMPLETE | — | 触发链 jvmTest + 真机（ROM 行为面） | — |
-| N3 | 快照浏览 UI（列表/预览/节点树/属性检查器/分组） | `ui/snapshot/`（14 文件：SnapshotPage/ViewModel、GkSnapshotNodeInspector、SnapshotGrouping…） | Compose 页代码在场但 **NOT_INTEGRATED**（§C 死代码树——`SnapshotPage` 唯一引用者 `GkAppNavigation` 自身不可达）；H5 等价物：快照列表/删除/清空（桥 5 方法）+ 截图点选（`snapshotHitAsync`，v2.1.41 正统路线）+ 树浏览（`snapshotTreeAsync`，深度≤4/子≤12/总≤200/仅可见节点）+ 试金石（`customRuleTestAsync` 对最近快照逐规则求值） | PARTIAL（核心选点链 COMPLETE；**节点属性检查器面板与批量分组操作无 H5 等价**） | P1（R4）：快照树节点点按展开「属性面板」（消费 `snapshotNodesAsync` 既有数据，GkSnapshotNodeInspector 能力的 H5 化） | H5 E2E + 桩桥断言 | P1 |
+| N3 | 快照浏览 UI（列表/预览/节点树/属性检查器/分组） | `ui/snapshot/`（14 文件：SnapshotPage/ViewModel、GkSnapshotNodeInspector、SnapshotGrouping…） | Compose 页代码在场但 **NOT_INTEGRATED**（§C 死代码树——`SnapshotPage` 唯一引用者 `GkAppNavigation` 自身不可达）；H5 等价物：快照列表/删除/清空（桥 5 方法）+ 截图点选（`snapshotHitAsync`，v2.1.41 正统路线）+ 树浏览（`snapshotTreeAsync`，深度≤4/子≤12/总≤200/仅可见节点）+ 试金石（`customRuleTestAsync` 对最近快照逐规则求值）+ **节点检查器（阶段十九 R4）**：`snapshotInspectAsync` → `SnapshotNodeInspectRender`（commonMain 纯函数，AttrInfo 全 21 字段 + idQf/textQf）→ H5 检查器折叠区（点行展开属性面板 5 分组/点箭头折叠子树；quickFind ⚡ 标记；null→「—」；毒载荷 esc 零注入） | **IMPLEMENTED（AUTOMATED_TESTED · DEBUG_APK_BUILT · 真机 BLOCKED）**（检查器已实施；**批量分组操作仍无 H5 等价**——低频面，按需评估） | R4 已实施（阶段十九，`docs/reports/STAGE19-R4-SNAPSHOT-INSPECTOR-REPORT.md`）；上游对话框 12 分组同源对齐；真机清单 `docs/testing/R4-REAL-DEVICE-TEST-CHECKLIST.md` | jvmTest 10 用例 + E2E 9 组（I3：面板 DOM vs 桥数据 21 字段零 mismatch） | P1 |
 | N4 | 快照分享（图片分享带边距标注 / 上传 GitHub 资产取链接） | `ui/snapshot/SnapshotShareInsets.kt` / `GkSnapshotShareProgress.kt`；SnapshotPage `showLinks`（链接复制） | **B 类修改移除了 GitHub 资产链接面**（SnapshotPage diff 实证：showLinks/showCurrentLinks 整段删除——Skip-Ad 不用上游资产托管）；SnapshotViewModel 保留取消闸修复；**H5 分享入口已实施（阶段十八 R5）**：`WebUiBridge.snapshotShareAsync`（单张归档 ZIP=节点 json+截图，上游 `createArchive` 原链路原格式）→ ACTION_SEND + FileProvider content URI（authority `${applicationId}.provider` 运行时形态——Debug 后缀/Release 自动匹配）+ FLAG_GRANT_READ_URI_PERMISSION + createChooser；体量闸 50MB（`SnapshotShareLimits` 纯函数）；未移交归档当场 deleteArchive、移交后 cache 过期（1h 启动清理）收尾；反馈报告不携带快照图片（FeedbackReport 实测，维持不变） | **IMPLEMENTED（AUTOMATED_TESTED · Android 编译已验 · 真机 BLOCKED）**（用户侧「把快照证据给维护者」的通路补齐——P8「带快照的反馈才能转化为规则」的取证质量通道打通） | **P1（R5）已实施（阶段十八）**：快照分享（FileProvider + ACTION_SEND 分享截图与节点信息——GKD 同款能力、Skip-Ad 化为 H5 按钮）；不上传 GitHub 资产（维持删除决策） | H5 E2E 17 断言全绿（入口可发现/happy path/忙闸/失败×3/单删清空回归/安全面零 file:// 零本地路径）+ SnapshotShareLimitsTest 3/3 + 既有 SnapshotShareChecks 回归绿；**真机分享链（ROM 分享面板行为）待验——真机解锁后过真机矩阵才 COMPLETE** | **P1（实施完成·Android 编译已验·真机待验）** |
 | N5 | 快照设置（截图服务/按钮/音量触发/截图触发/隐藏状态栏） | `ui/snapshot/SnapshotSettingsPage.kt` | H5 自有三键：`setSnapshotCaptureEnabled/AutoReturn/KeepOn`（桥实测在场）+ 音量键开关；上游「隐藏状态栏」等采集细节设置未对齐 | PARTIAL | P2：评估补齐剩余设置项（先列用户反馈频率证据，无需求不搬——避免功能堆叠） | H5 E2E | P2 |
 | N6 | 智慧岛式手动坐标兜底（#2982 用户建议：规则识别不到时手动指定坐标点掉） | 上游无此能力（GKD 无坐标兜底交互） | **需求池未实现**；已定约束（#2982 答复 + P13 红线）：①普通节点匹配优先；②坐标只作明确兜底；③用户明确选择确认；④not_matched 禁止自动盲点；⑤越界坐标拒绝；⑥形态=「快照锚定 + 相对坐标」非裸坐标 | **BLOCKED**（须真机取证 + 用户裁决后才立项） | 立项前置条件：快照取证数据证明「三无钮且 hitPicks 三兜底失败」的高频场景真实存在；实现绑定快照结构门控（P13 形态） | 真机矩阵 + 误触红线断言 | P3（前置 BLOCKED） |
@@ -104,7 +104,7 @@
 | 节点获取/遍历/缓存 | COMPLETE | A 类 + TTL 治理回稳 |
 | 快照数据层/采集链 | COMPLETE | A 类 + 音量键 E 类 |
 | 快照选点（截图点选 + 三无钮兜底） | COMPLETE | v2.1.41 正统路线 |
-| 快照树浏览 + 属性检查器 | **PARTIAL** | 树浏览在、检查器面板缺（N3） |
+| 快照树浏览 + 属性检查器 | **IMPLEMENTATED（AUTOMATED_TESTED · DEBUG_APK_BUILT · 真机 BLOCKED）** | 树浏览在（v2.1.40）；检查器面板已实施（阶段十九 R4，N3）——真机帧率待验 |
 | 快照分享 | **IMPLEMENTED（AUTOMATED_TESTED · Android 编译已验 · 真机 BLOCKED）** | H5 入口+桥+归档链已实施（阶段十八 R5，`STAGE18-R5-SNAPSHOT-SHARING-REPORT.md`）；上游资产链接面维持删除（N4）；ROM 分享面板真机待验 |
 | 快照设置 | PARTIAL | H5 三键 vs 上游全设置页（N5） |
 | 智慧岛手动坐标兜底 | **BLOCKED** | 真机取证 + 用户裁决前置（N6） |
@@ -170,7 +170,7 @@
 
 ### E2（P1）：误触止损 + 快照证据链
 
-> **进度（阶段十八回写）**：E2 三项中 R3（阶段十六）、R5（阶段十八）已实施——R4（检查器面板）未实施。R5 实施详情见 §B3-N4 行与 `docs/reports/STAGE18-R5-SNAPSHOT-SHARING-REPORT.md`。
+> **进度（阶段十九回写）**：E2 三项 R3（阶段十六）、R5（阶段十八）、R4（阶段十九）均已实施。R5 详情见 `docs/reports/STAGE18-R5-SNAPSHOT-SHARING-REPORT.md`；R4 详情见 `docs/reports/STAGE19-R4-SNAPSHOT-INSPECTOR-REPORT.md`（含 Debug APK 交付与真机清单）。
 
 | 项 | 内容 |
 |---|---|
