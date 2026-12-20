@@ -15,6 +15,7 @@
 | **今日复查（2026-12-19）** | HEAD 仍 = `301e7e0a`，**零新提交**（基线后 36 天） | 本阶段实测：api.github.com 返回 sha 与基准逐字相等 |
 | **月检（2026-12-20 · 阶段十六）** | HEAD 仍 = `301e7e0a`，**零新提交**（基线后 37 天）；快照 SHA256SUMS 全量校验 **1196 文件 0 失败**（现场重跑） | `GET /repos/gkd-kit/gkd/commits/main` 现场实查 + `sha256sum -c` 现场 |
 | **交叉复验（2026-12-20 · 阶段十七）** | HEAD 仍 = `301e7e0a`，**零新提交**（同日第二查）；快照 SHA256SUMS 重跑 **1196 文件 0 失败**（基点 = gkd-snapshot 目录内执行——从仓库根执行会全量 `FAILED open or read`，属校验基点错误非快照损坏） | `GET /repos/gkd-kit/gkd/commits/main` 现场实查 + `sha256sum -c` 现场 |
+| **月检（2026-12-20 · 阶段十八）** | HEAD 仍 = `301e7e0a`，**零新提交**（同日第三查）；快照 SHA256SUMS 复跑 **0 失败**（目录基点执行） | `GET /repos/gkd-kit/gkd/commits/main` 现场实查 + `sha256sum -c` 现场 |
 | 本次对照源码范围 | 仓库内固定快照 `.agents/skills/skip-ad-project/references/gkd-snapshot/`（1196 文件，`SHA256SUMS.txt` 全量校验 **0 失败**，本阶段实测）；Skip-Ad 侧 = `skip-ad-v8/` 全工程 | 快照完整性校验本阶段重跑 |
 | 对照方法 | `diff -rq`（目录级）+ `diff`（文件级）+ 桥方法/Manifest/可达性 grep 实测 | 见各域表「证据」列 |
 | 既有对照资产（继续有效） | `upstream-comparison/module-mapping.md`（文件级五源分类 A/B/C/D/E）、`behavior-differences.md`（20 项行为差异）、`GKD-UPSTREAM-INDEX.md`（15 问题域入口）、`UPSTREAM-METADATA.md`（版本权威） | 2026-12-18 二轮复核版 |
@@ -56,7 +57,7 @@
 | N1 | 快照数据层（存储/文件布局/节点树/目录事务） | `snapshot/SnapshotStore.kt` 等 6 文件 + `platform/` | A 类继承 + C 类新增 `SnapshotPickSupport.kt`（截图点选命中链）`SnapshotTreeRender.kt`（纯函数树渲染） | COMPLETE | — | 既有 jvmTest | — |
 | N2 | 快照采集（media projection 截屏服务） | `service/ScreenshotService.kt` + Manifest `FOREGROUND_SERVICE_MEDIA_PROJECTION` | A 类继承；触发三通道：音量下键消费制（**E 类超越上游**，v2.1.7 定案）→ 广播兜底 → 快设磁贴（`SnapshotTileService` A 类保留）；拍屏回流 60s 直达（v2.1.46） | COMPLETE | — | 触发链 jvmTest + 真机（ROM 行为面） | — |
 | N3 | 快照浏览 UI（列表/预览/节点树/属性检查器/分组） | `ui/snapshot/`（14 文件：SnapshotPage/ViewModel、GkSnapshotNodeInspector、SnapshotGrouping…） | Compose 页代码在场但 **NOT_INTEGRATED**（§C 死代码树——`SnapshotPage` 唯一引用者 `GkAppNavigation` 自身不可达）；H5 等价物：快照列表/删除/清空（桥 5 方法）+ 截图点选（`snapshotHitAsync`，v2.1.41 正统路线）+ 树浏览（`snapshotTreeAsync`，深度≤4/子≤12/总≤200/仅可见节点）+ 试金石（`customRuleTestAsync` 对最近快照逐规则求值） | PARTIAL（核心选点链 COMPLETE；**节点属性检查器面板与批量分组操作无 H5 等价**） | P1（R4）：快照树节点点按展开「属性面板」（消费 `snapshotNodesAsync` 既有数据，GkSnapshotNodeInspector 能力的 H5 化） | H5 E2E + 桩桥断言 | P1 |
-| N4 | 快照分享（图片分享带边距标注 / 上传 GitHub 资产取链接） | `ui/snapshot/SnapshotShareInsets.kt` / `GkSnapshotShareProgress.kt`；SnapshotPage `showLinks`（链接复制） | **B 类修改移除了 GitHub 资产链接面**（SnapshotPage diff 实证：showLinks/showCurrentLinks 整段删除——Skip-Ad 不用上游资产托管）；SnapshotViewModel 保留取消闸修复；**H5 无任何分享入口**（桥方法清单实证：无 share/export）；反馈报告不携带快照图片（FeedbackReport 实测） | MISSING（用户侧「把快照证据给维护者」的通路只有音量键拍屏 + 手动反馈文字——P8「带快照的反馈才能转化为规则」的取证质量受限） | **P1（R5）**：快照图片分享（FileProvider + ACTION_SEND 分享截图与节点信息——GKD 同款能力、Skip-Ad 化为 H5 按钮）；不上传 GitHub 资产（维持删除决策） | 真机分享链 + H5 E2E | P1 |
+| N4 | 快照分享（图片分享带边距标注 / 上传 GitHub 资产取链接） | `ui/snapshot/SnapshotShareInsets.kt` / `GkSnapshotShareProgress.kt`；SnapshotPage `showLinks`（链接复制） | **B 类修改移除了 GitHub 资产链接面**（SnapshotPage diff 实证：showLinks/showCurrentLinks 整段删除——Skip-Ad 不用上游资产托管）；SnapshotViewModel 保留取消闸修复；**H5 分享入口已实施（阶段十八 R5）**：`WebUiBridge.snapshotShareAsync`（单张归档 ZIP=节点 json+截图，上游 `createArchive` 原链路原格式）→ ACTION_SEND + FileProvider content URI（authority `${applicationId}.provider` 运行时形态——Debug 后缀/Release 自动匹配）+ FLAG_GRANT_READ_URI_PERMISSION + createChooser；体量闸 50MB（`SnapshotShareLimits` 纯函数）；未移交归档当场 deleteArchive、移交后 cache 过期（1h 启动清理）收尾；反馈报告不携带快照图片（FeedbackReport 实测，维持不变） | **IMPLEMENTED（AUTOMATED_TESTED · Android 编译已验 · 真机 BLOCKED）**（用户侧「把快照证据给维护者」的通路补齐——P8「带快照的反馈才能转化为规则」的取证质量通道打通） | **P1（R5）已实施（阶段十八）**：快照分享（FileProvider + ACTION_SEND 分享截图与节点信息——GKD 同款能力、Skip-Ad 化为 H5 按钮）；不上传 GitHub 资产（维持删除决策） | H5 E2E 17 断言全绿（入口可发现/happy path/忙闸/失败×3/单删清空回归/安全面零 file:// 零本地路径）+ SnapshotShareLimitsTest 3/3 + 既有 SnapshotShareChecks 回归绿；**真机分享链（ROM 分享面板行为）待验——真机解锁后过真机矩阵才 COMPLETE** | **P1（实施完成·Android 编译已验·真机待验）** |
 | N5 | 快照设置（截图服务/按钮/音量触发/截图触发/隐藏状态栏） | `ui/snapshot/SnapshotSettingsPage.kt` | H5 自有三键：`setSnapshotCaptureEnabled/AutoReturn/KeepOn`（桥实测在场）+ 音量键开关；上游「隐藏状态栏」等采集细节设置未对齐 | PARTIAL | P2：评估补齐剩余设置项（先列用户反馈频率证据，无需求不搬——避免功能堆叠） | H5 E2E | P2 |
 | N6 | 智慧岛式手动坐标兜底（#2982 用户建议：规则识别不到时手动指定坐标点掉） | 上游无此能力（GKD 无坐标兜底交互） | **需求池未实现**；已定约束（#2982 答复 + P13 红线）：①普通节点匹配优先；②坐标只作明确兜底；③用户明确选择确认；④not_matched 禁止自动盲点；⑤越界坐标拒绝；⑥形态=「快照锚定 + 相对坐标」非裸坐标 | **BLOCKED**（须真机取证 + 用户裁决后才立项） | 立项前置条件：快照取证数据证明「三无钮且 hitPicks 三兜底失败」的高频场景真实存在；实现绑定快照结构门控（P13 形态） | 真机矩阵 + 误触红线断言 | P3（前置 BLOCKED） |
 
@@ -104,7 +105,7 @@
 | 快照数据层/采集链 | COMPLETE | A 类 + 音量键 E 类 |
 | 快照选点（截图点选 + 三无钮兜底） | COMPLETE | v2.1.41 正统路线 |
 | 快照树浏览 + 属性检查器 | **PARTIAL** | 树浏览在、检查器面板缺（N3） |
-| 快照分享 | **MISSING** | H5 无入口；上游资产链接面已删（N4） |
+| 快照分享 | **IMPLEMENTED（AUTOMATED_TESTED · Android 编译已验 · 真机 BLOCKED）** | H5 入口+桥+归档链已实施（阶段十八 R5，`STAGE18-R5-SNAPSHOT-SHARING-REPORT.md`）；上游资产链接面维持删除（N4）；ROM 分享面板真机待验 |
 | 快照设置 | PARTIAL | H5 三键 vs 上游全设置页（N5） |
 | 智慧岛手动坐标兜底 | **BLOCKED** | 真机取证 + 用户裁决前置（N6） |
 | 订阅解析/编辑构件 | COMPLETE | md5 相同 |
@@ -126,10 +127,10 @@
 1. 完整存在：见上表 COMPLETE 行（引擎/选择器/特权/解析编辑器/两层开关/选点链）。
 2. 部分实现：补点、深诊断、树检查器、快照设置、分类元编辑。
 3. 有代码没接入：**Compose UI 全树（~100 文件死代码）**、gkd:// 深链（Compose 出口）、排除规则编辑、备份导入 OpenFileActivity（远端订阅 API 已于阶段十五接入 H5）。
-4. 完全缺失：H5 备份导出/导入、快照分享（远端订阅添加 UI 已于阶段十五实施——真机待验）。
+4. 完全缺失：H5 备份导出/导入（远端订阅添加 UI 已于阶段十五实施、快照分享已于阶段十八实施——均真机待验）。
 5. 与现有设计冲突：~~远端订阅添加 ×「内置源 ≤2」上限纪律~~（已裁决：上限仅限内置源，用户自添加不计入——阶段十五实施采用零代码隔离）；Compose 树保留 × 维护负担（处置策略见 R7）。
 6. 依赖 GKD 原生 UI 的能力：排除规则编辑、订阅组编辑、快照检查器/分享、分类元编辑（均须 H5 重新设计入口，数据层全部复用既有构件——**不复制第二条组装链**，§二十八.2 纪律）。
-7. 需要 Skip-Ad 自有 UI 重新设计：R2（添加订阅）、R3（排除应用）、R5（快照分享）、R6（备份）、R4（检查器面板）。
+7. 需要 Skip-Ad 自有 UI 重新设计：R2（添加订阅，已实施）、R3（排除应用，已实施）、R5（快照分享，已实施——阶段十八）、R6（备份）、R4（检查器面板）。
 8. 数据格式/升级兼容：R2/R3 走 `addOrModifyRemote`/`SubscriptionConfigStore` 既有 additive-only 通道；R6 备份 zip 格式沿用上游 BackupManager（版本字段兼容旧导出——无存量导出，风险为零起步）；R5 不动 DB。**全部不触碰 Room schema 20 既有表**。
 9. Android 特定权限/真机验证：N6 智慧岛（坐标取证）、P2 特权四通道连接矩阵、N4 分享链 ROM 行为、快照设置 ROM 兼容——沙箱全部 BLOCKED，真机面板解锁后执行。
 10. 上游近期新增：无（零新提交）。
@@ -168,6 +169,8 @@
 | 完成标准 | R1：真机取证报告（无效点击率证据）+ 用户批准 + 新用例全绿 + 上游语义对照记录（Reset transition 使用依据）；R2：E2E 全绿 + 旧用户升级链测试（12 项兼容矩阵）+ 用户对上限口径的裁决记录 |
 
 ### E2（P1）：误触止损 + 快照证据链
+
+> **进度（阶段十八回写）**：E2 三项中 R3（阶段十六）、R5（阶段十八）已实施——R4（检查器面板）未实施。R5 实施详情见 §B3-N4 行与 `docs/reports/STAGE18-R5-SNAPSHOT-SHARING-REPORT.md`。
 
 | 项 | 内容 |
 |---|---|
