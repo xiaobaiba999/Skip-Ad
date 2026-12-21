@@ -56,6 +56,10 @@ object SnapshotRulePicks {
         val vid: String? = null,
         /** v2.1.40：类名末段（android.widget.ImageView → ImageView）。 */
         val name: String? = null,
+        /** v2.1.51：视觉识别标注（"close"=截图几何识别为关闭 ✕——
+         * IconHintAnnotator 智慧树式图标钮识别；命中候选在 H5 清单置顶展示
+         * 「识别到关闭钮」徽标，用户拍快照即可直接看到自绘图标钮的身份）。 */
+        val iconHint: String? = null,
     )
 
     /** 文字长度上限（超过的是正文/标题，不是按钮）。 */
@@ -81,6 +85,10 @@ object SnapshotRulePicks {
          * 输出时殿后拼接——文字按钮是主形态（跳过/关闭文案钮占绝对多数），
          * 图标钮是兜底形态，混排会让「跳过」淹没在图标堆里。 */
         val byIcon = LinkedHashMap<String, Pick>()
+        /* v2.1.51：视觉识别命中（iconHint 非空）升级为【置顶识别桶】——用户
+         * 拍快照就是为了找到那个关不掉的 ✕，识别结果是最直接的答案，排在
+         * 一切文字候选之前。 */
+        val recognized = LinkedHashMap<String, Pick>()
         for (n in nodes) {
             val a = n.attr
             if (!a.visibleToUser || !a.hasArea) continue
@@ -88,6 +96,7 @@ object SnapshotRulePicks {
             val desc = (a.desc ?: "").trim()
             val vid = a.vid?.takeIf { it.isNotBlank() }
             val name = a.name?.substringAfterLast('.')?.takeIf { it.isNotBlank() }
+            val hint = n.iconHint?.takeIf { it.isNotBlank() }
             val t: String
             val fromDesc: Boolean
             if (text.isNotEmpty()) {
@@ -104,27 +113,34 @@ object SnapshotRulePicks {
                  * 标识面闸：vid 与 name 至少一个非空——无 vid 无类名的极端自绘
                  * 节点无任何稳定标识（建不出任何属性规则），不推（测试契约：
                  * iconCandidateShapeGatesReject…）。 */
-                if (!a.clickable) continue
+                /* v2.1.51 修订：视觉识别命中（hint 非空）时 clickable/标识面/最小
+                 * 边长三闸豁免——三无自绘钮正是识别目标（几何特征已替代标识面）；
+                 * 部分自绘钮本身不可点（点击落在父容器）而 hint 说明它是关闭钮。 */
+                val hintHit = hint != null
+                if (!a.clickable && !hintHit) continue
                 val w = a.width
                 val h = a.height
-                if (w < ICON_MIN_PX || h < ICON_MIN_PX) continue
+                if ((w < ICON_MIN_PX || h < ICON_MIN_PX) && !hintHit) continue
+                if (w < 16 || h < 16) continue
                 if (w > ICON_MAX_PX || h > ICON_MAX_PX) continue
                 if (a.childCount > ICON_MAX_CHILDREN) continue
-                if (vid == null && (name == null || name.isBlank())) continue
-                val dedupKey = vid ?: "$name@${w}x$h"
+                if (!hintHit && vid == null && (name == null || name.isBlank())) continue
+                val dedupKey = vid ?: (hint ?: "") + "$name@${w}x$h"
                 val iconPick = Pick(
                     text = "",
                     fromDesc = false,
-                    clickable = true,
+                    clickable = a.clickable,
                     width = w,
                     height = h,
                     iconOnly = true,
                     vid = vid,
                     name = name,
+                    iconHint = hint,
                 )
-                val prevIcon = byIcon[dedupKey]
+                val target = if (hintHit) recognized else byIcon
+                val prevIcon = target[dedupKey]
                 if (prevIcon == null || w.toLong() * h < prevIcon.width.toLong() * prevIcon.height) {
-                    byIcon[dedupKey] = iconPick
+                    target[dedupKey] = iconPick
                 }
                 continue
             }
@@ -139,7 +155,7 @@ object SnapshotRulePicks {
                 if (area < prev.width.toLong() * prev.height) byText[t] = pick
             }
         }
-        return (byText.values + byIcon.values)
+        return (recognized.values + byText.values + byIcon.values)
             .sortedBy { it.width.toLong() * it.height }
             .take(limit)
     }

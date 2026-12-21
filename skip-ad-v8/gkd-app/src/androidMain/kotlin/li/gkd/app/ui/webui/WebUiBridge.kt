@@ -1662,6 +1662,8 @@ class WebUiBridge(activity: MainActivity) {
                             if (p.iconOnly) sb.append(",\"iconOnly\":true")
                             if (p.vid != null) sb.append(",\"vid\":").append(WebUiState.jsonStr(p.vid))
                             if (p.name != null) sb.append(",\"name\":").append(WebUiState.jsonStr(p.name))
+                            /* v2.1.51 视觉识别标注（iconHint=close 时 H5 置顶徽标「识别到关闭钮」） */
+                            if (p.iconHint != null) sb.append(",\"iconHint\":").append(WebUiState.jsonStr(p.iconHint))
                             sb.append('}')
                         }
                         sb.append("]}")
@@ -1804,6 +1806,8 @@ class WebUiBridge(activity: MainActivity) {
                             if (p.name != null) sb.append(",\"name\":").append(WebUiState.jsonStr(p.name))
                             if (p.shapeSelector != null) sb.append(",\"shapeSelector\":").append(WebUiState.jsonStr(p.shapeSelector))
                             if (p.anchorVid != null) sb.append(",\"anchorVid\":").append(WebUiState.jsonStr(p.anchorVid))
+                            /* v2.1.51 视觉识别标注（iconHint=close 时点选链展示「关闭钮」徽标） */
+                            if (p.iconHint != null) sb.append(",\"iconHint\":").append(WebUiState.jsonStr(p.iconHint))
                             sb.append(",\"clickable\":").append(p.clickable)
                             sb.append(",\"visible\":").append(p.visibleToUser)
                             sb.append(",\"left\":").append(p.left)

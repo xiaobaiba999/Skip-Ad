@@ -53,6 +53,9 @@ object SnapshotTreeRender {
         sb.append(",\"vid\":").append(jsonStr(a.vid))
         sb.append(",\"text\":").append(jsonStr(a.text))
         sb.append(",\"desc\":").append(jsonStr(a.desc))
+        /* v2.1.51：视觉识别标注（iconHint=close 时树节点带「识别到关闭钮」
+         * 徽标——三无自绘钮在树里直接亮身份）。 */
+        sb.append(",\"hint\":").append(jsonStr(n.iconHint))
         sb.append(",\"clk\":").append(a.clickable)
         sb.append(",\"w\":").append(a.width)
         sb.append(",\"h\":").append(a.height)

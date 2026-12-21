@@ -52,6 +52,10 @@ object SnapshotPickSupport {
         val shapeSelector: String?,
         /** shape 面时：最近带 vid 祖先的短名（锚点展示用，null=无锚点）。 */
         val anchorVid: String?,
+        /** v2.1.51：视觉识别标注（"close"=截图几何识别为关闭 ✕——
+         * IconHintAnnotator 智慧树式图标钮识别；点选候选链展示徽标，
+         * 用户点到三无自绘钮时直接看到「这是关闭钮」）。 */
+        val iconHint: String? = null,
     )
 
     data class HitResult(
@@ -198,6 +202,7 @@ object SnapshotPickSupport {
             mode = mode,
             shapeSelector = shapeSelector,
             anchorVid = anchorVid,
+            iconHint = node.iconHint,
         )
     }
 

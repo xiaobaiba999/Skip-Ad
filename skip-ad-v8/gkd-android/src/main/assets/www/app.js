@@ -4307,8 +4307,17 @@ function openSnapNodes(id) {
     const nodes = (nd && nd.nodes) || [];
     if (nd && nd.ok && nodes.length) {
       const textNodes = nodes.filter(n => !n.iconOnly);
-      const iconNodes = nodes.filter(n => !!n.iconOnly);
+      const iconNodes = nodes.filter(n => !!n.iconOnly && !n.iconHint);
+      /* v2.1.51 智慧树式视觉识别（#3335 用户指令）：截图几何识别出的关闭 ✕
+       * 候选置顶独立区——拍快照就是为了找到它，徽标亮身份直接可选。 */
+      const recogNodes = nodes.filter(n => !!n.iconHint);
       let listHtml = "";
+      if (recogNodes.length) {
+        listHtml += '<div class="snap-sec" style="color:#B45309">✕ 识别到关闭按钮（截图视觉识别 · 无文字自绘钮）</div>' +
+          '<div class="snap-nodes">' + recogNodes.map(n =>
+            '<button type="button" class="snap-node ic clk" data-ic="1" data-vid="' + esc(n.vid || "") + '" data-nm="' + esc(n.name || "") + '" data-shape="1">' +
+            "\u2715 关闭钮" + '<span class="snap-dim">' + n.w + "\u00d7" + n.h + "</span><i>可点</i><i>识别</i></button>").join("") + "</div>";
+      }
       if (textNodes.length) {
         listHtml += '<div class="snap-sec">文字/描述</div>' +
           '<div class="snap-nodes">' + textNodes.map(n =>
@@ -4351,7 +4360,7 @@ function openSnapNodes(id) {
           if (!hr || !hr.ok) { panel.innerHTML = '<div class="empty">' + esc((hr && hr.error) || "查询失败") + "——再点一次或用文字清单</div>"; return; }
           const picks = hr.picks || [];
           if (!picks.length) {
-            panel.innerHTML = '<div class="empty">这个位置没有控件——点在<b class="hl">按钮本体</b>上（✕ 或「跳过」字样正中心）；纯图片绘制的按钮在树里也找不到，请到「意见反馈」发截图给我们补规则</div>';
+            panel.innerHTML = '<div class="empty">这个位置没有控件——点在<b class="hl">按钮本体</b>上（✕ 或「跳过」字样正中心）；纯图片绘制的按钮点它本体试试（截图视觉识别能认出关闭 ✕ 形钮）；还不行请到「意见反馈」发截图</div>';
             return;
           }
           const modeLabel = { text: "文字", desc: "描述", vid: "控件ID", shape: "结构" };
@@ -4367,6 +4376,7 @@ function openSnapNodes(id) {
               const summary = p.mode === "vid" ? (p.vid || "?") : (p.text || p.desc || (p.name || "?").split(".").pop());
               return '<div class="snap-hit" data-hi="' + i + '">' +
                 '<span class="snap-hit-mode m-' + p.mode + '">' + (modeLabel[p.mode] || p.mode) + "</span>" +
+                (p.iconHint === "close" ? '<span class="snap-hit-mode m-vid" style="color:#B45309">\u2715 识别到关闭钮</span>' : "") +
                 '<span class="snap-hit-sum">' + esc(String(summary).slice(0, 24)) + '</span>' +
                 '<span class="snap-dim">' + p.w + "\u00d7" + p.h + "</span>" +
                 (p.clickable ? "<i>可点</i>" : "") +
@@ -4434,6 +4444,7 @@ function openSnapNodes(id) {
             const via = k.text ? "" : (k.vid ? "vid" : (k.desc ? "desc" : ""));
             return '<div class="snap-tr' + (k.clk ? " clk" : "") + '" role="button" tabindex="0" style="padding-left:' + (depth * 14 + 8) + 'px" data-t="' + esc(k.text || "") + '" data-d="' + (k.desc ? "1" : "") + '" data-vid="' + esc(k.vid || "") + '">' +
               '<span class="snap-tr-nm">' + esc(k.nm || "?") + "</span>" +
+              (k.hint === "close" ? '<span class="snap-tr-via" style="color:#B45309">\u2715 识别关闭钮</span>' : "") +
               '<span class="snap-tr-lb">' + esc(String(label).slice(0, 18)) + "</span>" +
               (via ? '<span class="snap-tr-via">' + via + "</span>" : "") +
               '<span class="snap-dim">' + k.w + "\u00d7" + k.h + "</span>" +

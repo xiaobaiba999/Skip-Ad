@@ -49,7 +49,54 @@ object SnapshotCaptureHost {
     private class ScreenResult(
         val bytes: ByteArray,
         val status: SnapshotScreenshotStatus,
+        /** v2.1.51 图标钮视觉识别的灰度平面（截图降采样灰度——IconHintAnnotator
+         * 采样面；截图缺失时为 null，视觉识别自动降级）。 */
+        val plane: IconHintAnnotator.LuminancePlane? = null,
+        /** v2.1.51：截图顶部被裁掉的高度（状态栏裁剪——节点 y 坐标需先减它再
+         * 映射到 plane；未裁剪 = 0）。 */
+        val cropTop: Int = 0,
     )
+
+    /** v2.1.51：Bitmap → 灰度平面（长边≤540 降采样 + 亮度提取；视觉识别
+     * 采样面。 HARDWARE 位图先转软件位图；失败返回 null = 识别降级）。 */
+    private fun buildLuminancePlane(bmp: Bitmap, screenW: Int): IconHintAnnotator.LuminancePlane? =
+        try {
+            val targetW = min(540, bmp.width)
+            val scale = targetW.toDouble() / bmp.width
+            val targetH = ((bmp.height * scale).toInt()).coerceAtLeast(1)
+            val scaled =
+                if (targetW == bmp.width && targetH == bmp.height && bmp.config != Bitmap.Config.HARDWARE) {
+                    bmp
+                } else {
+                    bmp.scale(targetW, targetH, false)
+                }
+            val software =
+                if (scaled.config == Bitmap.Config.HARDWARE) {
+                    val copy = scaled.copy(Bitmap.Config.ARGB_8888, false)
+                    if (scaled !== bmp) scaled.recycle()
+                    copy ?: return null
+                } else {
+                    scaled
+                }
+            try {
+                val px = IntArray(software.width * software.height)
+                software.getPixels(px, 0, software.width, 0, 0, software.width, software.height)
+                val gray = IntArray(px.size)
+                for (i in px.indices) {
+                    val p = px[i]
+                    val r = (p shr 16) and 0xff
+                    val g = (p shr 8) and 0xff
+                    val b = p and 0xff
+                    gray[i] = (r * 299 + g * 587 + b * 114) / 1000
+                }
+                IconHintAnnotator.LuminancePlane(gray, software.width, software.height, screenW)
+            } finally {
+                if (software !== bmp) software.recycle()
+            }
+        } catch (e: Throwable) {
+            LogUtils.e("构建灰度平面失败（视觉识别降级）", e)
+            null
+        }
 
     private fun createMissingScreenshotBitmap(): Bitmap {
         val screenSize = ScreenUtils.getSize()
@@ -185,6 +232,7 @@ object SnapshotCaptureHost {
         forcedCropStatusBar: Boolean,
         hideStatusBar: Boolean,
     ): ScreenResult {
+        var cropTopPx = 0
         // Android 14+ 的部分 ROM（已在 Android 16 HyperOS 上复现）不会在 FLAG_SECURE
         // 窗口下回调 IWindowManager.captureDisplay 的 listener，读取 buffer 会等待系统 4 秒后超时。
         // 自动化模式先检查窗口标志，命中后跳过特权截图，避免无意义的等待。
@@ -243,12 +291,14 @@ object SnapshotCaptureHost {
                     }
                 }
             ownedBitmap = bitmap
+            var plane: IconHintAnnotator.LuminancePlane? = null
             val processedBitmap =
                 if (
                     status == SnapshotScreenshotStatus.Captured &&
                         hideStatusBar &&
                         (forcedCropStatusBar || BarUtils.isStatusVisible() == true)
                 ) {
+                    cropTopPx = min(BarUtils.getStatusHeight(), bitmap.height)
                     cropStatusBar(bitmap).also { cropped ->
                         if (cropped !== bitmap) bitmap.recycle()
                     }
@@ -256,7 +306,12 @@ object SnapshotCaptureHost {
                     bitmap
                 }
             ownedBitmap = processedBitmap
-            return ScreenResult(processedBitmap.encodeSnapshotScreenshot(), status)
+            // v2.1.51：截图可用时同步构建灰度平面（视觉识别采样面；
+            // FLAG_SECURE/黑屏等异常态不建——识别自动降级为旧行为）
+            if (status == SnapshotScreenshotStatus.Captured) {
+                plane = buildLuminancePlane(processedBitmap, ScreenUtils.getSize().width)
+            }
+            return ScreenResult(processedBitmap.encodeSnapshotScreenshot(), status, plane, cropTopPx)
         } finally {
             ownedBitmap?.recycle()
         }
@@ -305,12 +360,21 @@ object SnapshotCaptureHost {
                             )
                         }
                     val screen = screenshot.await()
+                    val rawNodes = nodes.await()
+                    // v2.1.51 快照视觉识别（智慧树式——#3335 用户指令）：截图
+                    // 灰度平面 + 三无叶子节点 → 几何识别关闭 ✕ 等自绘图标钮
+                    // → iconHint 标注入节点树。降级安全：截图缺失 → 空 hint。
+                    val hintedNodes =
+                        IconHintAnnotator.applyHints(
+                            rawNodes,
+                            IconHintAnnotator.annotate(rawNodes, screen.plane, screen.cropTop),
+                        )
                     SnapshotCaptureInput(
                         appId = appId,
                         activityId = activityId,
                         screenSize = screenSize,
                         isLandscape = isLandscape,
-                        nodes = nodes.await(),
+                        nodes = hintedNodes,
                         appInfo = AppInfoRepository.snapshot?.apps?.get(appId),
                         gkdAppInfo = selfAppInfo,
                         device = currentDeviceInfo(),
