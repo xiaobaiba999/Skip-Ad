@@ -1042,6 +1042,8 @@ html[data-theme="dark"] .tab-unread { box-shadow: 0 0 0 2px rgba(18, 27, 22, .95
   background: #fff;
 }
 .sa-app.off { opacity: .62; }
+/* v2.1.51（E2 招商银行「0 组生效」归因提示）：琥珀色弱强调——可读但不喧宾 */
+.sa-zero-hint { color: #B45309; }
 .sa-app-hd {
   display: flex;
   align-items: center;

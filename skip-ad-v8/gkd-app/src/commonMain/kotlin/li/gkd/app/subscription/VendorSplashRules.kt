@@ -184,8 +184,13 @@ object VendorSplashRules {
      *     存量设备升级链 v13→v14（upgradeWechatMomentsGroupToV14：多基准
      *     自愈比对，v6/v13 两代冻结原文皆可升级，enable/desc 掩码——修复
      *     v13 链「仅 v6 原文全等可升」造成的静默搁浅；全部结果落引擎日志）。
-     *     七份真机快照已脱敏入库 jvmTest 回归（WechatMomentsRealSnapshotMatchTest）。 */
-    const val RULES_VERSION = 14
+     *     七份真机快照已脱敏入库 jvmTest 回归（WechatMomentsRealSnapshotMatchTest）。
+     * v15（v2.1.51）：小拉出行司机版开屏补盲（#3335 实锤：广告关闭钮是
+     *     符号X无文字无描述——文字面全灭，快照也拍不出钮文本）。六档通用面
+     *     （喜马拉雅 v10 同模板：文字面三档 + 控件面三档）落地；符号X钮的
+     *     精准结构规则循「无快照不猜结构」纪律（v12 政策）——待用户拍屏反馈
+     *     后升级，v2.1.51 快照模块重写后 X 图标钮可在快照页直接点选成规则。 */
+    const val RULES_VERSION = 15
 
     /**
      * v2 批次新应用选择器六档（#2154/#2155 实锤后加固）：前三档文字面（跳过
@@ -937,6 +942,35 @@ object VendorSplashRules {
                 desc: '官方补充规则(v2.1.43)：点击跳过/关闭——订阅作者未覆盖喜马拉雅开屏（全靠全局兜底），本组补齐图标钮与文案变体；不跳时请音量下键拍快照反馈',
                 matchTime: 10000,
                 actionMaximum: 1,
+                resetMatch: 'app',
+                rules: [{
+                  fastQuery: true,
+                  matches: [
+                    '[text*="跳过"][text.length<10][visibleToUser=true]',
+                    '[desc*="跳过"][desc.length<10][visibleToUser=true]',
+                    '[vid*="skip"][clickable=true][visibleToUser=true]',
+                    '[text="关闭广告" || text="跳过广告"][visibleToUser=true]',
+                    '[desc="关闭广告" || desc="跳过广告"][visibleToUser=true]',
+                    '[vid*="close"][vid.length<24][clickable=true][width<=130 && height<=130][visibleToUser=true]',
+                  ],
+                }],
+              }],
+            }
+            """.trimIndent(),
+            // 小拉出行司机版（#3335 实锤 vivo V2505A：开屏广告关闭钮是符号X，无文字无描述
+            // ——六档文字/vid 面 + 拍快照引导；符号X钮精准结构规则待用户拍屏反馈后
+            // 升级（「无快照不猜结构」纪律，v12 政策）；快照模块 v2.1.51 重写后
+            // X 图标钮可在快照页直接点选成规则）
+            """
+            {
+              id: 'com.didiglobal.express.driver',
+              name: '小拉出行司机版',
+              groups: [{
+                key: 0,
+                name: '开屏广告',
+                desc: '官方补充规则(v2.1.51 #3335)：广告关闭钮是符号X无文字——跳过/关闭文案 + vid 控件钮六档；仍不跳请音量下键拍快照反馈（快照可点选X图标钮成规则）',
+                matchTime: 10000,
+                actionMaximum: 2,
                 resetMatch: 'app',
                 rules: [{
                   fastQuery: true,

@@ -41,6 +41,8 @@ class VendorSplashRulesTest {
             "com.eg.android.AlipayGphone", // 支付宝（#2823：上游 667 应用级 enable:false 全组禁用零触发——官方补盲）
             // v10 批次（v2.1.43 · RULES_VERSION=10，24h 反馈修复）
             "com.ximalaya.ting.android", // 喜马拉雅（#2915：全订阅生态扫描 667 v664/AIsouler 均无开屏组——六档全铺官方补盲）
+            // v15 批次（v2.1.51 · RULES_VERSION=15，符号X图标钮补盲）
+            "com.didiglobal.express.driver", // 小拉出行司机版（#3335：广告关闭钮是符号X无文字——六档官方补盲，精准结构待拍快照反馈）
         )
 
     /** v7 批次（v2.1.39 · RULES_VERSION=7）：微信拆双条目（朋友圈组条目 + 小程序
@@ -61,16 +63,16 @@ class VendorSplashRulesTest {
 
     @Test
     fun everyAppJson5ParsesThroughStandardValidation() {
-        // v7 批次起微信拆双条目（朋友圈 + 小程序广告）；v8 云马/拼多多、v10 喜马拉雅各单条目
-        // ——条目数 = 唯一应用数 + 1（微信双条目贡献 +1）
-        assertEquals(expectedApps.size + 1, VendorSplashRules.APPS_JSON5.size, "批次规模固定（v7 微信双条目 + v8 云马/拼多多 + v10 喜马拉雅）")
+        // v7 批次起微信拆双条目（朋友圈 + 小程序广告）；v8 云马/拼多多、v10 喜马拉雅、
+        // v15 小拉出行各单条目——条目数 = 唯一应用数 + 1（微信双条目贡献 +1）
+        assertEquals(expectedApps.size + 1, VendorSplashRules.APPS_JSON5.size, "批次规模固定（v7 微信双条目 + v8 云马/拼多多 + v10 喜马拉雅 + v15 小拉出行）")
         val parsed = VendorSplashRules.APPS_JSON5.map { source ->
             val app = assertNotNull(VendorSplashRules.parseApp(source), "必须可解析: ${source.take(80)}")
             app
         }
         val ids = parsed.mapTo(mutableSetOf()) { it.id }
         assertEquals(expectedApps.size, ids.size, "应用 id 唯一覆盖")
-        assertEquals(expectedApps, ids, "应用清单 = v1 四款 + v2 两款 + v3 智联招聘（移植）+ v4 豆瓣 + v6 微信 + v8 云马/拼多多 + v10 喜马拉雅")
+        assertEquals(expectedApps, ids, "应用清单 = v1 四款 + v2 两款 + v3 智联招聘（移植）+ v4 豆瓣 + v6 微信 + v8 云马/拼多多 + v10 喜马拉雅 + v15 小拉出行")
         assertEquals(
             2,
             parsed.count { it.id == "com.tencent.mm" },
@@ -150,7 +152,7 @@ class VendorSplashRulesTest {
      * 面原样，坐标档/preKeys 全部剪除，宁可不跳绝不点进广告。 */
     @Test
     fun v12DoubanBatchRemovesBlindCoordinateLadder() {
-        assertEquals(14, VendorSplashRules.RULES_VERSION, "批次版本 = v14（App.kt 守卫键联动；v13 朋友圈默认开启 + v14 朋友圈头像判别链——#3159/#3343 新版微信命中根治）")
+        assertEquals(15, VendorSplashRules.RULES_VERSION, "批次版本 = v15（App.kt 守卫键联动；v13 朋友圈默认开启 + v14 朋友圈头像判别链 #3159/#3343 + v15 小拉出行开屏补盲 #3335）")
         val doubanSource =
             VendorSplashRules.APPS_JSON5.single { it.contains("com.douban.frodo") }
         val app = assertNotNull(VendorSplashRules.parseApp(doubanSource))

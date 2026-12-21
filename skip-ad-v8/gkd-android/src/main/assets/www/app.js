@@ -3203,7 +3203,14 @@ function saBrowseLoad() {
           '<div class="sc-line1"><span class="cr-name">' + esc(a.appName) + '</span>' + saBadge(a) +
           ' <span class="chip">' + esc(a.subsName || ("订阅#" + a.subsId)) + '</span>' +
           ' <span class="sa-chev' + (expanded ? " open" : "") + '" aria-hidden="true">›</span></div>' +
-          '<div class="cr-meta">' + esc(a.appId) + " · " + a.total + " 组规则 · " + a.effective + " 组生效</div>" +
+          /* v2.1.51（#3355 同期反馈 E2：招商银行「3 组规则 · 0 组生效」用户实锤
+           * 不明原因）：0 组生效且非应用级停用时显式归因——组在作者默认关的
+           * 分类里（上游 667 作者默认只开开屏分类），指引到分类页一键开启；
+           * 应用级停用已有徽标/行 off 态，不重复提示。 */
+          '<div class="cr-meta">' + esc(a.appId) + " · " + a.total + " 组规则 · " + a.effective + " 组生效" +
+          (a.total > 0 && a.effective === 0 && a.appOverride !== false
+            ? ' · <span class="sa-zero-hint">组都在默认关的分类里——「订阅规则分类」开启对应分类即生效</span>'
+            : "") + "</div>" +
         "</div>" +
         '<div class="cr-ops">' +
           '<label class="switch" data-sa-stop><input type="checkbox" data-sa-master ' + (a.appOverride === false ? "" : "checked") +
