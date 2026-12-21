@@ -333,3 +333,4 @@ class SnapshotPickSupportTest {
         assertTrue(shape.shapeSelector!!.contains("[clickable=true]"), shape.shapeSelector!!)
     }
 }
+

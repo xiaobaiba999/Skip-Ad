@@ -2885,3 +2885,22 @@ html[data-theme="dark"] .app-ic { background: #1d2b23; color: #a7c4b2; }
 }
 html[data-theme="dark"] .sg-cat { color: #93b6a2; border-bottom-color: #233529; }
 .sg-cat .sg-cat-n { margin-left: auto; font-weight: 500; color: #8fa89a; font-size: 11.5px; }
+
+/* ══ v2.1.53 非广告规则折叠（用户主诉「搜索应用怎那么多分类，不知道哪些
+   有用」）——功能类/更新提示等自动操作面默认收起，想看再展开 ══ */
+.sg-other-wrap { margin-top: 6px; border-top: 1px dashed rgba(0,0,0,.10); padding-top: 6px; }
+.sg-other-wrap summary {
+  list-style: none; cursor: pointer; user-select: none;
+  font-size: 12.5px; color: #6b7f72; padding: 7px 4px;
+  display: flex; align-items: center; gap: 6px;
+}
+.sg-other-wrap summary::-webkit-details-marker { display: none; }
+.sg-other-wrap summary i {
+  font-style: normal; font-size: 11px; color: #4f9e77;
+  border: 1px solid #4f9e7755; border-radius: 10px; padding: 0 8px;
+}
+.sg-other-wrap[open] summary i::before { content: "收起"; }
+.sg-other-wrap[open] summary i { font-size: 0; }
+.sg-other-wrap[open] summary i::before { font-size: 11px; }
+html[data-theme="dark"] .sg-other-wrap { border-top-color: rgba(255,255,255,.09); }
+html[data-theme="dark"] .sg-other-wrap summary { color: #93b6a2; }

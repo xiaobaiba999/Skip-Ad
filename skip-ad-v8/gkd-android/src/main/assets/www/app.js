@@ -34,8 +34,8 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "
 var fbInited = false;
 var fbSubmitting = false;
 var fbAppListDone = false;
-function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.1.51"; }
-function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "98200"; }
+function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.1.53"; }
+function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "98500"; }
 
 /* ══════════ 吉祥物（v4.1.0 全新形象：白机器人小侠 + 绿披风跳跃） ══════════
  * 与启动器图标同源；state: on（跳跃浮动）/ off（灰度待命） */
@@ -980,33 +980,27 @@ injectSwitchFx();
  * 更新，不要嘟嘟拉拉一大串字显示在记录里」）：功能条目改为一句话短条目
  * （每条 ≤ 20 字）；详细证据与发布核验一律不入记录（在 docs/release-evidence-v816.md）。 */
 const CURRENT_RELEASE = {
-  version: "2.1.51",
-  versionCode: 98300,
+  version: "2.1.53",
+  versionCode: 98500,
   date: "2026-12-21",
-  title: "升级链修复可达·快照视觉识别版",
-  /* v2.1.51（98300 · 测试版不发布）：#3355 实锤 v2.1.50 的修复在存量
-  * 设备上不可达 + 快照模块重写。
-  * ① 朋友圈 v14 升级链 gate 解耦（#3355 根因）：v50 的多基准自愈
-  *  修复被批次标记挡住——v49 首启已置位 merged_v14，v50 gate 直接
-  *  return，修复版比对逻辑永不执行。本版升级链移出批次 gate，改为
-  *  每启动幂等核验（ensure 模式），存量设备组终于能升到 v14。
-  * ② 反馈报告新增 §1.5 升级与治理回执区：启动回执不再随 120 条
-  *  滚动窗口丢失（#3343/#3348/#3355 三份日志关键证据全缺的根治），
-  *  设备上组到底什么状态一目了然。
-  * ③ 快照模块重写（#3335 用户指令「模拟智慧树」）：截图+视觉识别
-  *  无文字自绘关闭 ✕ 钮——快照页候选清单置顶「识别到关闭按钮」、
-  *  点选链与节点树亮身份徽标，拍快照直接选它成规则。
-  * ④ 小拉出行司机版开屏补盲（#3335 六档）+ 「0 组生效」归因提示
-  *  （分类默认关时显式指引到分类页开启）。 */
+  title: "自定义规则自洽修复·搜索降噪版",
+  /* v2.1.53（98500 · 测试版不发布，用户手动实测）：
+  * ① 一键保存链三层自洽验证补全（本轮专项测试驱动：H5 表单产物 →
+  *  组解析 → 评估链 → 选择器重放命中——四层 77/77 全绿，历史病灶
+  *  「保存成功但不生效」的四层断链检查从此有回归钉）；
+  * ② 按应用搜索降噪（用户实测主诉「搜索应用怎那么多分类，不知道
+  *  哪些有用」）：广告四类（开屏/全屏/分段/局部）保持展开置顶，
+  *  功能类/更新提示/权限提示等非广告组默认折叠成单行——想看再展开；
+  * ③ 继承 v2.1.52 全部修复（一键保存 3 步流/✕ 识别增强/可点祖先
+  *  锚定/空态归因）。 */
   features: [
-    "朋友圈升级链修复真正可达（每启动核验）",
-    "反馈日志新增升级回执专列",
-    "快照视觉识别关闭 ✕ 钮（智慧树式）",
-    "小拉出行司机版开屏规则补盲",
-    "「0 组生效」原因可见化",
+    "自定义规则四层自洽回归钉死（77 用例）",
+    "按应用搜索：非广告规则默认折叠",
+    "广告四类置顶展开·一眼找到有用的",
+    "继承 v2.1.52 一键保存与识别增强",
   ],
-  summary: "v2.1.50：朋友圈广告「开了不跳」的升级链断点根治（旧版静默跳过致设备永远停在旧规则——多基准自愈 + 全结果可见）+ 规则页按分类分节不再乱杂 + 应用图标 + 反馈日志不再截断",
-  notes: "v2.1.50 实现：【朋友圈 v14 链】upgradeWechatMomentsGroupToV14 多基准自愈（v6/v13 双基准 + enable/desc 掩码 + Current 幂等）+ App.kt 六路结果引擎日志 + 九份真机快照回归（8.0.15→8.0.69 五代覆盖 + 真关闭菜单）；【规则页】sgGroupRowsByCategory 分节渲染（广告四类置前）+ appIconHtml/loadWlIcons 图标；【日志】FeedbackUploader 正文上限 24000→60000（#3343 实锤 23,972 字符截断）；【测试】订阅域全绿 + check-appjs + secret-scan；v2.1.48/49 全部修复全量继承（含图标与无效点击自愈补点）",
+  summary: "v2.1.53：自定义规则「保存了不生效」四层断链检查补全（H5 表单→组解析→评估链→选择器重放，77/77 回归钉死）+ 按应用搜索降噪（广告类展开置顶、功能类等默认折叠）——测试版供实测",
+  notes: "v2.1.53 实现：【自洽验证】QuickSaveChainReproTest 五模式（text/shape×3/vid）全链复现 + SnapshotSelectorSelfMatchTest 选择器原树重放；【搜索降噪】sgGroupRowsByCategory 非广告折叠（details 默认收起 + 展开开关保留）；v2.1.52 全部修复全量继承",
 };
 
 
@@ -3011,12 +3005,30 @@ function sgGroupRowsByCategory(subsId, appId, groups) {
     const ox = sgCategoryOrder(x), oy = sgCategoryOrder(y);
     return ox !== oy ? ox - oy : x.localeCompare(y, "zh");
   });
+  /* v2.1.53（用户实测主诉「搜索应用怎那么多分类，我都不知道哪些是有用的」）：
+   * 广告类（开屏/全屏/分段/局部——治广告就开这些）保持展开置顶；其余全部
+   * （功能类/青少年模式/更新提示/权限提示/通知提示/评价提示/其他——自动化
+   * 操作面，误触风险高、与「跳广告」无关）默认折叠进单个
+   * 「非广告规则」details——想看再展开，不看不再刷屏。 */
+  const adNames = names.filter(n => SG_AD_CATS.indexOf(n) >= 0);
+  const otherNames = names.filter(n => SG_AD_CATS.indexOf(n) < 0);
   let html = "";
-  names.forEach(name => {
+  adNames.forEach(name => {
     const list = byCat.get(name);
     html += '<div class="sg-cat"><span>' + esc(name) + '</span><span class="sg-cat-n">' + list.length + " 组</span></div>";
     list.forEach(g => { html += sgGroupRowHtml(subsId, appId, g); });
   });
+  if (otherNames.length) {
+    const otherCount = otherNames.reduce((n, k) => n + byCat.get(k).length, 0);
+    html += '<details class="sg-other-wrap"><summary>非广告规则（功能类/更新提示等 ' + otherCount +
+      ' 组）——自动操作类，默认收起<i>展开</i></summary>';
+    otherNames.forEach(name => {
+      const list = byCat.get(name);
+      html += '<div class="sg-cat"><span>' + esc(name) + '</span><span class="sg-cat-n">' + list.length + " 组</span></div>";
+      list.forEach(g => { html += sgGroupRowHtml(subsId, appId, g); });
+    });
+    html += "</details>";
+  }
   return html;
 }
 
