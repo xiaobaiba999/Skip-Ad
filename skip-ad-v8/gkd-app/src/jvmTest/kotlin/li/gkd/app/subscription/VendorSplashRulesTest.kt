@@ -150,7 +150,7 @@ class VendorSplashRulesTest {
      * 面原样，坐标档/preKeys 全部剪除，宁可不跳绝不点进广告。 */
     @Test
     fun v12DoubanBatchRemovesBlindCoordinateLadder() {
-        assertEquals(13, VendorSplashRules.RULES_VERSION, "批次版本 = v13（App.kt 守卫键联动；v12 豆瓣盲坐标级联剪除 + v13 朋友圈精准组默认开启——#3030/#2969/#2967）")
+        assertEquals(14, VendorSplashRules.RULES_VERSION, "批次版本 = v14（App.kt 守卫键联动；v13 朋友圈默认开启 + v14 朋友圈头像判别链——#3159/#3343 新版微信命中根治）")
         val doubanSource =
             VendorSplashRules.APPS_JSON5.single { it.contains("com.douban.frodo") }
         val app = assertNotNull(VendorSplashRules.parseApp(doubanSource))
@@ -610,18 +610,31 @@ class VendorSplashRulesTest {
             rules.keys,
             "八规则：文字面 + 收紧坐标 + 结构面 + ②③④菜单链 + ⑤返回 + ⑤取消",
         )
-        // 收紧一：坐标规则只认「隐藏广告标记」变体——头像启发式（变体 b）彻底出局
+        // 收紧一升级（v14 批次）：坐标规则 anyMatches 双变体——旧隐藏标记原样 +
+        // 头像判别链（新版微信 8.0.57+ 无障碍树零「广告」文本节点——徽标 Canvas
+        // 自绘，GKD 真机快照四份实证；头像 desc=「赞助主+的头像」是唯一稳定判别面）
         val coordinate = rules.getValue(1)
         assertEquals(3, coordinate.actionMaximum, "坐标规则限 3 次/页面会话（①→⑤ 循环有界——上游无上限实测 5 分钟 11 发）")
         assertEquals(300L, coordinate.actionDelay, "actionDelay 300 上游原样")
-        val coordinateSelector = coordinate.matches!!.single()
+        assertEquals(null, coordinate.matches, "v14 坐标规则改 anyMatches 双变体（matches 空面）")
+        val anyMatches = assertNotNull(coordinate.anyMatches, "v14 双变体在场")
+        assertEquals(2, anyMatches.size, "双变体：a 隐藏标记（旧版微信）+ c 头像判别链（新版微信）")
         assertTrue(
-            coordinateSelector.contains("[text=\"广告\"][visibleToUser=false]"),
-            "坐标触发器 = 隐藏广告标记（不可见 广告 文本是广告卡特征）",
+            anyMatches[0].contains("[text=\"广告\"][visibleToUser=false]"),
+            "变体 a = 隐藏广告标记原样保留（旧版微信覆盖不回退）",
+        )
+        val avatarChain = anyMatches[1]
+        assertTrue(
+            avatarChain.contains("[clickable=true] >(n+3) [getChild(0).desc$=\"的头像\"]"),
+            "变体 c = 头像判别链（新版微信广告卡唯一稳定判别面）",
         )
         assertTrue(
-            !coordinateSelector.contains("的头像"),
-            "头像启发式（上游变体 b）必须出局——[getChild(0).desc$=\"的头像\"] 是每张卡片的共性，非广告特征（#2302 误触主源）",
+            avatarChain.startsWith("[clickable=true] >(n+3)"),
+            "#2302 误触红线：头像链必须带可点击卡根 ≥4 层门控（普通动态可点击卡根仅 1 层——结构性出局）",
+        )
+        assertTrue(
+            !avatarChain.contains("parent.childCount.minus(1)"),
+            "上游变体 b「恰好末子」脆前缀刻意不合入（8.0.69 列表新增底栏即失配——上游 excludeSnapshotUrls 自证）",
         )
         val position = assertNotNull(coordinate.position, "坐标规则必须携带 position")
         assertEquals("width * 0.9223", position.left, "left 上游原样")
@@ -933,7 +946,9 @@ class VendorSplashRulesTest {
 
     /** v13 朋友圈组默认开启升级契约（upgradeWechatMomentsGroupToV13 纯函数核心）：
      *  #3030/#2969/#2967「朋友圈广告还是跳过不了」终局——存量 v6 enable:false
-     *  落库组判定可升级；用户改动/手动开过（#3024 形态）/删除一概尊重不覆盖。 */
+     *  落库组判定可升级；用户改动/手动开过（#3024 形态）/删除一概尊重不覆盖。
+     *  （v14 批次起本链仍在（先于 v14 链执行）；v6→v13→v14 跳版设备依赖 v14
+     *  链的多基准自愈。） */
     @Test
     fun v13UpgradeWechatMomentsOutcomes() {
         // 模拟存量设备（v2.1.20–v2.1.45）真实落库：v6 朋友圈组（V6 冻结原文，
@@ -987,43 +1002,148 @@ class VendorSplashRulesTest {
         )
     }
 
-    /** v13 升级落库路径仿真：升级判定 Upgraded 后，单事务键保号替换——
-     *  enable 翻 true + desc 更新，规则内容/组名/键零变化（误触三收紧原样）。 */
+    /** v13→v14 升级落库路径仿真：判定 Upgraded 后单事务键保号替换——
+     *  enable 语义（v13 基准保留 true / v6 基准补 v13 政策 true）+ desc 更新，
+     *  规则面升级为 anyMatches 双变体（旧隐藏标记原样 + 头像判别链新增）。 */
     @Test
-    fun v13UpgradeReplacementEnablesGroupAtomically() {
+    fun v14UpgradeReplacementUpgradesRulesAtomically() {
         var sub = RawSubscription(id = SubscriptionIds.LOCAL, name = "本地订阅", version = 0)
         sub = sub.editResult { mergeApp(VendorSplashRules.parseApp(VendorSplashRules.V6_WECHAT_MOMENTS_JSON5)!!) }.let { (it as SubscriptionEditResult.Success).value }
         sub = sub.editResult { mergeApp(VendorSplashRules.parseApp(VendorSplashRules.V7_WECHAT_MINIPROGRAM_JSON5)!!) }.let { (it as SubscriptionEditResult.Success).value }
-        assertEquals(VendorSplashRules.WechatMomentsUpgradeOutcome.Upgraded, VendorSplashRules.upgradeWechatMomentsIn(sub))
+        assertEquals(VendorSplashRules.WechatMomentsUpgradeOutcome.Upgraded, VendorSplashRules.upgradeWechatMomentsV14In(sub), "v6 基准（v13 链静默跳过的存量形态）→ v14 可升")
 
-        // 复刻 upgradeWechatMomentsGroupToV13 的事务体（纯函数部分）
+        // 复刻 upgradeWechatMomentsGroupToV14 的事务体（纯函数部分）
         val v6Group = VendorSplashRules.parseApp(VendorSplashRules.V6_WECHAT_MOMENTS_JSON5)!!.groups.single()
-        val v13Group = VendorSplashRules.parseApp(VendorSplashRules.APPS_JSON5.single { it.contains("分段广告-朋友圈广告") })!!.groups.single()
+        val v14Group = VendorSplashRules.parseApp(VendorSplashRules.APPS_JSON5.single { it.contains("分段广告-朋友圈广告") })!!.groups.single()
         val app = sub.apps.single { it.id == "com.tencent.mm" }
         val stored = app.groups.single { it.name == v6Group.name }
-        assertEquals(stored, v6Group.copy(key = stored.key), "v6 原样在场——比对基准成立")
         val upgraded =
             sub.editResult {
-                replaceAppGroup(app, stored.key, stored, v13Group.copy(key = stored.key))
+                replaceAppGroup(app, stored.key, stored, v14Group.copy(key = stored.key))
             }.let { (it as SubscriptionEditResult.Success).value }
 
         val after = upgraded.apps.single { it.id == "com.tencent.mm" }
         assertEquals(3, after.groups.size, "组数不变（朋友圈 + 插屏 + 激励）")
         val moments = after.groups.single { it.name == "分段广告-朋友圈广告" }
         assertEquals(stored.key, moments.key, "键保号——升级不改键")
-        assertEquals(true, moments.enable, "升级后朋友圈组默认开启（v13 翻转本体）")
-        assertTrue(moments.desc!!.contains("默认开启"), "desc 已更新为默认开口径（含停用指引）")
-        // 规则内容零变化（误触三收紧原样）：键集合 + 每条规则与 v6 基准逐项一致
+        assertEquals(true, moments.enable, "v6 基准升级后 enable=true（v13 默认开政策补落地）")
+        assertTrue(moments.desc!!.contains("v14"), "desc 已更新为 v14 口径")
+        // 规则面：旧七规则键集合原样 + 坐标规则升级为 anyMatches 双变体
         assertEquals(
             v6Group.rules.map { it.key }.toSet(),
             moments.rules.map { it.key }.toSet(),
             "规则键集合不变（0/1/2/25/50/75/100/101）",
         )
-        assertEquals(v6Group.rules, moments.rules, "规则内容字节级一致——升级只翻 enable 与 desc")
+        val upgradedCoordinate = moments.rules.single { it.key == 1 }
+        assertEquals(null, upgradedCoordinate.matches, "坐标规则 matches 空面（anyMatches 化）")
+        assertEquals(
+            2,
+            upgradedCoordinate.anyMatches!!.size,
+            "双变体：a 隐藏标记原样 + c 头像判别链新增",
+        )
+        assertEquals(
+            v6Group.rules.single { it.key == 0 }.matches,
+            moments.rules.single { it.key == 0 }.matches,
+            "文字面规则原样（旧版微信覆盖不回退）",
+        )
+        assertEquals(v6Group.rules.single { it.key == 100 }, moments.rules.single { it.key == 100 }, "⑤返回键白名单误触红线原样")
         assertEquals(v6Group.activityIds, moments.activityIds, "组级 activityIds 不变（朋友圈三页）")
         assertEquals(v6Group.name, moments.name, "组名不变（按组名定位的锚）")
-        // 用户手动开过的形态（v13 判定不覆盖）语义保护断言：比对基准必须含 enable:false
-        assertEquals(false, v6Group.enable, "V6 冻结基准保持 enable:false（用户手开态天然落入 GroupsModified 保护）")
+    }
+
+    /** v14 多基准自愈升级契约（upgradeWechatMomentsV14In 纯函数核心）：
+     *  #3343 设备日志实证的静默搁浅修复——v13 链只认 v6 原文全等（含
+     *  enable/desc），历史开关/编辑形态永远停在旧规则；v14 链 v6/v13 双基准
+     *  + enable/desc 掩码（只比行为面），用户真正改过 rules 才尊重不覆盖。 */
+    @Test
+    fun v14MultiBaselineUpgradeOutcomes() {
+        fun legacyWith(baseline: String): RawSubscription {
+            var sub = RawSubscription(id = SubscriptionIds.LOCAL, name = "本地订阅", version = 0)
+            sub = sub.editResult { mergeApp(VendorSplashRules.parseApp(baseline)!!) }.let { (it as SubscriptionEditResult.Success).value }
+            sub = sub.editResult { mergeApp(VendorSplashRules.parseApp(VendorSplashRules.V7_WECHAT_MINIPROGRAM_JSON5)!!) }.let { (it as SubscriptionEditResult.Success).value }
+            return sub
+        }
+
+        // ① v13 基准（2.1.46+ 正常升级设备）→ 可升
+        assertEquals(
+            VendorSplashRules.WechatMomentsUpgradeOutcome.Upgraded,
+            VendorSplashRules.upgradeWechatMomentsV14In(legacyWith(VendorSplashRules.V13_WECHAT_MOMENTS_JSON5)),
+            "v13 基准在场（enable:true 落库态）→ 多基准命中，可升级",
+        )
+
+        // ② v6 基准（v13 链静默跳过的存量形态）→ 可升（本次修复本体）
+        assertEquals(
+            VendorSplashRules.WechatMomentsUpgradeOutcome.Upgraded,
+            VendorSplashRules.upgradeWechatMomentsV14In(legacyWith(VendorSplashRules.V6_WECHAT_MOMENTS_JSON5)),
+            "v6 基准在场（v13 链 GroupsModified 静默跳过的设备）→ v14 多基准自愈",
+        )
+
+        // ③ v6 基准 + 用户手动开过 enable（v13 链不升的形态）→ v14 掩码后【可升】
+        val base3 = legacyWith(VendorSplashRules.V6_WECHAT_MOMENTS_JSON5)
+        val userEnabledV6 =
+            base3
+                .editResult {
+                    val app = base3.apps.single { it.id == "com.tencent.mm" }
+                    val g = app.groups.first { it.name == "分段广告-朋友圈广告" }
+                    replaceAppGroup(app, g.key, g, g.copy(enable = true))
+                }.let { (it as SubscriptionEditResult.Success).value }
+        assertEquals(
+            VendorSplashRules.WechatMomentsUpgradeOutcome.Upgraded,
+            VendorSplashRules.upgradeWechatMomentsV14In(userEnabledV6),
+            "用户手动开过 enable 不再阻断升级（enable 掩码——开关语义由覆写层与文本双层裁决，规则面与基准一致即可升）",
+        )
+
+        // ④ 用户改过 desc（v13 链不升的形态）→ v14 掩码后【可升】（desc 随批次翻新）
+        val base4 = legacyWith(VendorSplashRules.V6_WECHAT_MOMENTS_JSON5)
+        val userEditedDesc =
+            base4
+                .editResult {
+                    val app = base4.apps.single { it.id == "com.tencent.mm" }
+                    val g = app.groups.first { it.name == "分段广告-朋友圈广告" }
+                    replaceAppGroup(app, g.key, g, g.copy(desc = "用户自定义说明"))
+                }.let { (it as SubscriptionEditResult.Success).value }
+        assertEquals(
+            VendorSplashRules.WechatMomentsUpgradeOutcome.Upgraded,
+            VendorSplashRules.upgradeWechatMomentsV14In(userEditedDesc),
+            "desc 编辑不阻断升级（desc 掩码——升级随批次翻新 desc，规则面才是保护面）",
+        )
+
+        // ⑤ 用户真正编辑过规则内容（rules 面改动）→ GroupsModified 尊重不覆盖
+        val base5 = legacyWith(VendorSplashRules.V6_WECHAT_MOMENTS_JSON5)
+        val userEditedRules =
+            base5
+                .editResult {
+                    val app = base5.apps.single { it.id == "com.tencent.mm" }
+                    val g = app.groups.first { it.name == "分段广告-朋友圈广告" }
+                    replaceAppGroup(app, g.key, g, g.copy(rules = g.rules.drop(1)))
+                }.let { (it as SubscriptionEditResult.Success).value }
+        assertEquals(
+            VendorSplashRules.WechatMomentsUpgradeOutcome.GroupsModified,
+            VendorSplashRules.upgradeWechatMomentsV14In(userEditedRules),
+            "规则面被用户改动 → 尊重不覆盖（需用户删除组重启重合入）",
+        )
+
+        // ⑥ 已是 v14（幂等语义——新装直合与升级后的常态）
+        val atV14 =
+            legacyWith(VendorSplashRules.V14_WECHAT_MOMENTS_JSON5)
+        assertEquals(
+            VendorSplashRules.WechatMomentsUpgradeOutcome.Current,
+            VendorSplashRules.upgradeWechatMomentsV14In(atV14),
+            "已是 v14 文本 → Current（新装设备批次内先直合 v14 再评估升级链，不得误报「疑似被编辑过」误导用户）",
+        )
+
+        // ⑦ 组被删除 → GroupsAbsent；⑧ 无微信应用 → AppAbsent
+        val deleted =
+            legacyWith(VendorSplashRules.V6_WECHAT_MOMENTS_JSON5)
+                .editResult {
+                    removeAppGroups("com.tencent.mm") { it.name == "分段广告-朋友圈广告" }
+                    SubscriptionEditResult.Success(Unit)
+                }.let { (it as SubscriptionEditResult.Success).value }
+        assertEquals(VendorSplashRules.WechatMomentsUpgradeOutcome.GroupsAbsent, VendorSplashRules.upgradeWechatMomentsV14In(deleted))
+        assertEquals(
+            VendorSplashRules.WechatMomentsUpgradeOutcome.AppAbsent,
+            VendorSplashRules.upgradeWechatMomentsV14In(RawSubscription(id = SubscriptionIds.LOCAL, name = "本地订阅", version = 0)),
+        )
     }
 
     /** v7 双路径合入仿真：老设备（v6 朋友圈已合入）追加新组 + 新设备全量合入。 */

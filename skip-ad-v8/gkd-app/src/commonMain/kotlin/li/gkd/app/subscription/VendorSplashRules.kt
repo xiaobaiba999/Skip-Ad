@@ -171,8 +171,21 @@ object VendorSplashRules {
      *     三收紧原样保留）。存量 v2.1.20–v2.1.45 设备（组 enable:false 落
      *     库态）经 upgradeWechatMomentsGroupToV13 按组名精确定位替换（与
      *     v6 原文比对，用户改动/删除/手动开过一概尊重不覆盖，键保号）；新
-     *     装/跳版设备经 APPS_JSON5 直合即默认开。 */
-    const val RULES_VERSION = 13
+     *     装/跳版设备经 APPS_JSON5 直合即默认开。
+     * v14（v2.1.49/v2.1.50）：朋友圈头像判别链（#3159/#3343 新版微信命中
+     *     根治）。GKD 真机快照实证：微信 8.0.57+ 广告卡无「广告」文本节点
+     *     （徽标 Canvas 自绘）——v6/v13 文字面与隐藏标记面结构性全灭；上游
+     *     667 变体 b「[index=parent.childCount.minus(1)] >5」前缀在 8.0.69
+     *     列表新增底栏后失配（上游 excludeSnapshotUrls 自证）。「有人能用
+     *     有人不能用」的分水岭 = 微信版本 × 列表结构。v14：①坐标规则升级
+     *     anyMatches 双变体（旧隐藏标记原样 + 头像判别链——广告卡头像
+     *     desc=「赞助主+的头像」/普通动态=「头像」，可点击卡根 ≥4 层门控
+     *     普通动态结构性出局，#2302 误触三收紧原样）；关闭菜单链原样。
+     *     存量设备升级链 v13→v14（upgradeWechatMomentsGroupToV14：多基准
+     *     自愈比对，v6/v13 两代冻结原文皆可升级，enable/desc 掩码——修复
+     *     v13 链「仅 v6 原文全等可升」造成的静默搁浅；全部结果落引擎日志）。
+     *     七份真机快照已脱敏入库 jvmTest 回归（WechatMomentsRealSnapshotMatchTest）。 */
+    const val RULES_VERSION = 14
 
     /**
      * v2 批次新应用选择器六档（#2154/#2155 实锤后加固）：前三档文字面（跳过
@@ -368,7 +381,7 @@ object VendorSplashRules {
      * desc 更新为默认开口径（含停用指引——默认开启的打扰面必须有用户可达
      * 的关闭入口）。规则内容/组名/activityIds/键全部字节级一致——升级
      * 精确比对与匹配行为面零变化（误触三收紧原样保留）。 */
-    private val V13_WECHAT_MOMENTS_JSON5: String =
+    internal val V13_WECHAT_MOMENTS_JSON5: String =
         """
             {
               id: 'com.tencent.mm',
@@ -394,6 +407,102 @@ object VendorSplashRules {
                     actionMaximum: 3,
                     position: { left: 'width * 0.9223', top: 'height * 0.5' },
                     matches: '@LinearLayout >2 [text="广告"][visibleToUser=false]',
+                  },
+                  {
+                    key: 2,
+                    name: '①单击[广告]',
+                    matches: '[getChild(0).desc$="的头像"] >2 [childCount=2] > LinearLayout[text=null][clickable=true][childCount=0][index=1]',
+                  },
+                  {
+                    preKeys: [0, 1, 2],
+                    key: 25,
+                    name: '②点击[关闭]',
+                    fastQuery: true,
+                    anyMatches: [
+                      '[text^="关闭" || text*="Close" || text="關閉此廣告"][clickable=true][visibleToUser=true]',
+                      '@LinearLayout[clickable=true] > [text="关闭该广告" || text*="Close"][visibleToUser=true]',
+                      '@LinearLayout[index=1][clickable=true] <2 * < * - [text*="广告"]',
+                      '@[text="关闭该广告"] -2 [text^="对这条广告不感兴趣"][visibleToUser=true]',
+                    ],
+                  },
+                  {
+                    preKeys: [25],
+                    key: 50,
+                    name: '③点击[关闭]',
+                    matches: '[text="直接关闭" || text="Close" || text="关闭广告"][clickable=true]',
+                  },
+                  {
+                    preKeys: [50],
+                    key: 75,
+                    name: '④点击[确认]',
+                    fastQuery: true,
+                    matches: '@[text="确认"][visibleToUser=true] -2 [text="不感兴趣原因"]',
+                  },
+                  {
+                    key: 100,
+                    preKeys: [1],
+                    name: '⑤误触后-按[返回键]',
+                    action: 'back',
+                    fastQuery: true,
+                    matchRoot: true,
+                    actionDelay: 50,
+                    activityIds: ['.plugin.appbrand.ui.AppBrandUI', '.plugin.webview.ui.tools.WebViewUI'],
+                    matches: '[parent=null]',
+                  },
+                  {
+                    key: 101,
+                    preKeys: [1],
+                    name: '⑤误触右上角-点击[取消]',
+                    fastQuery: true,
+                    matches: '@LinearLayout[clickable=true] > [text="取消"]',
+                  },
+                ],
+              }],
+            }
+        """.trimIndent()
+
+    /** v2.1.49 批次 v14 朋友圈条目（新版微信命中根治——#3159/#3343 用户实锤
+     * 「朋友圈广告还是命中不了」的真机证据链闭环）。
+     * 根因（GKD 官方快照四份实证）：新版微信 8.0.57+ 朋友圈广告卡无障碍树
+     * **没有任何「广告」文本节点**（徽标 Canvas 自绘）——v6/v13 的文字面
+     * （①点击[广告]）与隐藏标记面（①坐标 variant a）结构性全灭；上游 667
+     * 变体 b 的「[index=parent.childCount.minus(1)] >5」前缀在 8.0.69 列表
+     * 新增底栏后失配（上游 excludeSnapshotUrls 自证）——正是「有人能用
+     * 有人不能用」的分水岭。
+     * v14 增补：①坐标规则 anyMatches 双变体（旧隐藏标记原样 + **头像判别链**
+     * [clickable=true] >(n+3) [getChild(0).desc$="的头像"] >2 …——广告卡头像
+     * desc=「赞助主+的头像」而普通动态是「头像」，是四代真机快照唯一稳定
+     * 判别面；可点击卡根 ≥4 层门控使普通动态结构性出局，#2302 误触红线
+     * 原样）。原文自 v49 APK dex 字符串池逐字恢复（沙箱回收后重建）。 */
+    internal val V14_WECHAT_MOMENTS_JSON5: String =
+        """
+            {
+              id: 'com.tencent.mm',
+              name: '微信',
+              groups: [{
+                key: 0,
+                name: '分段广告-朋友圈广告',
+                desc: '官方精准版(v14 新版微信适配)：文字/结构点击 + 头像判别坐标限3次 + 返回键只救广告落地页；不想跳朋友圈广告可在订阅规则页停用本组',
+                enable: true,
+                activityIds: ['.plugin.sns.ui.SnsTimeLineUI', '.plugin.sns.ui.improve.ImproveSnsTimelineUI', '.plugin.profile.ui.ContactInfoUI'],
+                rules: [
+                  {
+                    key: 0,
+                    name: '①点击[广告]',
+                    fastQuery: true,
+                    matches: '@LinearLayout[clickable=true] > [text="广告" || text="廣告" || text="Sponsored"][visibleToUser=true]',
+                  },
+                  {
+                    key: 1,
+                    name: '①坐标点击[广告]',
+                    fastQuery: true,
+                    actionDelay: 300,
+                    actionMaximum: 3,
+                    position: { left: 'width * 0.9223', top: 'height * 0.5' },
+                    anyMatches: [
+                      '@LinearLayout >2 [text="广告"][visibleToUser=false]',
+                      '[clickable=true] >(n+3) [getChild(0).desc$="的头像"] >2 LinearLayout[childCount=2][getChild(0).getChild(0).text!=null][getChild(1).visibleToUser=false]',
+                    ],
                   },
                   {
                     key: 2,
@@ -697,12 +806,13 @@ object VendorSplashRules {
               }],
             }
             """.trimIndent(),
-            // 微信朋友圈（v6 合入 · v13 批次默认开启——#3030/#2969/#2967
-            // 「朋友圈广告还是跳过不了」终局：opt-in 语义对普通用户不可发现，
-            // 组停用即引擎不评估。v13 翻转 enable 默认为 true（规则内容/误触
-            // 三收紧零改动；存量设备走 upgradeWechatMomentsGroupToV13；冻结
-            // 原文与决策依据见 V6_WECHAT_MOMENTS_JSON5 与 RULES_VERSION 注释）。
-            V13_WECHAT_MOMENTS_JSON5,
+            // 微信朋友圈（v6 合入 · v13 批次默认开启 · v14 头像判别链——
+            // #3159/#3343 新版微信（8.0.57+）广告卡零「广告」文本节点（徽标
+            // Canvas 自绘），旧文字/隐藏标记规则结构性全灭；新变体以「赞助主
+            // 头像 desc」为唯一稳定判别面，可点击卡根 ≥4 层门控保 #2302 红线。
+            // 存量设备走 upgradeWechatMomentsGroupToV14（v6/v13 多基准自愈）；
+            // 冻结原文与决策依据见 V6/V13/V14_WECHAT_MOMENTS_JSON5 注释）。
+            V14_WECHAT_MOMENTS_JSON5,
             // 微信小程序广告三连（v2.1.39 v7 首入；v2.1.41 v9 提速修订——
             // #2816 插屏① actionDelay 800→0 开屏就跳 / #2817 vid close 变体
             // + WebViewUI 补入；存量 v7 设备走 upgradeWechatMiniProgramGroupsToV9
@@ -1134,6 +1244,11 @@ object VendorSplashRules {
 
         /** 基准常量解析失败（防御分支，测试钉死不可达）。 */
         InternalError,
+
+        /** 仅 v14 链：存储组已是 v14 文本（新装直合/已升级）——无需动作。
+         * 与 GroupsModified 区分：新装设备批次内先直合 v14 再评估升级链，
+         * 若误报「疑似被编辑过」会误导用户；已是最新是正常态不是冲突。 */
+        Current,
     }
 
     /**
@@ -1211,6 +1326,133 @@ object VendorSplashRules {
             WechatMomentsUpgradeOutcome.Upgraded
         } else {
             WechatMomentsUpgradeOutcome.GroupsModified
+        }
+    }
+
+    /**
+     * v2.1.49/v2.1.50 批次 v14 配套动作：存量设备「分段广告-朋友圈广告」组
+     * 升级为 v14 头像判别链版（#3159/#3343 新版微信命中根治）。
+     *
+     * **与 v13 链的关键差异（#3343 设备日志实证的静默搁浅修复）**：
+     * v13 链要求存储组与 v6 原文【全等】（含 enable/desc）才升级——但
+     * 3343 号日志显示升级记录缺席（48 版无 wechat_moments_v13_upgraded、
+     * 49 版无 wechat_moments_v14_upgraded），组却持续被评估：存量组必然
+     * 与任一冻结基准有出入（旧版开关路径写文本/历史编辑/键面漂移等不可
+     * 逐一复原的形态），全等比对 → GroupsModified → **静默跳过，永远
+     * 停在旧规则**。v14 链的修复：
+     * 1. **多基准**：v6 与 v13 两代冻结原文皆可升级（v13 基准覆盖 2.1.46+
+     *    正常升级设备；v6 基准兜底 v13 链静默跳过的存量设备——两代规则
+     *    内容字节级一致，仅 enable/desc 异）；
+     * 2. **enable/desc 掩码比对**：只比较行为面（组名/activityIds/rules/
+     *    各门控字段），enable/desc/key/快照 URL 不参与——开关态由覆写层
+     *    （RuleGroupConfigService）与文本 enable 双层裁决，升级不改变
+     *    用户的开关语义（v6 基准设备升为 enable:true = v13 政策补落地）；
+     * 3. **全部结果落引擎日志**（App.kt 记录——Upgraded/GroupsModified/
+     *    GroupsAbsent/AppAbsent/Conflict 五路全可见，不再只有成功才留痕）。
+     *
+     * 用户真正编辑过规则的组（rules 面与两代基准都不一致）依旧尊重不覆盖
+     * （GroupsModified），失败不阻断批次标记。
+     */
+    suspend fun upgradeWechatMomentsGroupToV14(): WechatMomentsUpgradeOutcome {
+        val blocked =
+            SubscriptionRepository.withSubscription(SubscriptionIds.LOCAL) { subscription ->
+                upgradeWechatMomentsV14In(subscription).let {
+                    if (it == WechatMomentsUpgradeOutcome.Upgraded) null else it
+                }
+            }
+        blocked?.let { return it }
+        val result =
+            SubscriptionRepository.editSubscription(SubscriptionIds.LOCAL) { current ->
+                val v14Group = parseApp(V14_WECHAT_MOMENTS_JSON5)?.groups?.singleOrNull()
+                val app = current.apps.find { it.id == WECHAT_APP_ID }
+                if (v14Group == null || app == null) {
+                    return@editSubscription SubscriptionEditResult.Rejected(
+                        SubscriptionFailureReason.RuleEditConflict,
+                    )
+                }
+                val stored = app.groups.find { it.name == v14Group.name }
+                if (stored == null ||
+                    momentsBaselineOf(stored) == MomentsBaseline.None
+                ) {
+                    return@editSubscription SubscriptionEditResult.Rejected(
+                        SubscriptionFailureReason.RuleEditConflict,
+                    )
+                }
+                // enable 语义：统一写 v14 作者默认（true）。v13 政策（默认开）
+                // 对 v13 基准设备是原样、对 v6 基准设备（v13 链静默跳过的存量
+                // enable:false 态）是补落地——否则规则升级了组还是停用态，修复
+                // 落空。用户显式停用不受影响：开关覆写层（RuleGroupConfigService）
+                // 优先级高于文本 enable，覆写 off 持续压住文本 true。
+                current.editResult {
+                    replaceAppGroup(app, stored.key, stored, v14Group.copy(key = stored.key))
+                }
+            }
+        return when (result) {
+            is SubscriptionEditResult.Success -> WechatMomentsUpgradeOutcome.Upgraded
+            is SubscriptionEditResult.Rejected -> WechatMomentsUpgradeOutcome.Conflict
+        }
+    }
+
+    /** v14 升级判定的纯函数核心（无 IO——测试直测）。
+     * Current = 已是 v14 文本（新装直合/已升级）；
+     * Upgraded = 朋友圈组在场且与 v6 或 v13 任一代基准**行为面**一致
+     * （enable/desc/key 掩码——多基准自愈，见 upgradeWechatMomentsGroupToV14）；
+     * GroupsModified = 在场但规则面被改动（用户编辑——尊重不覆盖）；
+     * GroupsAbsent = 被删除；AppAbsent = 本地订阅无微信应用。 */
+    fun upgradeWechatMomentsV14In(
+        subscription: RawSubscription,
+    ): WechatMomentsUpgradeOutcome {
+        val v14Group = parseApp(V14_WECHAT_MOMENTS_JSON5)?.groups?.singleOrNull()
+            ?: return WechatMomentsUpgradeOutcome.InternalError
+        val app = subscription.apps.find { it.id == WECHAT_APP_ID }
+            ?: return WechatMomentsUpgradeOutcome.AppAbsent
+        val stored = app.groups.find { it.name == v14Group.name }
+            ?: return WechatMomentsUpgradeOutcome.GroupsAbsent
+        if (momentsMasked(stored) == momentsMasked(v14Group)) {
+            return WechatMomentsUpgradeOutcome.Current
+        }
+        return if (momentsBaselineOf(stored) != MomentsBaseline.None) {
+            WechatMomentsUpgradeOutcome.Upgraded
+        } else {
+            WechatMomentsUpgradeOutcome.GroupsModified
+        }
+    }
+
+    /** 朋友圈组基准判定：与哪一代冻结原文**行为面**一致（掩码
+     * enable/desc/key/快照 URL——比较组名/activityIds/rules/门控字段）。 */
+    private fun momentsBaselineOf(stored: RawSubscription.RawAppGroup): MomentsBaseline {
+        val storedMasked = momentsMasked(stored)
+        for (baseline in listOf(V6_WECHAT_MOMENTS_JSON5, V13_WECHAT_MOMENTS_JSON5)) {
+            val base = parseApp(baseline)?.groups?.singleOrNull() ?: continue
+            if (storedMasked == momentsMasked(base)) {
+                return MomentsBaseline.of(baseline)
+            }
+        }
+        return MomentsBaseline.None
+    }
+
+    /** 行为面掩码（多基准比对的公共面）：key/desc/enable/快照 URL 置空
+     * ——开关语义归覆写层与文本双层裁决，描述随批次翻新，只有规则面是保护面。 */
+    private fun momentsMasked(g: RawSubscription.RawAppGroup): RawSubscription.RawAppGroup =
+        g.copy(
+            key = 0,
+            desc = null,
+            enable = null,
+            snapshotUrls = null,
+            excludeSnapshotUrls = null,
+            exampleUrls = null,
+        )
+
+    /** v14 升级链命中的基准代际（日志可见性与测试断言面）。 */
+    enum class MomentsBaseline(val label: String) {
+        V6("v6"),
+        V13("v13"),
+        None("none"),
+        ;
+
+        companion object {
+            fun of(source: String): MomentsBaseline =
+                if (source === V6_WECHAT_MOMENTS_JSON5) V6 else V13
         }
     }
 

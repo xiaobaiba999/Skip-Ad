@@ -171,20 +171,28 @@ class VendorSplashRulesWechatMomentsMatchTest {
         "[index=parent.childCount.minus(1)] >5 [getChild(0).desc\$=\"的头像\"] >2 " +
             "LinearLayout[childCount=2][getChild(0).getChild(0).text!=null][getChild(1).visibleToUser=false]"
 
-    /** ① 误触主源闭环：普通好友动态树——上游变体(b) 命中（误触实锤复现）、
-     *  v6 坐标规则不命中（收紧一生效）、文字面/结构面也不命中。 */
+    /** ① 误触主源闭环：普通好友动态树——上游变体(b) 命中（#2302 误触实锤复现）、
+     *  v14 坐标规则双变体均不命中（收紧一生效：变体 a 无隐藏标记 + 变体 c 门控），
+     *  文字面/结构面也不命中。（v14 批次：坐标规则 anyMatches 化后，本树同时是
+     *  变体 c 头像判别链的合成树负样本——头像 desc 带「的头像」后缀也进不了 ≥4 层门。） */
     @Test
-    fun normalPostMatchesUpstreamVariantBButNeverV6CoordinateRule() {
+    fun normalPostMatchesUpstreamVariantBButNeverAnyCoordinateVariant() {
         val root = normalPostAvatarStructureTree()
 
         // 对照实验：上游变体(b) 在普通动态树上命中（#2302 误触的机制实锤）
         val upstreamHit = match(upstreamVariantB, root)
         assertNotNull(upstreamHit, "上游变体(b) 必须命中普通动态树（误触机制复现——否则本树不构成回归证据）")
 
-        // v6 收紧一：坐标规则只认隐藏广告标记——此树无任何「广告」文本，不命中
+        // v14 收紧：双变体均不命中此树
+        val coordinateAnyMatches = rule(1).anyMatches!!
+        assertEquals(2, coordinateAnyMatches.size, "v14 双变体在场（a 隐藏标记 + c 头像判别链）")
         assertNull(
-            match(ruleSelector(1), root),
-            "v6 坐标规则不得命中普通好友动态（#2302 修复本体——头像启发式出局）",
+            match(coordinateAnyMatches[0], root),
+            "变体 a（隐藏广告标记）不得命中普通好友动态（无任何「广告」文本）",
+        )
+        assertNull(
+            match(coordinateAnyMatches[1], root),
+            "变体 c（头像判别链）不得命中普通好友动态（#2302 红线：≥4 层可点击卡根门控——本树无可点击=true 节点，头像后缀再像也进不了门）",
         )
         // 文字面（可见「广告」文本）不命中；结构面（可点图标钮）不命中
         assertNull(match(ruleSelector(0), root), "无可见广告文本，文字面不命中")
@@ -192,9 +200,9 @@ class VendorSplashRulesWechatMomentsMatchTest {
     }
 
     /** ② 真广告卡（图标式标签变体）：@LinearLayout 的孙节点是不可见
-     *  [text="广告"]——v6 坐标规则命中（覆盖保留）+ 坐标数学上游原样。 */
+     *  [text="广告"]——v14 坐标规则变体 a 命中（覆盖保留）+ 坐标数学上游原样。 */
     @Test
-    fun hiddenAdLabelCardStillMatchesV6CoordinateRuleWithUpstreamPosition() {
+    fun hiddenAdLabelCardStillMatchesCoordinateVariantAWithUpstreamPosition() {
         val hiddenLabel =
             N(
                 name = "TextView",
@@ -217,8 +225,9 @@ class VendorSplashRulesWechatMomentsMatchTest {
         val root =
             N(name = "FrameLayout", attrs = mapOf("visibleToUser" to true, "width" to 1080, "height" to 2400), children = listOf(card))
 
-        val hit = match(ruleSelector(1), root)
-        assertNotNull(hit, "隐藏广告标记卡必须命中 v6 坐标规则（真广告覆盖保留）")
+        val variantA = rule(1).anyMatches!![0]
+        val hit = match(variantA, root)
+        assertNotNull(hit, "隐藏广告标记卡必须命中坐标变体 a（真广告覆盖保留）")
         assertEquals("广告", (hit.children.single().children.single() as N).attr("text"), "命中链 = @LinearLayout >2 不可见[广告]")
 
         // 坐标数学上游原样：(0.9223, 0.5) 相对命中节点 bounds (0,0,1080,200)
