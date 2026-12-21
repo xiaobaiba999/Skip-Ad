@@ -2829,3 +2829,29 @@ html[data-theme="dark"] .chip-core {
   color: #8A6A1E; background: #FBF3DF; border: 1px solid #EBD9A8;
 }
 .notif-perm .btn { margin-left: auto; flex-shrink: 0; }
+
+/* ═══ v2.1.48 规则页应用图标（用户指令「规则中的应用规则不要只显示名称把app
+ * 图标也显示出来」）：搜索分组头与按应用列表行共用——视觉与白名单 .wl-icon
+ * 同源（40px 圆角块 + 首字母占位），未装应用/图标缺失保持占位块。 ═══ */
+.app-ic {
+  width: 40px; height: 40px; border-radius: 12px; flex: none;
+  background: #E8F3EC; color: #40604e; font-size: 17px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; user-select: none;
+}
+.app-ic img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+html[data-theme="dark"] .app-ic { background: #1d2b23; color: #a7c4b2; }
+/* 两个宿主行本身已是 flex（.subs-grp-hd / .sa-app-hd）——图标作首个子项自然入行 */
+
+/* ═══ v2.1.50 订阅规则分类页「乱杂」修复（用户实锤截图：搜「微信」把
+ * 功能类/权限提示/广告类上千组规则扁平混排——难找难分）。组行按分类
+ * 分节渲染：广告四类（开屏/全屏/分段/局部）在前，其余按名分节；
+ * 每节带小节头（节名 + 组数），视觉与 .subs-grp 同体系。 ═══ */
+.sg-cat {
+  margin: 12px 0 6px; padding: 4px 2px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; color: #5b7d6a;
+  border-bottom: 1px solid #E3ECE6;
+}
+html[data-theme="dark"] .sg-cat { color: #93b6a2; border-bottom-color: #233529; }
+.sg-cat .sg-cat-n { margin-left: auto; font-weight: 500; color: #8fa89a; font-size: 11.5px; }

@@ -34,8 +34,8 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "
 var fbInited = false;
 var fbSubmitting = false;
 var fbAppListDone = false;
-function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.1.47"; }
-function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "97900"; }
+function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.1.50"; }
+function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "98200"; }
 
 /* ══════════ 吉祥物（v4.1.0 全新形象：白机器人小侠 + 绿披风跳跃） ══════════
  * 与启动器图标同源；state: on（跳跃浮动）/ off（灰度待命） */
@@ -980,33 +980,36 @@ injectSwitchFx();
  * 更新，不要嘟嘟拉拉一大串字显示在记录里」）：功能条目改为一句话短条目
  * （每条 ≤ 20 字）；详细证据与发布核验一律不入记录（在 docs/release-evidence-v816.md）。 */
 const CURRENT_RELEASE = {
-  version: "2.1.47",
-  versionCode: 97900,
-  date: "2026-12-18",
-  title: "订阅删除入口·孤儿订阅自救版",
-  /* v2.1.47（97900）：#2913 订阅清理异常终局 + 订阅生效链修复
-  * （fb200 专项 + 修复轮闭环）。
-  * ① 订阅删除入口（#2913 根治）：此前全 App 无任何订阅删除入口
-  *  ——老版本遗留的失效订阅（如 86/233）永久卡死（每日更新失败
-  *  + 规则照常评估耗电 + 用户零自救路径）。新增「功能 → 规则 →
-  *  订阅规则分类」卡片删除按钮：主订阅 667 与本地订阅受保护
-  *  删不掉，失效远端订阅一键删除、即刻退出评估。
-  * ② 上游误触组治理自愈（#3075 双跑实锤）：微信朋友圈/拼多多
-  *  弹窗的旧版误触规则组停用状态每启动自动核验，意外丢失即
-  *  重建（用户显式开启的组永不覆盖）。
-  * ③ 本地订阅单向门补全：日志页「禁用」的恢复入口、广告规则
-  *  一键开对本地组的盲区、同应用双订阅消歧一次修齐。
-  * ④ 开屏提示纠偏：「七大分类默认已开启」失实口径回归真实
-  *  默认态（默认只跳开屏，其余按需开启）。 */
+  version: "2.1.50",
+  versionCode: 98200,
+  date: "2026-12-21",
+  title: "朋友圈命中根治·规则页分类整理版",
+  /* v2.1.50（98200 · 测试版不发布）：#3343 实测「朋友圈还是命中不了」
+  * 的升级链断点根治 + 规则页乱杂整理。
+  * ① 朋友圈批次升级链根治（#3343 静默搁浅实锤）：48/49 两版在
+  *  设备日志里均无批次升级记录而组持续被评估——旧升级链只认
+  *  v6 原文全等（含 enable/desc），任何历史差异即静默跳过，
+  *  设备永远停在旧规则。本版多基准自愈（v6/v13 皆可升）+
+  *  enable/desc 掩码 + 全六路结果落引擎日志（下次日志直接可判）。
+  *  头像判别链（v14）：新版微信 8.0.57+ 广告卡无「广告」文本
+  *  节点（Canvas 自绘），以「赞助主头像」特征精准识别；普通
+  *  动态结构性出局，#2302 误触红线原样。
+  * ② 规则页分类分节（用户实锤「搜索显示的很乱很杂」）：搜某应用
+  *  不再上千组规则扁平混排——广告四类（开屏/全屏/分段/局部）
+  *  置前，功能类/权限提示分节展示，每节带组数。
+  * ③ 应用图标（v49 未达设备的补交）：搜索分组头与按应用列表行
+  *  显示 App 图标（未装应用保持字母占位）。
+  * ④ 日志完整性（#3343 实锤）：反馈正文 24K→60K——不再在详细
+  *  记录中途截断（§4 异常/§5 统计全丢的问题根治）。 */
   features: [
-    "新增订阅删除入口（#2913 根治）",
-    "主订阅与本地规则删除保护",
-    "误触规则组停用自动自愈",
-    "本地规则一键开盲区修复",
-    "开屏提示文案纠偏",
+    "朋友圈升级链静默搁浅根治",
+    "头像判别链（新版微信适配）",
+    "规则页按分类分节整理",
+    "应用列表显示 App 图标",
+    "反馈日志不再中途截断",
   ],
-  summary: "v2.1.47：新增订阅删除入口（#2913 根治——老版本遗留的失效订阅现在可以在「功能 → 规则 → 订阅规则分类」一键删除，主订阅与本地规则受保护不可删）+ 上游误触规则组停用自动自愈（#3075）+ 本地规则一键开盲区与恢复入口修复 + 开屏提示文案纠偏",
-  notes: "v2.1.47 实现：【订阅删除 #2913】isUserRemovableSubscription 保护裁决（现行种子 667/本地 #−2/#−1 不可删）+ removeSubscriptionJson 删除链（文件+行+级联配置+快照同步）+ subsRemoveAsync 桥 + H5 删除按钮（确认弹窗+防抖+刷新）；【治理自愈 #3075】ensureUpstreamGroupGovernance 每启动幂等核验（行缺失按组名锚定重写 off，显式开启永不覆盖）；【本地单向门】manageableSubsItems 纳入 #−2 + isAdCategoryGroup 组名兜底 + 浏览行订阅 chip；【诊断增强】漏网种子行与订阅更新失败日志带源地址；【测试】订阅域 21 类 159 用例全绿 + check-appjs + secret-scan 通过；v2.1.46 全部修复全量继承",
+  summary: "v2.1.50：朋友圈广告「开了不跳」的升级链断点根治（旧版静默跳过致设备永远停在旧规则——多基准自愈 + 全结果可见）+ 规则页按分类分节不再乱杂 + 应用图标 + 反馈日志不再截断",
+  notes: "v2.1.50 实现：【朋友圈 v14 链】upgradeWechatMomentsGroupToV14 多基准自愈（v6/v13 双基准 + enable/desc 掩码 + Current 幂等）+ App.kt 六路结果引擎日志 + 九份真机快照回归（8.0.15→8.0.69 五代覆盖 + 真关闭菜单）；【规则页】sgGroupRowsByCategory 分节渲染（广告四类置前）+ appIconHtml/loadWlIcons 图标；【日志】FeedbackUploader 正文上限 24000→60000（#3343 实锤 23,972 字符截断）；【测试】订阅域全绿 + check-appjs + secret-scan；v2.1.48/49 全部修复全量继承（含图标与无效点击自愈补点）",
 };
 
 
@@ -2331,6 +2334,14 @@ function loadWlIcons(box) {
   nextBatch();
 }
 
+/* v2.1.48/v2.1.50 规则页应用图标（用户指令「不要只显示名称把app图标也显示出来」）：
+ * 搜索分组头与按应用列表行共用——首字母占位 + loadWlIcons 批量回填
+ * （白名单同链路：appIconDataUrls 桥 30 个/批；未装应用保持占位块）。 */
+function appIconHtml(pkg, label) {
+  const initial = String(label || pkg || "?").charAt(0).toUpperCase();
+  return '<span class="app-ic" data-wli="' + esc(pkg) + '">' + esc(initial) + '</span>';
+}
+
 function renderWhitelist(force) {
   const box = $("#wl-list");
   if (!box) return;
@@ -2954,6 +2965,64 @@ function sgAdEnableAllFire(btn) {
     if (btn) sgAdEnableAllFire(btn);
   });
 })();
+/* v2.1.50 分类分节渲染（用户实锤截图：搜「微信」把功能类/权限提示/广告类
+ * 上千组规则扁平混排——「显示的很乱很杂」）。组行按分类分节：广告四类
+ * （开屏/全屏/分段/局部）置前，其余按名排序，未分类垫底；分类名优先取
+ * 桥回传 categoryName（远程订阅），本地订阅无分类时从组名前缀推导
+ * （「分段广告-朋友圈广告」→「分段广告」——与官方批次命名规约一致）。 */
+const SG_AD_CATS = ["开屏广告", "全屏广告", "分段广告", "局部广告"];
+function sgCategoryOf(g) {
+  if (g.categoryName) return g.categoryName;
+  const prefix = String(g.name || "").split("-")[0];
+  return prefix || "未分类";
+}
+function sgCategoryOrder(name) {
+  const i = SG_AD_CATS.indexOf(name);
+  return i === -1 ? 90 : i;
+}
+function sgGroupRowHtml(subsId, appId, g) {
+  const overridden = g.wasOverridden === true;
+  const meta = [];
+  if (g.desc) meta.push(esc(g.desc).slice(0, 40));
+  if (!g.valid) meta.push("规则无效（订阅格式问题）");
+  let badge = "";
+  if (g.override === true) badge = '<span class="sc-badge sc-badge-on">已手动开启</span>';
+  else if (g.override === false) badge = '<span class="sc-badge sc-badge-off">已手动关闭</span>';
+  else if (g.authorDefault === false) badge = '<span class="sc-badge sc-badge-author-off">作者组级默认关</span>';
+  else if (g.authorDefault === true) badge = '<span class="sc-badge sc-badge-author-on">作者组级默认开</span>';
+  return '<div class="cr-item sg-row' + (g.effective ? "" : " off") +
+    '" data-subs="' + subsId + '" data-app="' + esc(appId) + '" data-gkey="' + g.groupKey + '">' +
+    '<div class="cr-main">' +
+      '<div class="sc-line1"><span class="cr-name">' + esc(g.name) + "</span>" + badge + "</div>" +
+      '<div class="cr-meta">' + meta.join(" · ") + "</div>" +
+    "</div>" +
+    '<div class="cr-ops">' +
+      (overridden ? '<button type="button" class="sc-reset" data-sg-reset aria-label="恢复作者默认">恢复默认</button>' : "") +
+      '<label class="switch"><input type="checkbox" data-sg-toggle ' + (g.effective ? "checked" : "") +
+        ' aria-label="启停规则组「' + esc(g.name) + '」"><span class="slider"></span></label>' +
+    "</div>" +
+  "</div>";
+}
+function sgGroupRowsByCategory(subsId, appId, groups) {
+  const byCat = new Map();
+  (groups || []).forEach(g => {
+    const c = sgCategoryOf(g);
+    if (!byCat.has(c)) byCat.set(c, []);
+    byCat.get(c).push(g);
+  });
+  const names = Array.from(byCat.keys()).sort((x, y) => {
+    const ox = sgCategoryOrder(x), oy = sgCategoryOrder(y);
+    return ox !== oy ? ox - oy : x.localeCompare(y, "zh");
+  });
+  let html = "";
+  names.forEach(name => {
+    const list = byCat.get(name);
+    html += '<div class="sg-cat"><span>' + esc(name) + '</span><span class="sg-cat-n">' + list.length + " 组</span></div>";
+    list.forEach(g => { html += sgGroupRowHtml(subsId, appId, g); });
+  });
+  return html;
+}
+
 function doSubsAppSearch() {
   const box = $("#subs-app-body");
   const input = $("#subs-app-search");
@@ -2981,41 +3050,18 @@ function doSubsAppSearch() {
   apps.forEach(a => {
     html += '<div class="subs-grp">' +
       '<div class="subs-grp-hd">' +
+        appIconHtml(a.appId, a.appName) +
         '<span class="subs-grp-name">' + esc(a.appName) + '</span>' +
         '<span class="chip">' + esc(a.subsName || ("订阅#" + a.subsId)) + '</span>' +
         '<button type="button" class="btn btn-ghost btn-sm sg-adall-btn" data-sg-adall data-subs="' + a.subsId + '" data-app="' + esc(a.appId) + '">广告规则一键开</button>' +
       '</div>' +
       '<div class="subs-grp-bd">';
-    (a.groups || []).forEach(g => {
-      const overridden = g.wasOverridden === true;
-      const meta = [];
-      if (g.categoryName) meta.push("分类：" + g.categoryName);
-      if (g.desc) meta.push(esc(g.desc).slice(0, 40));
-      if (!g.valid) meta.push("规则无效（订阅格式问题）");
-      let badge = "";
-      if (g.override === true) badge = '<span class="sc-badge sc-badge-on">已手动开启</span>';
-      else if (g.override === false) badge = '<span class="sc-badge sc-badge-off">已手动关闭</span>';
-      else if (g.authorDefault === false) badge = '<span class="sc-badge sc-badge-author-off">作者组级默认关</span>';
-      else if (g.authorDefault === true) badge = '<span class="sc-badge sc-badge-author-on">作者组级默认开</span>';
-      html += '<div class="cr-item sg-row' + (g.effective ? "" : " off") +
-        '" data-subs="' + a.subsId + '" data-app="' + esc(a.appId) + '" data-gkey="' + g.groupKey + '">' +
-        '<div class="cr-main">' +
-          '<div class="sc-line1">' +
-            '<span class="cr-name">' + esc(g.name) + '</span>' +
-            badge +
-          '</div>' +
-          '<div class="cr-meta">' + meta.join(" · ") + '</div>' +
-        '</div>' +
-        '<div class="cr-ops">' +
-          (overridden ? '<button type="button" class="sc-reset" data-sg-reset aria-label="恢复作者默认">恢复默认</button>' : "") +
-          '<label class="switch"><input type="checkbox" data-sg-toggle ' + (g.effective ? "checked" : "") +
-            ' aria-label="启停规则组「' + esc(g.name) + '」"><span class="slider"></span></label>' +
-        '</div>' +
-      '</div>';
-    });
+    /* v2.1.50 分类分节渲染（乱杂修复——广告四类置前 + 组数小节头） */
+    html += sgGroupRowsByCategory(a.subsId, a.appId, a.groups || []);
     html += "</div></div>";
   });
   box.innerHTML = html;
+  loadWlIcons(box); /* v2.1.48 应用图标批量回填 */
 }
 /* v2.1.35（#2661 用户实锤「操作完某个应用规则后自动收缩，影响展开其他
  * 应用继续操作」）：浏览视图就地刷新——组开关后不再 saBrowseReset 整段
@@ -3150,6 +3196,7 @@ function saBrowseLoad() {
     const expanded = saBrowseExpanded === saAppKey(a.subsId, a.appId);
     div.innerHTML =
       '<div class="sa-app-hd cr-card" data-sa-expand role="button" tabindex="0" aria-expanded="' + expanded + '" aria-label="展开 ' + esc(a.appName) + ' 的规则组">' +
+        appIconHtml(a.appId, a.appName) +
         '<div class="cr-main">' +
           /* v2.1.47：行内补订阅名 chip——本地订阅 #−2 并入浏览后，同一应用
            * 可能双订阅各一行（667 / 本地），无 chip 无法区分（搜索视图本有）。 */
@@ -3167,6 +3214,7 @@ function saBrowseLoad() {
     rows.appendChild(div);
     if (expanded) saFillGroups(div.querySelector(".sa-groups"), a);
   });
+  loadWlIcons(rows); /* v2.1.48 本页应用图标批量回填（滚动追加页同批） */
   saBrowseOffset += (d.apps || []).length;
   more.style.display = d.hasMore ? "" : "none";
   if (countEl) {
@@ -3194,29 +3242,8 @@ function saFillGroups(container, a) {
     '<button type="button" class="btn btn-primary btn-sm" data-sg-adall data-subs="' + a.subsId + '" data-app="' + esc(a.appId) + '">广告规则一键开</button>' +
     '</div>';
   d.apps.forEach(app => {
-    (app.groups || []).forEach(g => {
-      const overridden = g.wasOverridden === true;
-      const meta = [];
-      if (g.categoryName) meta.push("分类：" + g.categoryName);
-      if (g.desc) meta.push(esc(g.desc).slice(0, 40));
-      if (!g.valid) meta.push("规则无效（订阅格式问题）");
-      let badge = "";
-      if (g.override === true) badge = '<span class="sc-badge sc-badge-on">已手动开启</span>';
-      else if (g.override === false) badge = '<span class="sc-badge sc-badge-off">已手动关闭</span>';
-      else if (g.authorDefault === false) badge = '<span class="sc-badge sc-badge-author-off">作者组级默认关</span>';
-      html += '<div class="cr-item sg-row' + (g.effective ? "" : " off") +
-        '" data-subs="' + app.subsId + '" data-app="' + esc(app.appId) + '" data-gkey="' + g.groupKey + '">' +
-        '<div class="cr-main">' +
-          '<div class="sc-line1"><span class="cr-name">' + esc(g.name) + "</span>" + badge + "</div>" +
-          '<div class="cr-meta">' + meta.join(" · ") + "</div>" +
-        "</div>" +
-        '<div class="cr-ops">' +
-          (overridden ? '<button type="button" class="sc-reset" data-sg-reset aria-label="恢复作者默认">恢复默认</button>' : "") +
-          '<label class="switch"><input type="checkbox" data-sg-toggle ' + (g.effective ? "checked" : "") +
-            ' aria-label="启停规则组「' + esc(g.name) + '」"><span class="slider"></span></label>' +
-        "</div>" +
-      "</div>";
-    });
+    /* v2.1.50 分类分节渲染（与搜索视图同链路——乱杂修复） */
+    html += sgGroupRowsByCategory(app.subsId, app.appId, app.groups || []);
   });
   container.innerHTML = html || '<div class="empty">本应用在启用订阅中没有规则组</div>';
 }

@@ -161,7 +161,10 @@ object FeedbackUploader {
         checkRateGate: Boolean = true,
     ): Result {
         val title = maskSensitive(rawTitle).take(128)
-        val body = maskSensitive(rawBody).take(24000)
+/* v2.1.50：日志正文截断 24K→60K（#3343 实锤——正文 23,972 字符在 §3 中途
+         * 被硬切，§4 异常/§5 统计/§6 说明全丢，截尾行半句不可读）。GitHub Issue
+         * 正文上限 65,536；§3 最坏 120 行×200 字符≈24K + 其余≈8K，离 60K 甚远。 */
+        val body = maskSensitive(rawBody).take(60000)
         val token = builtInToken()
         if (token.isEmpty()) {
             return Result.Failure("内置令牌不可用", fallbackUrl(title, body))
@@ -230,7 +233,10 @@ object FeedbackUploader {
         rawBody: String,
     ): UpdateOutcome {
         val title = maskSensitive(rawTitle).take(128)
-        val body = maskSensitive(rawBody).take(24000)
+/* v2.1.50：日志正文截断 24K→60K（#3343 实锤——正文 23,972 字符在 §3 中途
+         * 被硬切，§4 异常/§5 统计/§6 说明全丢，截尾行半句不可读）。GitHub Issue
+         * 正文上限 65,536；§3 最坏 120 行×200 字符≈24K + 其余≈8K，离 60K 甚远。 */
+        val body = maskSensitive(rawBody).take(60000)
         val token = builtInToken()
         if (token.isEmpty()) {
             return UpdateOutcome.Error("内置令牌不可用", fallbackUrl(title, body))
@@ -326,7 +332,10 @@ object FeedbackUploader {
         title: String,
         rawBody: String,
     ): LogFileOutcome {
-        val body = maskSensitive(rawBody).take(24_000)
+        /* v2.1.50：日志正文截断 24K→60K（#3343 实锤——正文 23,972 字符在 §3 中途
+         * 被硬切，§4 异常/§5 统计/§6 说明全丢，截尾行半句不可读）。GitHub Issue
+         * 正文上限 65,536；§3 最坏 120 行×200 字符≈24K + 其余≈8K，离 60K 甚远。 */
+        val body = maskSensitive(rawBody).take(60_000)
         val token = builtInToken()
         if (token.isEmpty()) return LogFileOutcome.Failed("内置令牌不可用")
         if (!Regex("^[0-9a-f]{8}$").matches(shortId)) return LogFileOutcome.Failed("设备号异常: $shortId")
