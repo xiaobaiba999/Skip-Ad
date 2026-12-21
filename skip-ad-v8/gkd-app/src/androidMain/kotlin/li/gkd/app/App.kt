@@ -354,6 +354,17 @@ class App : Application() {
             // 见 VendorSplashRules.ensureUpstreamGroupGovernance 头注释。
             runCatching { VendorSplashRules.ensureUpstreamGroupGovernance() }
                 .onFailure { LogUtils.e("Upstream group governance ensure failed", it) }
+            // v2.1.51（#3355 根因修复）：朋友圈 v14 升级链从批次 gate 解耦为
+            // 【每启动幂等核验】。#3355 实锤 v2.1.50 的多基准自愈修复在存量
+            // 设备上不可达：v49 首启已置位 merged_v14 批次标记（升级链跳过也置
+            // 位——仅 merge 全拒不置位），v50 首启 mergeVendorSplashRulesOnce
+            // 在 gate 行直接 return，修复版比对逻辑永远不执行，组永远停在
+            // v6/v13 旧规则——「装了修复版还是不跳」的根因。升级链幂等
+            // （Current = 零写操作），每启动跑一次代价 = 一次订阅库读 + 基准
+            // 比对（治理核验同量级）。全部 outcome 落引擎日志；Current 回执
+            // 24h 节流（例行确认一天一条即可诊断，防每启动刷屏）。
+            runCatching { ensureWechatMomentsGroupCurrent() }
+                .onFailure { LogUtils.e("WeChat Moments v14 ensure failed", it) }
         }
         appScope.launchLogged(Dispatchers.IO) {
             while (true) {
@@ -508,67 +519,10 @@ class App : Application() {
                     }
                 }
                 .onFailure { LogUtils.e("WeChat Moments v13 group upgrade failed", it) }
-            // v2.1.50 批次 v14：朋友圈头像判别链升级（#3159/#3343 新版微信
-            // 「广告」文本节点结构性全灭的根治）。与 v13 链关键差异：多基准
-            // 自愈比对（v6/v13 皆可升，enable/desc 掩码——修复 3343 号日志
-            // 实证的「升级记录缺席、组永远停在旧规则」静默搁浅）+ **全部
-            // 结果落引擎日志**（五路可见——下次设备日志直接可判，不再猜）。
-            // 失败只记日志不回滚批次标记（与 v13 同纪律）。
-            runCatching { VendorSplashRules.upgradeWechatMomentsGroupToV14() }
-                .onSuccess { result ->
-                    val (kind, level, message) =
-                        when (result) {
-                            VendorSplashRules.WechatMomentsUpgradeOutcome.Upgraded ->
-                                Triple(
-                                    "wechat_moments_v14_upgraded",
-                                    0,
-                                    "📦 微信朋友圈广告规则已升级至 v14（新版微信适配）：广告卡" +
-                                        "以「赞助主头像」特征精准识别（旧版微信靠「广告」文字/隐藏标记，" +
-                                        "新版微信这两处都没了——本次修复「开了不跳」的根因）；普通动态" +
-                                        "结构性出局不误触，#2302 红线原样——不想跳朋友圈广告可在订阅规则页停用本组",
-                                )
-                            VendorSplashRules.WechatMomentsUpgradeOutcome.GroupsModified ->
-                                Triple(
-                                    "wechat_moments_v14_skipped_modified",
-                                    1,
-                                    "⚠️ 朋友圈 v14 升级已跳过：本地组规则与已知批次原文不一致（疑似被编辑过），已尊重不覆盖。" +
-                                        "如需新版头像判别链：订阅页删除「分段广告-朋友圈广告」组后重启本应用即可重新合入 v14 版",
-                                )
-                            VendorSplashRules.WechatMomentsUpgradeOutcome.GroupsAbsent ->
-                                Triple(
-                                    "wechat_moments_v14_skipped_absent",
-                                    1,
-                                    "⚠️ 朋友圈 v14 升级已跳过：本地订阅没有「分段广告-朋友圈广告」组（曾删除——尊重）。" +
-                                        "如需朋友圈广告跳过：订阅页「恢复默认」或重装应用后即以 v14 版重新合入",
-                                )
-                            VendorSplashRules.WechatMomentsUpgradeOutcome.AppAbsent ->
-                                Triple(
-                                    "wechat_moments_v14_skipped_noapp",
-                                    1,
-                                    "⚠️ 朋友圈 v14 升级已跳过：本地订阅没有微信应用条目（尊重现状，不回加）",
-                                )
-                            VendorSplashRules.WechatMomentsUpgradeOutcome.Conflict ->
-                                Triple(
-                                    "wechat_moments_v14_skipped_conflict",
-                                    1,
-                                    "⚠️ 朋友圈 v14 升级被并发编辑拒绝（下次启动自动重试）",
-                                )
-                            VendorSplashRules.WechatMomentsUpgradeOutcome.InternalError ->
-                                Triple(
-                                    "wechat_moments_v14_skipped_internal",
-                                    2,
-                                    "❌ 朋友圈 v14 升级内部错误（v14 基准常量解析失败——请反馈日志）",
-                                )
-                            VendorSplashRules.WechatMomentsUpgradeOutcome.Current ->
-                                Triple(
-                                    "wechat_moments_v14_current",
-                                    0,
-                                    "ℹ️ 朋友圈广告规则已是 v14 最新版（新装直合/已升级）——无需动作",
-                                )
-                        }
-                    EngineEventLogWriter.log(kind = kind, level = level, message = message)
-                }
-                .onFailure { LogUtils.e("WeChat Moments v14 group upgrade failed", it) }
+            // v2.1.51（#3355 根因修复）：v14 升级链已从本批次 gate 内移出，
+            // 改为每启动幂等核验（ensureWechatMomentsGroupCurrent，见 onCreate
+            // 调用点注释）——v49 置位的 merged_v14 批次标记会让本 gate 在
+            // 存量设备上直接 return，修复版比对逻辑永久不可达（#3355 实锤）。
             // 空结果（订阅库异常态全拒）不落标记——下次启动重试
             if (outcome.rejectedApps.size < VendorSplashRules.APPS_JSON5.size) {
                 prefs.edit().putBoolean(guardKey, true).apply()
@@ -578,6 +532,87 @@ class App : Application() {
         } catch (e: Exception) {
             LogUtils.e("Vendor splash rules merge failed", e)
         }
+    }
+
+    /**
+     * v2.1.51（#3355 根因修复）：朋友圈 v14 组【每启动幂等核验】。
+     *
+     * 根因（#3355 实锤 v2.1.50 修复不可达）：v14 升级链原本在
+     * mergeVendorSplashRulesOnce 的批次 gate 内——守卫 merged_v14 在
+     * v2.1.49 首启即置位（升级链被旧全等比对跳过也置位，只有 merge 全拒
+     * 不置位），此后每次启动 gate 行直接 return，v50 的多基准自愈比对
+     * 永远不执行，存量设备组永远停在 v6/v13 旧规则——「装了修复版还是
+     * 不跳」。
+     *
+     * 本函数将核验从 gate 解耦（与 ensureUpstreamGroupGovernance 同构的
+     * 每启动 ensure 模式）：upgradeWechatMomentsGroupToV14 幂等（Current
+     * = 零写操作），代价 = 一次订阅库读 + 三代基准比对。全部 outcome 落
+     * 引擎日志（七路回执），其中 Current 走 24h 节流（例行确认一天一条
+     * 即可诊断，防每启动刷屏）；非 Current 每次必落（状态变化是关键证据）
+     * 且清零节流时间戳（升级后下一次 Current 确认立即可见）。
+     */
+    private suspend fun ensureWechatMomentsGroupCurrent() {
+        val outcome = VendorSplashRules.upgradeWechatMomentsGroupToV14()
+        val prefs = getSharedPreferences("vendor_rules", Context.MODE_PRIVATE)
+        val throttleKey = "wechat_moments_v14_current_receipt_at"
+        val now = System.currentTimeMillis()
+        val isCurrent = outcome == VendorSplashRules.WechatMomentsUpgradeOutcome.Current
+        if (isCurrent && now - prefs.getLong(throttleKey, 0L) < 24 * 60 * 60 * 1000L) {
+            return // 24h 内已有例行确认回执——不再重复落日志
+        }
+        val (kind, level, message) =
+            when (outcome) {
+                VendorSplashRules.WechatMomentsUpgradeOutcome.Upgraded ->
+                    Triple(
+                        "wechat_moments_v14_upgraded",
+                        0,
+                        "📦 微信朋友圈广告规则已升级至 v14（新版微信适配）：广告卡" +
+                            "以「赞助主头像」特征精准识别（旧版微信靠「广告」文字/隐藏标记，" +
+                            "新版微信这两处都没了——本次修复「开了不跳」的根因）；普通动态" +
+                            "结构性出局不误触，#2302 红线原样——不想跳朋友圈广告可在订阅规则页停用本组",
+                    )
+                VendorSplashRules.WechatMomentsUpgradeOutcome.GroupsModified ->
+                    Triple(
+                        "wechat_moments_v14_skipped_modified",
+                        1,
+                        "⚠️ 朋友圈 v14 升级已跳过：本地组规则与已知批次原文不一致（疑似被编辑过），已尊重不覆盖。" +
+                            "如需新版头像判别链：订阅页删除「分段广告-朋友圈广告」组后重启本应用即可重新合入 v14 版",
+                    )
+                VendorSplashRules.WechatMomentsUpgradeOutcome.GroupsAbsent ->
+                    Triple(
+                        "wechat_moments_v14_skipped_absent",
+                        1,
+                        "⚠️ 朋友圈 v14 升级已跳过：本地订阅没有「分段广告-朋友圈广告」组（曾删除——尊重）。" +
+                            "如需朋友圈广告跳过：订阅页「恢复默认」或重装应用后即以 v14 版重新合入",
+                    )
+                VendorSplashRules.WechatMomentsUpgradeOutcome.AppAbsent ->
+                    Triple(
+                        "wechat_moments_v14_skipped_noapp",
+                        1,
+                        "⚠️ 朋友圈 v14 升级已跳过：本地订阅没有微信应用条目（尊重现状，不回加）",
+                    )
+                VendorSplashRules.WechatMomentsUpgradeOutcome.Conflict ->
+                    Triple(
+                        "wechat_moments_v14_skipped_conflict",
+                        1,
+                        "⚠️ 朋友圈 v14 升级被并发编辑拒绝（下次启动自动重试）",
+                    )
+                VendorSplashRules.WechatMomentsUpgradeOutcome.InternalError ->
+                    Triple(
+                        "wechat_moments_v14_skipped_internal",
+                        2,
+                        "❌ 朋友圈 v14 升级内部错误（v14 基准常量解析失败——请反馈日志）",
+                    )
+                VendorSplashRules.WechatMomentsUpgradeOutcome.Current ->
+                    Triple(
+                        "wechat_moments_v14_current",
+                        0,
+                        "ℹ️ 朋友圈广告规则已是 v14 最新版（新装直合/已升级）——无需动作",
+                    )
+            }
+        EngineEventLogWriter.log(kind = kind, level = level, message = message)
+        // Current 落回执后记节流时间戳；非 Current 清零（下次 Current 确认立即可见）
+        prefs.edit().putLong(throttleKey, if (isCurrent) now else 0L).apply()
     }
 
     /** Reads packaged subscription seed content from APK assets. */

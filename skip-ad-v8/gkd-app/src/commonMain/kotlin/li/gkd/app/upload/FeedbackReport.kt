@@ -43,6 +43,23 @@ object FeedbackReport {
     private const val ROW_MESSAGE_LIMIT = 200
     private const val TOP_APPS = 5
 
+    /** §1.5 回执区行数上限（每启动幂等核验后同 kind 去重，20 行足够覆盖全部回执家族）。 */
+    private const val RECEIPT_ROWS = 20
+
+    /** 不去重的 kind（v14 七路 outcome 是状态机——不同轮次出现都是证据，全保留）。 */
+    private val RECEIPT_NO_DEDUP_KINDS =
+        setOf(
+            "wechat_moments_v14_upgraded",
+            "wechat_moments_v14_skipped_modified",
+            "wechat_moments_v14_skipped_absent",
+            "wechat_moments_v14_skipped_noapp",
+            "wechat_moments_v14_skipped_conflict",
+            "wechat_moments_v14_skipped_internal",
+            "wechat_moments_v14_current",
+            "subscription_removed",
+            "subscription_user_removed",
+        )
+
     /**
      * v8.2.7 报告关键计数（批次历史事务日志的数据源——§5 统计口径的机器
      * 可读压缩形态：四元计数）。触发≠跳过口径与正文一致（§三 铁律）。
@@ -86,6 +103,7 @@ object FeedbackReport {
         val statsHolder = StatsHolder()
         val body = buildString {
             section1Environment(channel)
+            section1bReceipts()
             section2LatestActions()
             section3DetailLog()
             section4Exceptions()
@@ -131,6 +149,45 @@ object FeedbackReport {
             false -> "无障碍服务未运行（规则不会执行）"
             null -> "未知（仅移动端可探测）"
         }
+
+    // ───────── 1.5 升级与治理回执 ─────────
+
+    /**
+     * v2.1.51（#3355 根因修复）：批次升级/治理/订阅状态回执专列。根因：这些
+     * 回执只在启动时写一条，随后被 §3 的滚动窗口（queryLatest 120）挤出——
+     * #3343/#3348/#3355 三份日志里关键证据（升级是否执行/跳过原因）全部缺席，
+     * 诊断只能靠猜。本节用 queryReceipts 按 kind 全表检索（不随窗口丢失），
+     * 设备上到底发生了什么一目了然：朋友圈 v14 升级成功/跳过（含原因）/
+     * 已是最新，每行都是诊断直接证据。
+     */
+    private suspend fun StringBuilder.section1bReceipts() {
+        appendLine("## 1.5 升级与治理回执（按类型检索全表——不随 §3 滚动窗口丢失）")
+        val result =
+            runCatching {
+                val rows = Db.engineEventLogDao.queryReceipts(RECEIPT_ROWS)
+                if (rows.isEmpty()) {
+                    appendLine("（暂无回执：升级链尚未触发/新装直合/订阅库无变化）")
+                    return@runCatching
+                }
+                // 时间正序（最新在下，与 §3 一致）；同 kind 去重展示：升级回执
+                // 保留最新一条（每启动幂等核验下同 kind 可能有多条——只看最新态），
+                // 但 wechat_moments_v14_* 七路 outcome 全部保留（状态变化即证据）。
+                val seenKinds = HashSet<String>()
+                rows.reversed().forEach { row ->
+                    val dedup = row.kind !in RECEIPT_NO_DEDUP_KINDS
+                    if (dedup && !seenKinds.add(row.kind)) return@forEach
+                    val time = timestampFormat.format(Instant.ofEpochMilli(row.ctime))
+                    val level = when (row.level) {
+                        2 -> "❌"
+                        1 -> "⚠️"
+                        else -> "ℹ️"
+                    }
+                    appendLine("- [$time]$level ${row.message.take(ROW_MESSAGE_LIMIT)}")
+                }
+            }
+        result.onFailure { appendLine("（读取失败：${it.message ?: it.javaClass.simpleName}）") }
+        appendLine()
+    }
 
     // ───────── 2. 最新触发记录 ─────────
 
@@ -324,7 +381,7 @@ object FeedbackReport {
 
     private fun StringBuilder.section6Notes() {
         appendLine("## 6. 日志说明")
-        appendLine("- 采集范围: 详细引擎日志表(上限 1200 条,本次取最近 $DETAIL_ROWS 条) + 触发记录表(上限 500 条,本次取 $LATEST_ACTIONS 条) + 崩溃存档(≤20 份,非删除式读取)")
+        appendLine("- 采集范围: 详细引擎日志表(上限 1200 条,本次取最近 $DETAIL_ROWS 条) + 升级治理回执(§1.5 按类型全表检索,v2.1.51 起——启动回执不随滚动窗口丢失) + 触发记录表(上限 500 条,本次取 $LATEST_ACTIONS 条) + 崩溃存档(≤20 份,非删除式读取)")
         appendLine("- 统计口径: 「进程本次启动」计数为本次进程生命周期累计;「窗口」指本次上传所取日志条数范围;能耗口径与 7.15.14 一致(系数估算,非实测)")
         appendLine("- 失败诊断链: 规则未参与评估(停用/不兼容/版本门槛/页面不适用) · 规则未命中(含首个未命中样本) · 动作失败(细分节点不可见/拒绝点击/手势缺失) · 点击后广告疑似仍在(代理信号) · 引擎闸门拦截")
         appendLine("- 跳过结果状态机(v8.1.1): 动作成功后 8s 观察窗内——同规则不再命中或页面切换 → splash_dismissed；无后续证据 → result_unknown；同规则再次命中 → action_no_effect 链。同一 eventId 贯穿动作行与结果行")

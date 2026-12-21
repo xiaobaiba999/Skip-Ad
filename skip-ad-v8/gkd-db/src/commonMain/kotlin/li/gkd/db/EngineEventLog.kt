@@ -53,6 +53,27 @@ data class EngineEventLog(
         )
         suspend fun queryOutcomeByEventId(eventIdPattern: String): EngineEventLog?
 
+        /**
+         * v2.1.51（#3355 实锤）：批次升级/自愈回执查询——FeedbackReport §1.5 专用。
+         * 根因：回执只在启动时写一条，随后被滚动窗口（queryLatest 120）挤出，
+         * 用户日志三次看不到关键证据（#3343/#3348/#3355）。本查询按 kind 前缀
+         * 全表过滤（表上限 1200 行，扫得起），回执永不随窗口丢失。
+         * kind 家族（逐一与代码实测核对，前缀通配防枚举漂移）：
+         * - 升级链：wechat_moments_v13 与 v14 系 / wechat_miniprogram_v9 / douban_v5 至 v7
+         * - 治理：douban_coordinate 与 wechat_moments 与 pdd_back 与 upstream_group 的 _governed
+         * - 订阅状态：subscription_ 前缀全族（local_enabled / removed 系 / update 系 / state / user_removed）
+         * - 诊断自愈：rule_state_self_heal / global_rule_audit
+         */
+        @Query(
+            "SELECT * FROM engine_event_log WHERE kind LIKE 'wechat_moments_v%' " +
+                "OR kind LIKE 'wechat_miniprogram_v%' OR kind LIKE 'douban_v%' " +
+                "OR kind = 'vendor_rules_merged' OR kind LIKE '%_governed' " +
+                "OR kind LIKE 'subscription_%' " +
+                "OR kind IN ('rule_state_self_heal','global_rule_audit') " +
+                "ORDER BY id DESC LIMIT :limit",
+        )
+        suspend fun queryReceipts(limit: Int): List<EngineEventLog>
+
         @Query("SELECT COUNT(*) FROM engine_event_log") fun count(): Flow<Int>
 
         @Query(
