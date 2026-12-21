@@ -3038,6 +3038,23 @@ function doSubsAppSearch() {
   box.dataset.loaded = "1";
   const apps = d.apps || [];
   if (!apps.length) {
+    /* v2.1.52（用户主诉「规则开启后功能没有实现」期望差根治）：订阅里没有
+     * 该应用 = 分类开得再全也不会跳它的广告（GKD 语义：引擎只评估在场规则）
+     * ——空态明说原因，并给「拍屏一键建规则」直达入口（醒图类未覆盖应用
+     * 的唯一出路）。installedApps 由原生回查本机已装目录（appGroupsJson
+     * v2.1.52 扩展）。 */
+    const inst = d.installedApps || [];
+    if (inst.length) {
+      box.innerHTML = '<div class="empty">' +
+        inst.slice(0, 3).map(a => "「" + esc(a.appName) + "」").join("、") + '已安装，但订阅里<b class="hl">没有它的规则</b>——分类开关对它无效（不是坏了）<br>' +
+        '遇到它的广告没跳过？拍一张快照，一步生成专属规则：<div class="empty-cta-row">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-act="snap-create">拍屏建规则</button></div>' +
+        "</div>";
+      box.querySelectorAll("[data-act='snap-create']").forEach(function (btn) {
+        btn.addEventListener("click", function () { openSnapPicker(); });
+      });
+      return;
+    }
     box.innerHTML = '<div class="empty">没有找到相关应用——试试应用名（如「哔哩哔哩」）或包名片段（如「bili」）</div>';
     return;
   }
@@ -3145,11 +3162,12 @@ function saBrowseReset() {
   if (rows) rows.innerHTML = "";
   const more = $("#sa-list-more");
   if (more) more.style.display = "none";
-  /* 规则页在场且当前是浏览视图——就地重拉首页（展开键 saBrowseExpanded
-   * 保留，重拉后该应用自动重新展开填充） */
+  /* 规则页在场且浏览区展开着——就地重拉首页（展开键 saBrowseExpanded
+   * 保留，重拉后该应用自动重新展开填充）。v2.1.52：双 tab 退役，改读
+   * 浏览折叠区的展开态。 */
   const pg = document.getElementById("page-rules");
-  const tab = $("#sa-tab-browse");
-  if (pg && pg.classList.contains("active") && tab && tab.classList.contains("active")) {
+  const browseBody = document.getElementById("sa-browse-body");
+  if (pg && pg.classList.contains("active") && browseBody && !browseBody.hidden) {
     saBrowseLoad();
   }
 }
@@ -3284,41 +3302,28 @@ function saMasterSet(item, enable) {
     renderSubsAppSearch();
   });
 }
-/* 视图切换 + 事件绑定（幂等：dataset.bound 守卫） */
+/* 视图折叠 + 事件绑定（幂等：dataset.bound 守卫）。v2.1.52：双 tab 退役
+ * （用户实锤「内容排版很乱」）——搜索框常驻，「浏览全部应用」折叠钮控制
+ * 浏览区展开/收起，一页一动作。 */
 function bindSubsAppTabs() {
-  const tabSearch = $("#sa-tab-search");
-  const tabBrowse = $("#sa-tab-browse");
-  if (!tabSearch || !tabBrowse || tabSearch.dataset.bound) return;
-  tabSearch.dataset.bound = "1";
-  tabBrowse.dataset.bound = "1";
-  const rows = $("#sa-list-rows");
+  const toggle = document.getElementById("sa-browse-toggle");
+  if (!toggle || toggle.dataset.bound) return;
+  toggle.dataset.bound = "1";
   const more = $("#sa-list-more");
-  tabSearch.addEventListener("click", () => {
-    tabSearch.classList.add("active");
-    tabBrowse.classList.remove("active");
-    tabSearch.setAttribute("aria-selected", "true");
-    tabBrowse.setAttribute("aria-selected", "false");
-    $("#sa-search-row").style.display = "";
-    $("#subs-app-body").style.display = "";
-    $("#sa-browse-body").hidden = true;
-    const note = $("#subs-app-note");
-    if (note) note.textContent = "搜应用名或包名（如：哔哩哔哩 / 微信 / douyin）——精确到单个规则组";
-  });
-  tabBrowse.addEventListener("click", () => {
-    tabBrowse.classList.add("active");
-    tabSearch.classList.remove("active");
-    tabBrowse.setAttribute("aria-selected", "true");
-    tabSearch.setAttribute("aria-selected", "false");
-    $("#sa-search-row").style.display = "none";
-    $("#subs-app-body").style.display = "none";
-    $("#sa-browse-body").hidden = false;
-    const note = $("#subs-app-note");
-    if (note) note.textContent = "逐应用浏览订阅规则——总开关一键关停单应用，点行展开精调";
-    /* v2.1.31（#2466）：进浏览视图同步「只看本机应用」开关回显 */
-    saInstalledOnlySet(saInstalledOnly());
-    saBrowseOffset = 0;
-    saBrowseTotal = -1;
-    saBrowseLoad();
+  toggle.addEventListener("click", () => {
+    const browseBody = document.getElementById("sa-browse-body");
+    if (!browseBody) return;
+    const willOpen = browseBody.hidden;
+    browseBody.hidden = !willOpen;
+    if (willOpen) {
+      toggle.textContent = "收起全部应用 ▴";
+      saInstalledOnlySet(saInstalledOnly());
+      saBrowseOffset = 0;
+      saBrowseTotal = -1;
+      saBrowseLoad();
+    } else {
+      toggle.textContent = "浏览全部应用 ▸";
+    }
   });
   /* v2.1.31（#2466）：本机过滤开关——切换即整段重置重拉（total/分页口径
    * 随过滤变化，不能只改文案）。 */
@@ -3336,6 +3341,7 @@ function bindSubsAppTabs() {
   if (more) {
     more.addEventListener("click", () => saBrowseLoad());
   }
+  const rows = $("#sa-list-rows");
   if (rows) {
     /* 应用级总开关（change 委托） */
     rows.addEventListener("change", ev => {
@@ -3461,7 +3467,7 @@ function renderCustomRules() {
   }
   crData = d;
   if (!d.rules || !d.rules.length) {
-    box.innerHTML = '<div class="empty">还没有自定义规则——点「新增规则（拍屏选按钮）」去广告页拍一张，点一下按钮文字就能建；或「手动填写」</div>';
+    box.innerHTML = '<div class="empty">还没有自定义规则<br>· <b class="hl">订阅没覆盖的广告</b>（如醒图、小拉这类）——点「新增规则（拍屏选按钮）」：广告页按音量下键拍一张，在截图上点 ✕ / 跳过，确认保存即自动跳<br>· 有文字的按钮（允许 / 我知道了）也可「手动填写」</div>';
     return;
   }
   box.innerHTML = d.rules.map(r => {
@@ -4295,7 +4301,7 @@ function openSnapNodes(id) {
         '<img id="snap-shot" src="' + img.img + '" alt="快照截图（广告页面）——点一下要跳过的按钮" draggable="false">' +
         '<span class="snap-shot-mark" id="snap-shot-mark" hidden aria-hidden="true"></span>' +
         "</div>" +
-        '<div class="sub-note" style="margin:4px 0 2px">点按钮<b class="hl">本体</b>（✕ / 跳过 / 关闭都在截图上直接点）；点得偏了会自动找最近的控件</div>' +
+        '<div class="sub-note" style="margin:4px 0 2px">点得偏了会自动找最近的控件——点一个候选，确认保存即可</div>' +
         '<div class="snap-hits" id="snap-hits" hidden></div>';
     } else {
       html += '<div class="empty">' + esc((img && img.error) || "截图读取失败") + "——用下方文字清单选，或重新拍一张</div>";
@@ -4312,19 +4318,19 @@ function openSnapNodes(id) {
       if (recogNodes.length) {
         listHtml += '<div class="snap-sec" style="color:#B45309">✕ 识别到关闭按钮（截图视觉识别 · 无文字自绘钮）</div>' +
           '<div class="snap-nodes">' + recogNodes.map(n =>
-            '<button type="button" class="snap-node ic clk" data-ic="1" data-vid="' + esc(n.vid || "") + '" data-nm="' + esc(n.name || "") + '" data-shape="1">' +
+            '<button type="button" class="snap-node ic clk" data-ic="1" data-vid="' + esc(n.vid || "") + '" data-nm="' + esc(n.name || "") + '" data-w="' + n.w + '" data-h="' + n.h + '" data-clk="1" data-hint="' + esc(n.iconHint || "") + '">' +
             "\u2715 关闭钮" + '<span class="snap-dim">' + n.w + "\u00d7" + n.h + "</span><i>可点</i><i>识别</i></button>").join("") + "</div>";
       }
       if (textNodes.length) {
         listHtml += '<div class="snap-sec">文字/描述</div>' +
           '<div class="snap-nodes">' + textNodes.map(n =>
-            '<button type="button" class="snap-node' + (n.clickable ? " clk" : "") + '" data-t="' + esc(n.text) + '" data-d="' + (n.desc ? "1" : "") + '">' +
+            '<button type="button" class="snap-node' + (n.clickable ? " clk" : "") + '" data-t="' + esc(n.text) + '" data-d="' + (n.desc ? "1" : "") + '" data-w="' + n.w + '" data-h="' + n.h + '">' +
             esc(n.text) + (n.clickable ? "<i>可点</i>" : "") + (n.desc ? "<i>描述</i>" : "") + "</button>").join("") + "</div>";
       }
       if (iconNodes.length) {
         listHtml += '<div class="snap-sec">图标（无文字无描述 · 按控件 id 建规则）</div>' +
           '<div class="snap-nodes">' + iconNodes.map(n =>
-            '<button type="button" class="snap-node ic clk" data-ic="1" data-vid="' + esc(n.vid || "") + '" data-nm="' + esc(n.name || "") + '">' +
+            '<button type="button" class="snap-node ic clk" data-ic="1" data-vid="' + esc(n.vid || "") + '" data-nm="' + esc(n.name || "") + '" data-w="' + n.w + '" data-h="' + n.h + '" data-clk="1">' +
             "\u25a3 " + esc(n.vid || (n.name || "图标")) + '<span class="snap-dim">' + n.w + "\u00d7" + n.h + "</span><i>可点</i><i>图标</i></button>").join("") + "</div>";
       }
       html += '<details class="cr-adv" style="margin-top:10px"><summary>用文字清单选（跳过 / 关闭 / 允许 这类有字的按钮）</summary>' + listHtml + "</details>";
@@ -4354,57 +4360,52 @@ function openSnapNodes(id) {
         netCall("snapshotHitAsync", id, Number(relX.toFixed(4)), Number(relY.toFixed(4))).then(hr => {
           const panel = document.getElementById("snap-hits");
           if (!panel) return;
-          if (!hr || !hr.ok) { panel.innerHTML = '<div class="empty">' + esc((hr && hr.error) || "查询失败") + "——再点一次或用文字清单</div>"; return; }
+          if (!hr || !hr.ok) { panel.innerHTML = '<div class="empty">' + esc((hr && hr.error) || "查询失败") + "——再点一次或展开下方文字清单</div>"; return; }
           const picks = hr.picks || [];
           if (!picks.length) {
-            panel.innerHTML = '<div class="empty">这个位置没有控件——点在<b class="hl">按钮本体</b>上（✕ 或「跳过」字样正中心）；纯图片绘制的按钮点它本体试试（截图视觉识别能认出关闭 ✕ 形钮）；还不行请到「意见反馈」发截图</div>';
+            panel.innerHTML = '<div class="empty">这个位置没有可点的控件<br>· 「摇一摇 / 扭一扭」类互动广告的关闭 ✕ 常在<b class="hl">几秒后才出现</b>——等它出现时再按音量下键拍一张<br>· 点在 ✕ / 跳过 的<b class="hl">正中心</b>再试一次</div>';
             return;
           }
+          /* v2.1.52（用户指令「简化自定义规则操作」）：候选行终点从「选这个
+           * →五要素表单」改为「点行=一键保存」（openCrQuickSave 轻确认卡）。
+           * 最佳候选置顶亮「推荐」：识别到关闭钮 > 可点 > 面积小。 */
           const modeLabel = { text: "文字", desc: "描述", vid: "控件ID", shape: "结构" };
-          const modeHint = {
-            text: "按钮上的字，最稳",
-            desc: "图标按钮的内容描述",
-            vid: "应用内部控件 id，唯一又准",
-            shape: "无文字无 id——按类名+尺寸+位置结构匹配",
-          };
+          let bestIdx = 0, bestScore = -Infinity;
+          picks.forEach((p, i) => {
+            const score = (p.iconHint === "close" ? 1000 : 0) + (p.clickable ? 100 : 0) - (p.w * p.h) / 1e5;
+            if (score > bestScore) { bestScore = score; bestIdx = i; }
+          });
           panel.innerHTML =
-            (hr.kind === "near" ? '<div class="sub-note" style="margin:0 0 6px">点得偏了一点——这些是离你手指最近的控件：</div>' : '<div class="sub-note" style="margin:0 0 6px">按精细程度排好——点「选这个」建规则：</div>') +
+            (hr.kind === "near" ? '<div class="sub-note" style="margin:0 0 6px">点得偏了一点——这些是离你手指最近的控件：</div>' : '<div class="sub-note" style="margin:0 0 6px">点一个按钮——下一步确认保存即可：</div>') +
             picks.map((p, i) => {
               const summary = p.mode === "vid" ? (p.vid || "?") : (p.text || p.desc || (p.name || "?").split(".").pop());
-              return '<div class="snap-hit" data-hi="' + i + '">' +
+              return '<div class="snap-hit' + (i === bestIdx ? " best" : "") + '" data-hi="' + i + '" role="button" tabindex="0">' +
+                (i === bestIdx ? '<span class="snap-hit-best">推荐</span>' : "") +
                 '<span class="snap-hit-mode m-' + p.mode + '">' + (modeLabel[p.mode] || p.mode) + "</span>" +
-                (p.iconHint === "close" ? '<span class="snap-hit-mode m-vid" style="color:#B45309">\u2715 识别到关闭钮</span>' : "") +
+                (p.iconHint === "close" ? '<span class="snap-hit-mode m-vid" style="color:#B45309">✕ 关闭钮</span>' : "") +
                 '<span class="snap-hit-sum">' + esc(String(summary).slice(0, 24)) + '</span>' +
-                '<span class="snap-dim">' + p.w + "\u00d7" + p.h + "</span>" +
+                '<span class="snap-dim">' + p.w + "×" + p.h + "</span>" +
                 (p.clickable ? "<i>可点</i>" : "") +
-                '<button type="button" class="btn btn-primary btn-sm" data-pick="' + i + '">选这个</button>' +
-                '<div class="snap-hit-hint">' + (modeHint[p.mode] || "") + "</div>" +
-                "</div>";
+                '<span class="snap-hit-go">保存规则 ›</span>' +
+              "</div>";
             }).join("");
-          panel.querySelectorAll("[data-pick]").forEach(btn => {
-            btn.addEventListener("click", () => {
-              const p = picks[+btn.getAttribute("data-pick")];
+          panel.querySelectorAll(".snap-hit").forEach(row => {
+            row.addEventListener("click", () => {
+              const p = picks[+row.getAttribute("data-hi")];
               if (!p) return;
               closeSnapPicker();
-              if (p.mode === "text") { openCrDialog(null, { btnText: p.text, appId: appId, snapshotId: id }); return; }
-              if (p.mode === "desc") { openCrDialog(null, { btnText: p.desc, appId: appId, fromDesc: true, snapshotId: id }); return; }
-              if (p.mode === "vid") { openCrDialog(null, { btnText: p.vid, btnVid: p.vid, appId: appId, snapshotId: id }); return; }
-              /* shape（三面全无的结构钮）：表单三档建不出——源码模式预填
-               * 生成的结构选择器（类名+尺寸±24px+可锚 vid 祖先），用户
-               * 核对后直接保存。 */
-              openCrDialog(null, { appId: appId, snapshotId: id });
-              try {
-                const srcBtn = document.querySelector('.cr-mode-btn[data-mode="src"]');
-                if (srcBtn) srcBtn.click();
-                const g = {
-                  name: ((nd && (nd.appLabel || nd.appId)) || appId) + "\u00b7图标钮",
-                  enable: true, actionCd: 2000, actionMaximum: 6, fastQuery: false,
-                  rules: [{ key: 0, name: "点击", action: "click", matches: [p.shapeSelector] }],
-                };
-                const ta = $("#cr-f-json5");
-                if (ta) ta.value = JSON.stringify(g, null, 2);
-                toast("已按这个图标钮的结构生成规则——检查一眼「源码」再保存");
-              } catch (e) {}
+              openCrQuickSave({
+                appId: appId,
+                appLabel: hr.appLabel || (nd && (nd.appLabel || nd.appId)) || appId,
+                snapshotId: id,
+                mode: p.mode,
+                text: p.text, desc: p.desc, vid: p.vid,
+                name: p.name, w: p.w, h: p.h,
+                clickable: p.clickable,
+                shapeSelector: p.shapeSelector,
+                clickWrap: p.clickWrap === true,
+                iconHint: p.iconHint,
+              });
             });
           });
         });
@@ -4412,17 +4413,28 @@ function openSnapNodes(id) {
     }
     /* 文字/图标清单点选（折叠备选——行为与 v2.1.40 原样） */
     const pick = b => {
+      /* v2.1.52（用户实锤「还是识别不到 + 太复杂」）：无 vid 图标不再让用户
+       * 「回截图上点它本体」——清单里直接按结构一键保存（openCrQuickSave
+       * 轻确认，类名+尺寸选择器自动生成）；截图点选链另有 Kotlin 侧
+       * clickWrap/vid 祖先锚定，两条路都到同一个终点。 */
       const isIcon = b.getAttribute("data-ic") === "1";
       const t = b.getAttribute("data-t") || "";
       const fromDesc = b.getAttribute("data-d") === "1";
       const vid = b.getAttribute("data-vid") || "";
+      const nm = b.getAttribute("data-nm") || "";
+      const w = parseInt(b.getAttribute("data-w") || "0", 10) || 0;
+      const h = parseInt(b.getAttribute("data-h") || "0", 10) || 0;
+      const clk = b.getAttribute("data-clk") === "1";
+      const hint = b.getAttribute("data-hint") || "";
+      const appLabel = (nd && (nd.appLabel || nd.appId)) || appId;
       closeSnapPicker();
       if (isIcon) {
-        if (vid) { openCrDialog(null, { btnText: vid, btnVid: vid, appId: appId, snapshotId: id }); }
-        else { toast("这个图标没有控件 id 也没有描述——回截图上点它本体，通常能按结构建规则"); }
+        if (vid) { openCrQuickSave({ appId: appId, appLabel: appLabel, snapshotId: id, mode: "vid", vid: vid, w: w, h: h, iconHint: hint }); return; }
+        openCrQuickSave({ appId: appId, appLabel: appLabel, snapshotId: id, mode: "shape", name: nm, w: w, h: h, clickable: clk, iconHint: hint });
         return;
       }
-      openCrDialog(null, { btnText: t, appId: appId, fromDesc: fromDesc, snapshotId: id });
+      if (fromDesc) { openCrQuickSave({ appId: appId, appLabel: appLabel, snapshotId: id, mode: "desc", desc: t, w: w, h: h }); return; }
+      openCrQuickSave({ appId: appId, appLabel: appLabel, snapshotId: id, mode: "text", text: t, w: w, h: h });
     };
     el.querySelectorAll(".snap-node").forEach(b => { b.addEventListener("click", () => pick(b)); });
     /* 树浏览：首开异步拉取 + 渲染（原 v2.1.40 行为原样） */
@@ -4439,7 +4451,7 @@ function openSnapNodes(id) {
             if (k.more != null) return '<div class="snap-tr more" style="padding-left:' + (depth * 14 + 8) + 'px">… 还有 ' + k.more + " 个子节点（过深，到截图上点选）</div>";
             const label = k.text || k.vid || k.desc || k.nm || "(无名节点)";
             const via = k.text ? "" : (k.vid ? "vid" : (k.desc ? "desc" : ""));
-            return '<div class="snap-tr' + (k.clk ? " clk" : "") + '" role="button" tabindex="0" style="padding-left:' + (depth * 14 + 8) + 'px" data-t="' + esc(k.text || "") + '" data-d="' + (k.desc ? "1" : "") + '" data-vid="' + esc(k.vid || "") + '">' +
+            return '<div class="snap-tr' + (k.clk ? " clk" : "") + '" role="button" tabindex="0" style="padding-left:' + (depth * 14 + 8) + 'px" data-t="' + esc(k.text || "") + '" data-d="' + (k.desc ? "1" : "") + '" data-vid="' + esc(k.vid || "") + '" data-nm="' + esc(k.nm || "") + '" data-w="' + (k.w || 0) + '" data-h="' + (k.h || 0) + '">' +
               '<span class="snap-tr-nm">' + esc(k.nm || "?") + "</span>" +
               (k.hint === "close" ? '<span class="snap-tr-via" style="color:#B45309">\u2715 识别关闭钮</span>' : "") +
               '<span class="snap-tr-lb">' + esc(String(label).slice(0, 18)) + "</span>" +
@@ -4454,17 +4466,156 @@ function openSnapNodes(id) {
               const t = row.getAttribute("data-t") || "";
               const dv = row.getAttribute("data-d") === "1";
               const vd = row.getAttribute("data-vid") || "";
+              const nm = row.getAttribute("data-nm") || "";
+              const tw = parseInt(row.getAttribute("data-w") || "0", 10) || 0;
+              const th = parseInt(row.getAttribute("data-h") || "0", 10) || 0;
               closeSnapPicker();
-              if (t) { openCrDialog(null, { btnText: t, appId: td.appId, snapshotId: id }); return; }
-              if (vd) { openCrDialog(null, { btnText: vd, btnVid: vd, appId: td.appId, snapshotId: id }); return; }
-              if (dv) { openCrDialog(null, { btnText: row.querySelector(".snap-tr-lb") ? row.querySelector(".snap-tr-lb").textContent : "", appId: td.appId, fromDesc: true, snapshotId: id }); return; }
-              toast("这个节点没有文字/控件 id/描述——回截图上点它本体，通常能按结构建规则");
+              /* v2.1.52：树行终点统一一键保存——三无行（用户实锤「识别不到」
+               * 终态）不再死胡同，按结构直接建。 */
+              if (t && !dv) { openCrQuickSave({ appId: td.appId, snapshotId: id, mode: "text", text: t, w: tw, h: th }); return; }
+              if (vd) { openCrQuickSave({ appId: td.appId, snapshotId: id, mode: "vid", vid: vd, w: tw, h: th }); return; }
+              if (dv) { openCrQuickSave({ appId: td.appId, snapshotId: id, mode: "desc", desc: row.querySelector(".snap-tr-lb") ? row.querySelector(".snap-tr-lb").textContent : "", w: tw, h: th }); return; }
+              openCrQuickSave({ appId: td.appId, snapshotId: id, mode: "shape", name: nm, w: tw, h: th, clickable: row.classList.contains("clk") });
             });
           });
         });
       });
     }
   });
+}
+
+/* ══ v2.1.52 一键保存（用户指令「自定义规则操作太复杂——简化到符合使用
+ * 又能实现功能」）══ 快照选点/清单点选的终点从「五要素表单」改为轻确认卡：
+ * 展示「为哪个应用、自动点什么、怎么生效」，[保存并生效] 一步直达；
+ * [改参数] 进完整表单（源码模式预填同款 JSON5）。选择器生成与表单模式
+ * 同源（crSelector）——语义零漂移，只是把「填表」从必经之路变可选路。 */
+function crQuickShapeSelector(name, w, h, clickable) {
+  /* 清单/树入口没有整棵树，无法锚 vid 祖先——生成类名+尺寸±24px+可见闸
+   * （clickWrap/可点祖先锚定由截图点选链的 Kotlin 侧提供，这里尽力而为）；
+   * click 动作对不可点命中节点回退中心手势点击，保底可用。 */
+  var nm = String(name || "View").split(".").pop();
+  var wLo = Math.max(1, (w || 0) - 24), wHi = (w || 0) + 24;
+  var hLo = Math.max(1, (h || 0) - 24), hHi = (h || 0) + 24;
+  var sel = '@[name="' + crSelQuote(nm) + '"][width>=' + wLo + " && width<=" + wHi +
+    "][height>=" + hLo + " && height<=" + hHi + "]" +
+    (clickable ? "[clickable=true]" : "") + "[visibleToUser=true]";
+  return sel;
+}
+function crQuickBuildGroup(opts) {
+  var appName = opts.appLabel || opts.appId || "";
+  var target;
+  if (opts.mode === "text") target = "「" + opts.text + "」";
+  else if (opts.mode === "desc") target = "图标钮（描述「" + opts.desc + "」）";
+  else if (opts.mode === "vid") target = "控件钮（" + opts.vid + "）";
+  else target = "✕ 图标钮" + (opts.iconHint === "close" ? "（已识别为关闭钮）" : "（结构匹配 " + (opts.w || "?") + "×" + (opts.h || "?") + (opts.clickWrap ? "，点它外层按钮" : "") + "）");
+  var selector =
+    opts.mode === "text" ? crSelector(opts.text, false, "text") :
+    opts.mode === "desc" ? crSelector(opts.desc, false, "desc") :
+    opts.mode === "vid" ? crSelector(opts.vid, false, "vid") :
+    (opts.shapeSelector || crQuickShapeSelector(opts.name, opts.w, opts.h, opts.clickable));
+  var g = {
+    name: (appName ? appName + "·" : "") + "自动点" + (opts.mode === "text" ? "「" + opts.text + "」" : "关闭钮"),
+    enable: true,
+    actionCd: 2000,
+    actionMaximum: 6,
+    fastQuery: false,
+    rules: [{ key: 0, name: "点击", action: "click", matches: [selector] }],
+  };
+  return g;
+}
+let crQuickBusy = false;
+function openCrQuickSave(opts) {
+  if (!opts || !opts.mode) return;
+  closeSnapPicker();
+  closeCrDialog();
+  var g = crQuickBuildGroup(opts);
+  var appName = opts.appLabel || opts.appId || "该应用";
+  var targetDesc =
+    opts.mode === "text" ? "文字按钮「" + esc(opts.text) + "」" :
+    opts.mode === "desc" ? "图标按钮（内容描述「" + esc(opts.desc) + "」）" :
+    opts.mode === "vid" ? "图标控件钮（id：" + esc(opts.vid) + "）" :
+    (opts.iconHint === "close" ? "✕ 关闭钮" : "✕ 图标钮") +
+      "（结构匹配 " + esc(String(opts.w || "?")) + "×" + esc(String(opts.h || "?")) +
+      (opts.clickWrap ? "，点它外层按钮" : "") + "）";
+  var wrap = dlgOpen("cr-quick-dialog",
+    '<div class="dlg-card" aria-label="一键保存规则">' +
+      '<div class="dlg-head">' +
+        '<div class="dlg-title">为【' + esc(appName) + '】添加规则</div>' +
+        '<div class="dlg-sub">屏幕出现这个按钮时，卫士自动点掉它</div>' +
+      "</div>" +
+      '<div class="dlg-body">' +
+        '<div class="cr-quick-target">' + (opts.iconHint === "close" ? '<span class="cr-quick-x">\u2715</span>' : "") + "自动点掉：" + targetDesc + "</div>" +
+        '<div class="cr-quick-meta">' +
+          (opts.appId ? "· 只在 " + esc(appName) + "（" + esc(opts.appId) + "）里生效<br>" : "· 未识别应用——保存后在规则里确认包名<br>") +
+          "· 保险丝：两次点击间隔 2 秒 · 单页最多 6 次（防误触失控）<br>" +
+          "· 保存立即生效——广告页出现该按钮即自动点" +
+        "</div>" +
+      "</div>" +
+      '<div class="dlg-foot">' +
+        '<button type="button" class="btn btn-ghost" data-act="cancel">取消</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="adjust">改参数</button>' +
+        '<button type="button" class="btn btn-primary" data-act="save" id="cr-quick-save">保存并生效</button>' +
+      "</div>" +
+    "</div>");
+  var quickSave = function () {
+    if (crQuickBusy) return;
+    crQuickBusy = true;
+    var btn = document.getElementById("cr-quick-save");
+    if (btn) { btn.disabled = true; btn.textContent = "保存中…"; }
+    var payload = { scope: opts.appId ? "app" : "global", appId: opts.appId || "", json5: JSON.stringify(g, null, 2) };
+    netCall("customRuleUpsertAsync", JSON.stringify(payload)).then(function (r) {
+      crQuickBusy = false;
+      if (r && r.ok) {
+        closeCrQuick();
+        toast("已保存并生效：下次广告出现即自动点（列表可停用/删除）");
+        renderCustomRules();
+        var crPage = document.getElementById("page-feat-crules");
+        if (crPage && !crPage.classList.contains("active")) navFeat("page-feat-crules");
+      } else {
+        if (btn) { btn.disabled = false; btn.textContent = "保存并生效"; }
+        toast((r && r.error) || "保存失败，请重试");
+      }
+    }).catch(function () {
+      crQuickBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = "保存并生效"; }
+      toast("网络异常，请重试");
+    });
+  };
+  wrap.addEventListener("click", function (ev) {
+    if (ev.target === wrap) { closeCrQuick(); return; }
+    var act = ev.target.closest && ev.target.closest("[data-act]");
+    if (!act) return;
+    var a = act.getAttribute("data-act");
+    if (a === "close" || a === "cancel") closeCrQuick();
+    if (a === "save") quickSave();
+    if (a === "adjust") {
+      /* 完整表单：源码模式预填同款 JSON5（既有「检查源码再保存」路径，
+       * 供要改保险丝/作用域/前置匹配的用户） */
+      crTestSnapshotId = opts.snapshotId || null;
+      openCrDialog(null, {
+        appId: opts.appId || "",
+        btnText: opts.mode === "text" ? opts.text : (opts.mode === "desc" ? opts.desc : (opts.mode === "vid" ? opts.vid : "")),
+        btnVid: opts.mode === "vid" ? opts.vid : undefined,
+        fromDesc: opts.mode === "desc",
+        snapshotId: opts.snapshotId,
+      });
+      try {
+        var srcBtn = document.querySelector('.cr-mode-btn[data-mode="src"]');
+        if (srcBtn) srcBtn.click();
+        var ta = document.getElementById("cr-f-json5");
+        if (ta) ta.value = JSON.stringify(g, null, 2);
+        toast("已生成规则源码——改完点「保存」");
+      } catch (e) {}
+    }
+  });
+  document.getElementById("cr-quick-save").addEventListener("click", quickSave);
+}
+function closeCrQuick() {
+  var w = document.getElementById("cr-quick-dialog");
+  if (w) {
+    w.remove();
+    if (dlgGuardVV && dlgGuardVV.wrap === w) dlgClose();
+  }
 }
 
 function openSnapPicker() {
@@ -4475,7 +4626,7 @@ function openSnapPicker() {
     '<div class="dlg-card" aria-label="从屏幕快照选按钮">' +
       '<div class="dlg-head">' +
         '<div class="dlg-title">从屏幕快照选按钮</div>' +
-        '<div class="dlg-sub">到广告页按【音量下键】拍一张（开启后音量不会减小）→ 在截图上点一下要跳的按钮（✕ / 跳过 / 关闭 直接点位置）就能建规则；左滑单张删除</div>' +
+        '<div class="dlg-sub">① 到广告页按【音量下键】拍一张（音量不会减小）→ ② 在截图上点要关的按钮 → ③ 确认保存，广告自动跳；左滑删除快照</div>' +
       "</div>" +
       '<div class="dlg-body">' +
         '<div class="snap-cap-row" id="snap-cap-row"></div>' +

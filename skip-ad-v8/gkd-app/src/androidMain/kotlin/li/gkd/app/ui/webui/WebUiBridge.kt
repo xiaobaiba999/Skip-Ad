@@ -1808,6 +1808,8 @@ class WebUiBridge(activity: MainActivity) {
                             if (p.anchorVid != null) sb.append(",\"anchorVid\":").append(WebUiState.jsonStr(p.anchorVid))
                             /* v2.1.51 视觉识别标注（iconHint=close 时点选链展示「关闭钮」徽标） */
                             if (p.iconHint != null) sb.append(",\"iconHint\":").append(WebUiState.jsonStr(p.iconHint))
+                            /* v2.1.52 结构选择器可点祖先锚（true=选择器匹配外层可点容器） */
+                            if (p.clickWrap) sb.append(",\"clickWrap\":true")
                             sb.append(",\"clickable\":").append(p.clickable)
                             sb.append(",\"visible\":").append(p.visibleToUser)
                             sb.append(",\"left\":").append(p.left)

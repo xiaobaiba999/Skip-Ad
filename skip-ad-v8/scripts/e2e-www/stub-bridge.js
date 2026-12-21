@@ -302,6 +302,76 @@
       setTimeout(() => window.__netCb(cbName, { ok: true, appId: "com.demo.adapp", appLabel: "演示广告应用", captureAt: id, nodes }), 0);
     },
     // v2.1.19 单删与一键清空（与列表同源 stubkv_snapshots）
+    // —— v2.1.52 按应用搜索（含「已装但无规则」回查）+ 快照截图/点选 ——
+    // E2E 断言面：__e2e.subsAppSearchQueries（查询记录）/ lastSnapshotHit
+    subsAppGroupsJson: (query) => {
+      window.__e2e.subsAppSearchQueries = window.__e2e.subsAppSearchQueries || [];
+      window.__e2e.subsAppSearchQueries.push(String(query));
+      const q = String(query || "").toLowerCase();
+      if (q.indexOf("xt") >= 0 || String(query).indexOf("醒图") >= 0) {
+        // 醒图：订阅无规则、但本机已装——v2.1.52 空态归因 + 拍屏建规则 CTA
+        return JSON.stringify({
+          ok: true,
+          apps: [],
+          installedApps: [{ appId: "com.xt.retouch", appName: "醒图" }],
+        });
+      }
+      if (q.indexOf("demo") >= 0 || String(query).indexOf("演示") >= 0) {
+        return JSON.stringify({
+          ok: true,
+          apps: [{
+            subsId: 667, subsName: "id667", appId: "com.demo.adapp", appName: "演示广告应用",
+            groups: [
+              { groupKey: 0, name: "开屏广告", desc: "自动点跳过", effective: true, override: null, authorDefault: true, valid: true, categoryName: "开屏广告" },
+              { groupKey: 1, name: "全屏广告-弹窗", desc: "", effective: false, override: null, authorDefault: false, valid: true, categoryName: "全屏广告" },
+            ],
+          }],
+        });
+      }
+      return JSON.stringify({ ok: true, apps: [], installedApps: [] });
+    },
+    subsCategoriesJson: () => {
+      return JSON.stringify({
+        ok: true,
+        subscriptions: [{
+          id: 667, name: "id667 订阅", version: 652, removable: false,
+          categories: [
+            { key: 0, name: "开屏广告", groups: 185, apps: 185, effective: true, override: null, authorDefault: true },
+            { key: 3, name: "全屏广告", groups: 551, apps: 551, effective: false, override: null, authorDefault: false },
+            { key: 8, name: "分段广告", groups: 125, apps: 125, effective: false, override: null, authorDefault: false },
+          ],
+        }],
+      });
+    },
+    snapshotImageAsync: (id, cbName) => {
+      // 1x1 灰 JPEG（快照截图占位——点选坐标由 snapshotHitAsync 应答）
+      const b64 =
+        "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPDIzNP/AABEIAAEAAQMBIgACEQEDEQH/xAAUAAEAAAAAAAAAAAAAAAAAAAAK/8QAFBABAQAAAAAAAAAAAAAAAAAAAAX/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAQAAAAAAAAAAAAAAAAAAAAX/2gAMAwEAAhEDEQA/AKgA/9k=";
+      setTimeout(() => window.__netCb(cbName, { ok: true, img: "data:image/jpeg;base64," + b64, w: 1080, h: 2400 }), 0);
+    },
+    snapshotHitAsync: (id, relX, relY, cbName) => {
+      window.__e2e.lastSnapshotHit = { id: id, relX: relX, relY: relY };
+      const picks = [
+        {
+          mode: "shape", text: null, desc: null, vid: null,
+          name: "android.widget.FrameLayout", clickable: true, visible: true,
+          left: 40, top: 120, right: 88, bottom: 168, w: 48, h: 48,
+          childCount: 1, depth: 4, clickWrap: true,
+          shapeSelector: '@[name="android.widget.FrameLayout"][width>=24 && width<=72][height>=24 && height<=72][clickable=true][visibleToUser=true]',
+          anchorVid: "ad_container", iconHint: "close",
+        },
+        {
+          mode: "text", text: "跳过 3", desc: null, vid: null,
+          name: "android.widget.TextView", clickable: true, visible: true,
+          left: 860, top: 80, right: 980, bottom: 128, w: 120, h: 48,
+          childCount: 0, depth: 5, shapeSelector: null, anchorVid: null, iconHint: null,
+        },
+      ];
+      setTimeout(() => window.__netCb(cbName, {
+        ok: true, kind: "point", appId: "com.demo.adapp", appLabel: "演示广告应用",
+        screenW: 1080, screenH: 2400, picks: picks,
+      }), 0);
+    },
     snapshotDeleteAsync: (id, cbName) => {
       let items = [];
       try { items = JSON.parse(localStorage.getItem("stubkv_snapshots") || "[]"); } catch (e) {}

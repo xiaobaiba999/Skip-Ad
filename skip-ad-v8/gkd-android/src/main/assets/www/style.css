@@ -2821,6 +2821,34 @@ html[data-theme="dark"] .chip-core {
 }
 .snap-hit .btn { margin-left: auto; }
 .snap-hit-hint { flex-basis: 100%; font-size: 11px; color: var(--sub); margin-top: 2px; }
+/* v2.1.52 一键保存流：候选行整行可点（终点=轻确认卡） */
+.snap-hit { cursor: pointer; transition: border-color .15s, background .15s; }
+.snap-hit:active { background: #EAF6EF; }
+.snap-hit.best { border-color: var(--brand); background: #EDF9F2; }
+.snap-hit-best {
+  font-size: 10px; font-weight: 800; color: #fff; background: var(--brand);
+  border-radius: 999px; padding: 1.5px 8px; flex-shrink: 0;
+}
+.snap-hit-go {
+  margin-left: auto; font-size: 12px; font-weight: 800; color: var(--brand);
+  flex-shrink: 0;
+}
+/* v2.1.52 轻确认卡（一键保存）：目标行 + 生效说明 */
+.cr-quick-target {
+  display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 800;
+  color: var(--brand-deep); padding: 10px 12px; border-radius: 12px;
+  background: #F4FBF7; border: 1.5px solid #CFE8DA;
+}
+.cr-quick-x {
+  font-size: 13px; color: #B45309; background: #FDF3E3; border-radius: 8px;
+  padding: 2px 7px; font-weight: 800; flex-shrink: 0;
+}
+.cr-quick-meta {
+  margin-top: 10px; font-size: 12px; line-height: 1.8; color: var(--sub); font-weight: 600;
+}
+/* v2.1.52 搜索空态 CTA 行（已装但无规则 → 拍屏建规则） */
+.empty-cta-row { margin-top: 10px; }
+.empty-cta-row .btn { width: auto; display: inline-block; }
 
 /* v2.1.42 特权服务中转页样式随页下架（四不像整改——行直达原生页）；
    常驻通知页样式保留 */

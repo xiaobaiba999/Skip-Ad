@@ -56,6 +56,11 @@ object SnapshotPickSupport {
          * IconHintAnnotator 智慧树式图标钮识别；点选候选链展示徽标，
          * 用户点到三无自绘钮时直接看到「这是关闭钮」）。 */
         val iconHint: String? = null,
+        /** v2.1.52：目标节点不可点时结构选择器锚到【可点祖先】——true =
+         * 选择器匹配的是它外层的可点容器（点击落在同一位置，语义从
+         * 「点 ImageView」变「点它外层按钮」，命中后才真的有 onClick）。
+         * H5 用此字段提示用户「点的是它外层按钮」。 */
+        val clickWrap: Boolean = false,
     )
 
     data class HitResult(
@@ -155,6 +160,7 @@ object SnapshotPickSupport {
         val mode: String
         var shapeSelector: String? = null
         var anchorVid: String? = null
+        var clickWrap = false
         if (text != null) {
             mode = "text"
         } else if (desc != null) {
@@ -162,21 +168,34 @@ object SnapshotPickSupport {
         } else if (vid != null) {
             mode = "vid"
         } else {
-            // 三面全无（自绘/纯图形钮——用户实锤的「识别不到」终态）：
-            // 结构选择器 = 类名 + 尺寸 ±24px 容差（同尺寸同类名的兄弟
-            // 钮在别的页面误中风险由表单的 matchTime/actionMaximum 闸住），
-            // 最近带 vid 祖先作锚（<< 组合器）——有锚点时跨页面误中面
-            // 收敛到锚容器内。
+            // 三面全无（自绘/纯图形钮——用户实锤的「识别不到」终态）。
+            //
+            // ══ v2.1.52「规则开启后不生效」自定义规则暗病修复 ══
+            // 病灶：旧结构选择器不携带 clickable 约束，且三无钮本体（如
+            // FrameLayout 里的 ImageView 图形本体）通常【不可点】——
+            // 可点的是它外层容器。旧选择器按「点名+尺寸」匹配到的是
+            // 不可点本体 → 引擎命中后 ACTION_CLICK 在不可点节点上必败
+            // → 「规则在、开着、就是不跳」（用户实锤主诉）。
+            // 修复：目标不可点时向上找最近【可点祖先】（≤4 跳、面积
+            // ≤6×本体——再大的是容器不是按钮），结构选择器改锚它并带
+            // [clickable=true]；本体可点则直接带 [clickable=true]。
+            // 找不到可点祖先（纯展示图形）：保留本体选择器不带
+            // clickable（click 动作会回退中心手势点击，保底可用）。
+            val target = clickableTarget(tree, node)
+            val tAttr = target.attr
+            clickWrap = target.id != node.id
+            val name = tAttr.name ?: "View"
+            val wLo = (tAttr.width - 24).coerceAtLeast(1)
+            val wHi = tAttr.width + 24
+            val hLo = (tAttr.height - 24).coerceAtLeast(1)
+            val hHi = tAttr.height + 24
+            anchorVid = nearestVidAncestor(tree, target.pid)
             mode = "shape"
-            val name = attr.name ?: "View"
-            val wLo = (attr.width - 24).coerceAtLeast(1)
-            val wHi = attr.width + 24
-            val hLo = (attr.height - 24).coerceAtLeast(1)
-            val hHi = attr.height + 24
-            anchorVid = nearestVidAncestor(tree, node.pid)
             val base =
                 "@[name=\"$name\"][width>=$wLo && width<=$wHi]" +
-                    "[height>=$hLo && height<=$hHi][visibleToUser=true]"
+                    "[height>=$hLo && height<=$hHi]" +
+                    (if (clickWrap || attr.clickable) "[clickable=true]" else "") +
+                    "[visibleToUser=true]"
             shapeSelector =
                 if (anchorVid != null) {
                     "$base << [vid=\"$anchorVid\"]"
@@ -203,7 +222,30 @@ object SnapshotPickSupport {
             shapeSelector = shapeSelector,
             anchorVid = anchorVid,
             iconHint = node.iconHint,
+            clickWrap = clickWrap,
         )
+    }
+
+    /**
+     * v2.1.52：结构规则的点击目标。本体可点 → 本体；不可点 → 最近【可点
+     * 祖先】（≤4 跳，且面积 ≤ 6× 本体——更大的祖先是大容器：点它中心
+     * 有误点广告本体的风险，宁可不锚）；都没有 → 返回本体（选择器不带
+     * clickable，引擎 click 动作回退中心手势点击保底）。
+     */
+    private fun clickableTarget(tree: SnapshotNodeTree, node: NodeInfo): NodeInfo {
+        if (node.attr.clickable) return node
+        val area = node.attr.width.toLong() * node.attr.height
+        var current = tree.nodes[node.pid]
+        var hops = 0
+        while (current != null && hops < 4) {
+            val a = current.attr
+            if (a.clickable && a.hasArea) {
+                return if (a.width.toLong() * a.height <= area * 6) current else node
+            }
+            current = tree.nodes[current.pid]
+            hops++
+        }
+        return node
     }
 
     /** 最近带 vid 的祖先短名（结构面锚点）。 */

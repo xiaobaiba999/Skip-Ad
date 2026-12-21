@@ -473,37 +473,40 @@
     <!-- 订阅规则分类（v2.1.12 起 + 按应用精确开关 v2.1.14 置顶；v2.1.15
          使用说明折叠迁「订阅规则分类使用说明」子模块（用户指令「根据使用
          说明生成对应说明，重要字体加粗和颜色」），本页只留开关本体） -->
+    <!-- 订阅规则分类（v2.1.52 排版简化重排——用户实锤「订阅规则分类里面的
+         内容排版很乱，简化优化符合用户使用的操作」：①分类开关置顶（本页
+         主角，GKD 同款单列开关布局）；②按应用精确开关去掉「搜索/全部应用」
+         双 tab——搜索框常驻 + 「浏览全部应用」折叠开关一步直达；③长文说明
+         全部收敛到一句话或迁使用说明页（功耗挂钩说明在「订阅规则分类使用
+         说明」保留全量）。历史沿革：v2.1.12 分类开关；v2.1.14 按应用置顶；
+         v2.1.29 双视图；v2.1.31 只看本机应用；v2.1.50 分类分节） -->
     <section class="page feat-sub" id="page-rules">
       <div class="feat-head">
         <button type="button" class="feat-back" data-back aria-label="返回规则">‹ 规则</button>
         <span class="feat-title">订阅规则分类</span>
       </div>
 
-      <!-- 按应用精确开关（v2.1.14 置顶 + 搜索行 flex 容器规则（v2.1.13
-           遗漏 .subs-cat-search-row 样式定义修复）；
-           v2.1.29（#2431 HONOR AAP-AN00「按照类别打开全部软件都会打开，
-           又要一个一个软件去搜索关闭——能不能分出来一个按应用列表」）：
-           双视图——搜索（知道名字）/ 全部应用（分页浏览 + 应用级总开关
-           一键关停单应用全部规则组）） -->
-      <div class="card" id="subs-app-card">
+      <!-- 订阅规则分类（主角置顶——开哪类，卫士就代点哪类） -->
+      <div class="card" id="subs-cat-card">
         <div class="row-between">
           <div>
-            <div class="card-title">按应用精确开关</div>
-            <div class="sub-note" style="margin-top:4px" id="subs-app-note">搜应用名或包名（如：哔哩哔哩 / 微信 / douyin）——精确到单个规则组</div>
+            <div class="card-title">订阅规则分类</div>
+            <div class="sub-note" style="margin-top:4px">开哪个分类，就自动处理哪类广告/弹窗——每类是干什么用的，见「订阅规则分类使用说明」</div>
           </div>
+          <button class="btn btn-ghost btn-sm" id="subs-cat-refresh" type="button">刷新</button>
         </div>
-        <div class="sa-tabs" role="tablist" aria-label="按应用开关视图">
-          <button type="button" class="sa-tab active" id="sa-tab-search" role="tab" aria-selected="true">搜索</button>
-          <button type="button" class="sa-tab" id="sa-tab-browse" role="tab" aria-selected="false">全部应用</button>
-        </div>
+        <div id="subs-cat-body"><div class="empty">加载中…</div></div>
+      </div>
+
+      <!-- 按应用精确开关（单搜索框 + 折叠浏览——不再双 tab） -->
+      <div class="card" id="subs-app-card">
+        <div class="card-title">按应用精确开关</div>
+        <div class="sub-note" style="margin-top:4px" id="subs-app-note">搜应用名或包名（如：哔哩哔哩 / 微信 / douyin）——精确到单个规则组</div>
         <div class="subs-cat-search-row" style="margin-top:8px" id="sa-search-row">
           <input type="search" id="subs-app-search" class="wl-search" placeholder="搜索应用（如：哔哩哔哩 / 微信 / douyin）" aria-label="按应用搜索订阅规则" autocomplete="off">
         </div>
         <div id="subs-app-body"></div>
-        <!-- v2.1.29 全部应用分页浏览（#2431）：应用行 = 名称 + 包名 + 组统计 +
-             应用级总开关；点行展开该应用全部规则组（组级三态开关同搜索视图）。
-             v2.1.31（#2466）「只看本机应用」开关默认开——订阅全量应用几百款
-             寻找困难，本机已装才是引擎实际触达面；关闭开关看全量。 -->
+        <button type="button" class="btn btn-ghost btn-block" id="sa-browse-toggle" style="margin-top:6px">浏览全部应用 ▸</button>
         <div id="sa-browse-body" hidden>
           <div class="row-between" style="margin:2px 0 6px;align-items:center">
             <div class="sub-note" id="sa-browse-count"></div>
@@ -512,22 +515,10 @@
               <span class="slider"></span>
             </label>
           </div>
-          <div class="sub-note" style="margin:0 0 6px">只看本机应用<span id="sa-installed-label"></span>——关掉开关显示全部（含未安装）</div>
+          <div class="sub-note" style="margin:0 0 6px">只看本机应用<span id="sa-installed-label"></span></div>
           <div id="sa-list-rows"></div>
           <button type="button" class="btn btn-ghost btn-block" id="sa-list-more" style="display:none">加载更多应用</button>
         </div>
-      </div>
-
-      <!-- 订阅规则分类（v2.1.13 分组容器 + 两行制；功耗挂钩描述 v2.1.14） -->
-      <div class="card" id="subs-cat-card">
-        <div class="row-between">
-          <div>
-            <div class="card-title">订阅规则分类</div>
-            <div class="sub-note" style="margin-top:4px"><b class="hl">功耗与开启的订阅挂钩</b>：开的分类越多、代点越频繁、耗电越多——按需开启；<b class="hl">每个分类是干什么的</b>见「订阅规则分类使用说明」</div>
-          </div>
-          <button class="btn btn-ghost btn-sm" id="subs-cat-refresh" type="button">刷新</button>
-        </div>
-        <div id="subs-cat-body"><div class="empty">加载中…</div></div>
       </div>
     </section>
 

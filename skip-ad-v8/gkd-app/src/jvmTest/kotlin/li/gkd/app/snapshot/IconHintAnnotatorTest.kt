@@ -194,4 +194,66 @@ class IconHintAnnotatorTest {
         // 错位（不传 offset）则 X 不在区域 → 不命中
         assertTrue(IconHintAnnotator.annotate(nodes2, plane).isEmpty(), "未修正 offset 时不应命中别处图形")
     }
+
+    // ══ v2.1.52 圆片衬底二段识别 + 锥度闸 ══
+
+    /** 四角星形贴纸（射线沿两对角线、根部宽 [rootW]、线性锥形收窄）。 */
+    private fun drawStar(
+        cx: Int,
+        cy: Int,
+        half: Double,
+        rootW: Double,
+        dark: Int,
+    ): (Int, Int) -> Int = { x, y ->
+        val dx = (x - cx).toDouble()
+        val dy = (y - cy).toDouble()
+        // 沿主对角线方向的轴向距离 dm / 副对角线方向 da；垂距 pm / pa
+        val dm = (dx + dy) / 1.4142
+        val da = (dx - dy) / 1.4142
+        val pm = kotlin.math.abs(dx - dy) / 1.4142
+        val pa = kotlin.math.abs(dx + dy) / 1.4142
+        val onMain = kotlin.math.abs(dm) <= half && pm <= rootW * (1 - kotlin.math.abs(dm) / half) / 2
+        val onAnti = kotlin.math.abs(da) <= half && pa <= rootW * (1 - kotlin.math.abs(da) / half) / 2
+        if (onMain || onAnti) dark else 255
+    }
+
+    @Test
+    fun `disc mounted close glyph on noisy photo background is recognized`() {
+        // 醒图类互动广告实锤形态：圆片衬底（白圆）+ 灰 ✕，衬底外围是照片
+        // 噪声（环带中值背景被拉偏 → 一段必拒；二段主色衬底应命中）。
+        val xFn = drawX(cx = 525, cy = 225, half = 17, lineW = 2.6, dark = 40)
+        val plane = planeOf { x, y ->
+            val inDisc = kotlin.math.hypot((x - 525).toDouble(), (y - 225).toDouble()) <= 23.0
+            when {
+                !inDisc -> 80 + ((x * 13 + y * 7) % 60) // 照片噪声 80~140
+                xFn(x, y) == 40 -> 40 // ✕ 笔画
+                else -> 235 // 圆片衬底
+            }
+        }
+        assertTrue(
+            IconHintAnnotator.isCloseGlyph(plane, 1000, 400, 1100, 500),
+            "圆片衬底 ✕（照片噪声环绕）应经二段主色背景识别为 close",
+        )
+    }
+
+    @Test
+    fun `four pointed star sticker is rejected by taper gate`() {
+        // 醒图广告装饰星实锤形态：四角星射线双对角线浓 + 中心占比与 ✕ 同
+        // 区间（占比类指标无法区分）——锥度闸（笔画等宽 vs 射线锥形）拒。
+        val plane = planeOf(drawStar(cx = 525, cy = 225, half = 22.0, rootW = 16.0, dark = 40))
+        assertFalse(
+            IconHintAnnotator.isCloseGlyph(plane, 1000, 400, 1100, 500),
+            "四角星贴纸不得被误标为关闭钮（误标 = 用户一键建错规则点到广告）",
+        )
+    }
+
+    @Test
+    fun `bold close glyph keeps recognized after taper gate`() {
+        // 粗体 ✕（笔画宽 ≈ 16% 尺寸，游戏/电商广告常见粗关）不被锥度闸误杀
+        val plane = planeOf(drawX(cx = 525, cy = 225, half = 22, lineW = 4.2, dark = 40))
+        assertTrue(
+            IconHintAnnotator.isCloseGlyph(plane, 1000, 400, 1100, 500),
+            "粗体 ✕（等宽笔画）应保持识别——锥度闸只拒锥形射线",
+        )
+    }
 }

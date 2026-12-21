@@ -973,7 +973,10 @@ class AndroidMatchHost(private val service: AndroidAutomationSession) {
                 do {
                     requestRoot(MatchNodeReadReason.ForegroundConfirmation)
                     if (!AndroidForegroundState.foregroundPending) break
-                    delay(policy.foregroundRetryMillis)
+                    // v2.1.52：确认轮询改用独立节拍 foregroundConfirmRetryMillis
+                    //（100→50ms，开屏提速——见 MatchTimingPolicy 字段注释）；
+                    // foregroundRetryMillis 保留 ForegroundTracker 语义不动。
+                    delay(policy.foregroundConfirmRetryMillis)
                 } while (
                     AndroidForegroundState.foregroundPending &&
                         effective &&

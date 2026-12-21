@@ -12,6 +12,14 @@ data class MatchTimingPolicy(
     val followUpWindowMillis: Long = 3000,
     val pageSettleMillis: Long = 5000,
     val serviceHandoffMillis: Long = 1000,
+    // v2.1.52（用户指令「跳转速度慢，进行跳转提速」）：前台确认重试节拍。
+    // confirmForeground 的 root 就绪轮询（AndroidMatchHost）此前借用
+    // foregroundRetryMillis=100ms——该值在 ForegroundTracker 还有第二语义
+    //（重复节点事件判定窗），动它会牵连确认时序；新开独立字段 100→50ms：
+    // 冷启动开屏页（root 未就绪 / pending 确认窗口）首次扫描的重试间隔减半，
+    // 待确认路径的出载延迟平均 -25ms（非 pending 路径零变化——事件驱动直达）。
+    // 开屏快路径（已确认 + root 就绪）本就不走该循环，红线不受影响。
+    val foregroundConfirmRetryMillis: Long = 50,
     // v2.1.19 功耗治理（用户指令「功耗压一压」）：已稳态页面（pageAge>
     // pageSettleMillis 且距上次动作 > followUpWindowMillis——即纯浏览/信息流
     // 滚动场景）的内容事件扫描频率地板。5h 日志实证：#2250 OPPO 34454 事件
@@ -56,6 +64,7 @@ data class MatchTimingPolicy(
         require(followUpWindowMillis in 0..60000)
         require(pageSettleMillis in 0..60000)
         require(serviceHandoffMillis in 0..10000)
+        require(foregroundConfirmRetryMillis in 1..5000)
         require(settledContentFloorMillis in 0..5000)
         require(settledFollowUpMillis in 0..60000)
         require(splashFastWindowMillis in 0..60000)

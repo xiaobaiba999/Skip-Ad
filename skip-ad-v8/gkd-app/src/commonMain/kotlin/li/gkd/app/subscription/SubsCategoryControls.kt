@@ -46,6 +46,9 @@ object SubsCategoryControls {
     /** 应用搜索结果上限（667 级订阅 2000+ 应用——搜索命中也需封顶防撑爆）。 */
     private const val MAX_SEARCH_APPS = 8
 
+    /** v2.1.52 无订阅命中时回查已装应用的上限（只用于「已装但无规则」提示）。 */
+    private const val MAX_INSTALLED_MATCHES = 4
+
     /* v2.1.29（#2431 按应用列表浏览 + 应用级总开关）：分页浏览页大小——
      * 667 级订阅 2000+ 应用整表下发会撑爆 H5 列表与 JSON 体，走
      * offset/limit 分页（每页 30 应用 + hasMore 续拉），与搜索的
@@ -294,6 +297,29 @@ object SubsCategoryControls {
                             ",\"groups\":[$groups]}"
                     if (results.size >= MAX_SEARCH_APPS) break@outer
                 }
+            }
+            if (results.isEmpty()) {
+                // v2.1.52（用户主诉「规则开了但功能没实现」期望差根治）：搜索
+                // 无订阅命中时回查【本机已装应用】，H5 据此明说「该应用没有
+                // 订阅规则——卫士不会跳它的广告」并给拍屏建规则直达入口，
+                // 而不是笼统的「没有找到相关应用」（用户无从知道该拍快照）。
+                val installedMatches =
+                    try {
+                        li.gkd.app.app.AppInfoRepository.snapshot?.apps?.values
+                            ?.filter { app ->
+                                app.id.contains(q, ignoreCase = true) ||
+                                    app.name.contains(q, ignoreCase = true)
+                            }?.take(MAX_INSTALLED_MATCHES)
+                            ?: emptyList()
+                    } catch (_: Throwable) {
+                        emptyList()
+                    }
+                val installedJson =
+                    installedMatches.joinToString(",") { app ->
+                        "{\"appId\":" + jsonStr(app.id) +
+                            ",\"appName\":" + jsonStr(app.name) + "}"
+                    }
+                return@withContext "{\"ok\":true,\"apps\":[],\"installedApps\":[$installedJson]}"
             }
             "{\"ok\":true,\"apps\":[${results.joinToString(",")}]}"
         }

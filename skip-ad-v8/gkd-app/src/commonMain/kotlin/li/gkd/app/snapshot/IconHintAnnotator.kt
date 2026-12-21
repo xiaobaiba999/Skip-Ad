@@ -49,7 +49,10 @@ object IconHintAnnotator {
     /** 主/副对角线前景占比阈值（X 定义性特征：两线都要浓）。 */
     private const val DIAGONAL_FG_RATIO = 0.58
 
-    /** 中心区前景占比上限（超过 = 实心方块/图片，不是细线 X）。 */
+    /** 中心区前景占比上限（超过 = 实心方块/图片/过密图形，不是 X）。
+     * 醒图广告实图扫描实证：星形/花瓣贴纸中心 fg 达 0.50~0.61，与粗体 ✕
+     * （笔画宽 16% 时 ≈ 0.58）在同区间——中心占比无法区分两者，区分交给
+     * 【锥度闸】（X 笔画等宽、星形射线从中心向两端变细，见 taperUniform）。 */
     private const val CENTER_FG_MAX = 0.62
 
     /** 中心区前景占比下限（低于 = 区域内几乎无图形——空白/纯背景）。 */
@@ -57,6 +60,23 @@ object IconHintAnnotator {
 
     /** 背景估计环带宽（区域边长的比例）——避开中央图形取边界底色。 */
     private const val BG_BAND_RATIO = 0.14
+
+    // ══ v2.1.52 圆片衬底二段识别（用户实锤「这个还是识别不到」）══
+    // 一段环带背景只适配「钮自带静边」形态（✕ 直接画在纯色底上）；
+    // 大量广告关闭钮是「圆片衬底」——白圆片+灰✕ / 半透明黑圆+白✕——
+    // 圆片外围就是广告图片本体，环带落在照片上 → 中值背景被照片噪声
+    // 拉偏 → 对角线前景占比骤降误拒（用户截图实锤链：一段识别零命中）。
+    // 二段 = 直方图主色作衬底色再判一次：主色占比 ≥ [DISC_MIN_DOMINANCE]
+    // 才入场（衬底主导，照片噪声进不来）；✕ 笔画与衬底反差构成前景，
+    // 中心前景占比天然落在细线区间——门与一段同严（对角线双 ≥0.58 +
+    // 中心 [0.10, 0.62]），不放松任何阈值。
+
+    /** 二段门：主色（圆片衬底色）占区域像素比 ≥ 此值才入场。 */
+    private const val DISC_MIN_DOMINANCE = 0.55
+
+    /** 锥度闸：1/4 与 3/4 段点垂直游程 / 中心交叉游程 ≥ 此值才过（X 等宽
+     * 笔画 ≈1.0；四角星射线锥形收窄 ≈0.2~0.45 → 拒）。 */
+    private const val TAPER_MIN_UNIFORM = 0.5
 
     /**
      * 灰度平面：截图降采样灰度（android 侧一次构建；scale = width/screenW）。
@@ -157,7 +177,8 @@ object IconHintAnnotator {
                 grid[gy * size + gx] = plane.data[y * plane.width + x]
             }
         }
-        // 背景估计：边界环带（上/下各一行、左/右各一列的环带中值）
+        // 背景候选：①边界环带中值（钮自带静边形态）；②直方图主色（v2.1.52
+        // 圆片衬底形态——主色占比达 [DISC_MIN_DOMINANCE] 才入场）
         val band = max(1, (size * BG_BAND_RATIO).toInt())
         val ring = ArrayList<Int>(size * 4)
         for (g in 0 until size) {
@@ -167,8 +188,27 @@ object IconHintAnnotator {
             ring.add(grid[g * size + (size - 1 - band)]) // 右环带
         }
         ring.sort()
-        val bg = ring[ring.size / 2]
-        // 前景掩码函数
+        val bgRing = ring[ring.size / 2]
+        // 直方图主色（256 桶——灰度平面全值域；同色聚拢的衬底必然是峰）
+        val hist = IntArray(256)
+        for (v in grid) hist[v.coerceIn(0, 255)]++
+        var peakIdx = 0
+        for (i in 1 until 256) {
+            if (hist[i] > hist[peakIdx]) peakIdx = i
+        }
+        val peakRatio = hist[peakIdx].toDouble() / grid.size
+        val bgDisc =
+            if (peakRatio >= DISC_MIN_DOMINANCE) peakIdx else null
+        // 任一背景候选过 X 判定即命中（互斥形态，双严门不变）
+        if (xSignaturePass(grid, size, bgRing)) return true
+        if (bgDisc != null && bgDisc != bgRing && xSignaturePass(grid, size, bgDisc)) return true
+        return false
+    }
+
+    /** 指定背景亮度下的 X 判定（对角线双 ≥ [DIAGONAL_FG_RATIO] + 中心区
+     * 前景占比 ∈ [CENTER_FG_MIN, CENTER_FG_MAX]——v2.1.52 抽函数复用，
+     * 阈值零变化）。 */
+    private fun xSignaturePass(grid: IntArray, size: Int, bg: Int): Boolean {
         fun isFg(lum: Int): Boolean = abs(lum - bg) >= FG_CONTRAST
         // 双对角线前景占比（中心 72% 线段，各采 size*2 点）
         val seg = 0.72
@@ -197,6 +237,12 @@ object IconHintAnnotator {
         val r1 = d1.toDouble() / (samples * 2)
         val r2 = d2.toDouble() / (samples * 2)
         if (r1 < DIAGONAL_FG_RATIO || r2 < DIAGONAL_FG_RATIO) return false
+        // v2.1.52 锥度闸：X 笔画全程等宽，四角星射线从中心向角端锥形收窄
+        //（醒图广告实图扫描实证：星形贴纸对角线双占比与中心占比均落在 ✕
+        // 同区间，占比类指标无法区分——几何上稳定差异是笔画宽度随位置的
+        // 变化率）。沿主对角线取笔画延伸范围，近端 10% 与 40% 处的垂直游程
+        // 比：< 0.5 = 锥形（星形/花瓣）拒。
+        if (!taperUniform(grid, size, ::isFg)) return false
         // 中心区前景占比上下限
         val core = (size * 0.14).toInt().coerceAtLeast(1)
         var fg = 0
@@ -210,6 +256,73 @@ object IconHintAnnotator {
         if (total == 0) return false
         val fgRatio = fg.toDouble() / total
         return fgRatio in CENTER_FG_MIN..CENTER_FG_MAX
+    }
+
+    /**
+     * 锥度闸（v2.1.52 星形贴纸拒识）。
+     *
+     * 主对角线上前景笔画的【延伸范围】= 首尾 fg 位置（t1..t2，栅格步进）。
+     * 在范围 10% 与 40% 处分别测垂直于主对角线的连续前景游程（笔画宽）：
+     * · ✕（等宽笔画，含圆头/衬线变体与圆片衬底内缩形态）：两处游程都 ≈
+     *   笔宽 → 比值 ≈ 1.0 ≥ [TAPER_MIN_UNIFORM]；
+     * · 四角星（锥形射线）：近角端游程 ≈ 0.2~0.45 × 根部宽 → 比值 < 0.5 拒。
+     * 采样避开 t=0.5（中心交叉——垂直扫描线会沿另一笔画延伸把游程撑爆）。
+     * 精度：栅格步进取整误差 ±1px，等宽笔画比值≥0.5 有足量余量。
+     */
+    private fun taperUniform(
+        grid: IntArray,
+        size: Int,
+        isFg: (Int) -> Boolean,
+    ): Boolean {
+        fun fg(x: Int, y: Int): Boolean = x in 0 until size && y in 0 until size && isFg(grid[y * size + x])
+        fun at(t: Int): Boolean = fg(t, t)
+
+        // 延伸范围只在【中间 50%】找：排除边缘照片角（圆片衬底形态下对
+        // 衬底色是前景，污染范围首尾——t1 落噪声像素把近端采样点带离笔画）；
+        // 对角线双占比门（≥0.58 × 中心 72% 段）已保证笔画必然跨入中段，
+        // 收窄搜索区不会丢笔画。采样点相对【找到的】范围取位，不受收窄影响。
+        val lo = size / 4
+        val hi = size - 1 - size / 4
+        var t1 = -1
+        var t2 = -1
+        for (t in lo..hi) {
+            if (at(t)) {
+                if (t1 < 0) t1 = t
+                t2 = t
+            }
+        }
+        if (t1 < 0 || t2 - t1 < size * 35 / 100) return false // 无笔画/延伸过短
+        val extent = t2 - t1
+        val nearT = t1 + (extent * 0.10).toInt().coerceAtLeast(1)
+        val midT = t1 + (extent * 0.40).toInt().coerceAtLeast(1)
+        if (nearT == midT) return true // 栅格太小（12~20px）无法判锥度——放行交给其余闸
+        val near = perpendicularRun(grid, size, ::fg, nearT)
+        val mid = perpendicularRun(grid, size, ::fg, midT)
+        if (near <= 0 || mid <= 0) return false
+        return near.toDouble() / mid >= TAPER_MIN_UNIFORM
+    }
+
+    /** 主对角线栅格点 (t,t) 处、沿副对角线方向 (±1,∓1) 的连续前景游程。 */
+    private fun perpendicularRun(
+        grid: IntArray,
+        size: Int,
+        fg: (Int, Int) -> Boolean,
+        t: Int,
+    ): Int {
+        if (!fg(t, t)) return 0
+        val maxOff = (size * 0.2).toInt().coerceAtLeast(2)
+        var run = 1
+        var off = 1
+        while (off <= maxOff && fg(t + off, t - off)) {
+            run++
+            off++
+        }
+        off = 1
+        while (off <= maxOff && fg(t - off, t + off)) {
+            run++
+            off++
+        }
+        return run
     }
 
     /** 应用标注：nodes 列表 → 带 iconHint 的新列表（无标注节点原样保留）。 */

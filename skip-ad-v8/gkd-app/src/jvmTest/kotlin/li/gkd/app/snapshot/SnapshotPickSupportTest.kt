@@ -2,6 +2,7 @@ package li.gkd.app.snapshot
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -248,5 +249,87 @@ class SnapshotPickSupportTest {
         val shape = result.picks.first { it.mode == "shape" }
         assertNull(shape.anchorVid)
         assertTrue(shape.shapeSelector!!.endsWith("[visibleToUser=true]"), shape.shapeSelector)
+    }
+
+    // ══ v2.1.52「规则开启后不生效」暗病：三无钮本体不可点 → 锚外层可点按钮 ══
+
+    @Test
+    fun nonClickableIconShapeAnchorsToClickableAncestor() {
+        // 醒图/小拉式自绘 ✕ 的真实结构：✕ 图形本体是不可点的 ImageView，
+        // onClick 挂在它的 FrameLayout 容器上。旧选择器匹配 ImageView 本体
+        // → ACTION_CLICK 必败 → 「规则开着就是不跳」；v2.1.52 锚到外层容器
+        // 并带 [clickable=true]。
+        val nodes =
+            listOf(
+                node(1, -1, attr(name = "android.widget.FrameLayout")),
+                node(
+                    2, 1,
+                    attr(
+                        name = "android.widget.FrameLayout", clickable = true,
+                        left = 96, top = 96, right = 144, bottom = 144,
+                    ),
+                ),
+                node(
+                    3, 2,
+                    attr(
+                        name = "android.widget.ImageView", clickable = false,
+                        left = 100, top = 100, right = 140, bottom = 140,
+                    ),
+                ),
+            )
+        val result = SnapshotPickSupport.hitPicks(snap(nodes), 0.11, 0.05)
+        val shape = result.picks.first { it.mode == "shape" }
+        assertTrue(shape.clickWrap, "✕ 本体不可点 → clickWrap=true（H5 提示「点的是它外层按钮」）")
+        val sel = shape.shapeSelector!!
+        assertTrue(sel.contains("[name=\"android.widget.FrameLayout\"]"), sel)
+        assertTrue(sel.contains("[clickable=true]"), sel)
+        assertTrue(
+            sel.contains("width>=24 && width<=72"),
+            "尺寸闸应取外层容器（48px ±24）而非本体（40px）：" + sel,
+        )
+    }
+
+    @Test
+    fun nonClickableIconWithoutClickableAncestorKeepsNodeShape() {
+        // 纯展示图形（无任何可点祖先）：保留本体选择器、不带 clickable——
+        // 引擎 click 动作回退中心手势点击保底（旧行为兼容）。
+        val nodes =
+            listOf(
+                node(1, -1, attr(name = "android.widget.FrameLayout")),
+                node(
+                    2, 1,
+                    attr(
+                        name = "android.widget.ImageView", clickable = false,
+                        left = 100, top = 100, right = 140, bottom = 140,
+                    ),
+                ),
+            )
+        val result = SnapshotPickSupport.hitPicks(snap(nodes), 0.11, 0.05)
+        val shape = result.picks.first { it.mode == "shape" }
+        assertFalse(shape.clickWrap)
+        val sel = shape.shapeSelector!!
+        assertTrue(sel.contains("[name=\"android.widget.ImageView\"]"), sel)
+        assertFalse(sel.contains("clickable"), "无可点祖先时不加 clickable 约束：" + sel)
+    }
+
+    @Test
+    fun clickableNodeShapeCarriesClickableFlag() {
+        // 本体可点的三无钮：选择器直接带 [clickable=true]（v2.1.52 新增——
+        // 防同页同尺寸同名不可点兄弟节点抢先匹配）
+        val nodes =
+            listOf(
+                node(1, -1, attr(name = "android.widget.FrameLayout")),
+                node(
+                    2, 1,
+                    attr(
+                        name = "android.widget.ImageView", clickable = true,
+                        left = 100, top = 100, right = 140, bottom = 140,
+                    ),
+                ),
+            )
+        val result = SnapshotPickSupport.hitPicks(snap(nodes), 0.11, 0.05)
+        val shape = result.picks.first { it.mode == "shape" }
+        assertFalse(shape.clickWrap)
+        assertTrue(shape.shapeSelector!!.contains("[clickable=true]"), shape.shapeSelector!!)
     }
 }
