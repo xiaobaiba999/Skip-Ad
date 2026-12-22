@@ -1,81 +1,190 @@
-<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"abc0b8da","model":"Redmi 23117RK66C","android":"16","sdk":36,"ver":"2.1.20","code":91500,"ch":"72小时自动","at":"2026-12-19T07:18:56Z"} -->
+<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"abc0b8da","model":"Redmi 23117RK66C","android":"16","sdk":36,"ver":"2.1.47","code":97900,"ch":"72小时自动","at":"2026-12-22T08:54:36Z"} -->
 
-## 0. 批次历史（本设备上传事务日志，最近 1 次）
+## 0. 批次历史（本设备上传事务日志，最近 2 次）
 | 时间 | 版本 | 动作 | 确认消失 | 未命中 | 失败 |
 |---|---|---|---|---|---|
+| 2026-12-22 16:54 | v2.1.47 | 0 | 1 | 0 | 0 |
 | 2026-12-19 15:18 | v2.1.20 | 0 | 0 | 5 | 0 |
 
 ## 1. 基本环境
-- 应用: 开屏卫士 v2.1.20 (91500) · 通道 gkd
+- 应用: 开屏卫士 v2.1.47 (97900) · 通道 gkd
 - 设备: Redmi 23117RK66C (manet), Android 16 (SDK 36)
 - 上传设备号: abc0b8da（安装内稳定随机标识，用于日志归并关联，非硬件标识）
 - 引擎状态: 无障碍服务运行中
 - 上传时前台应用: 
-- 进程本次启动: 无障碍事件 3712 · 规则扫描 137 · 拦截总数(累计) 0
+- 进程本次启动: 无障碍事件 22293 · 规则扫描 3254 · 拦截总数(累计) 156
 - 上传通道: 72小时自动
-- 能耗估算: 914 µWh（事件 3712×0.22 + 扫描 137×0.72，系数估算非实测）
+- 能耗估算: 7246 µWh（事件 22293×0.22 + 扫描 3254×0.72，系数估算非实测）
 
 ## 2. 最新触发记录（最多 30 条）
-（暂无触发记录：引擎尚未成功执行任何规则——结合第 3 节匹配未命中汇总可定位原因）
+- [12-21 14:45:38] 红果免费短剧(com.phoenix.read) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
+- [12-21 14:45:28] 红果免费短剧(com.phoenix.read) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
+- [12-21 14:43:37] 红果免费短剧(com.phoenix.read) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
+- [12-21 14:40:21] 红果免费短剧(com.phoenix.read) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
+- [12-20 16:18:32] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[功能类-查看潜在敏感内容的个人页面] · 规则0 · 结果未记录(旧版数据)
+- [12-20 16:18:31] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[功能类-查看潜在敏感内容的个人页面] · 规则0 · 结果未记录(旧版数据)
+- [12-20 16:18:30] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[功能类-查看潜在敏感内容的个人页面] · 规则0 · 结果未记录(旧版数据)
+- [12-20 14:46:45] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[分段广告-主页信息流推广帖子] · 规则0 · 结果未记录(旧版数据)
+- [12-20 14:35:46] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[评价提示-评论区氛围评价卡片] · 规则1 · 结果未记录(旧版数据)
+- [12-20 14:35:45] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[评价提示-评论区氛围评价卡片] · 规则0 · 结果未记录(旧版数据)
+- [12-20 14:15:42] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[功能类-查看潜在敏感内容的个人页面] · 规则0 · 结果未记录(旧版数据)
+- [12-20 14:04:27] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[评价提示-评论区氛围评价卡片] · 规则2 · 结果未记录(旧版数据)
+- [12-20 14:04:27] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[评价提示-评论区氛围评价卡片] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:53:43] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[评价提示-评论区氛围评价卡片] · 规则1 · 结果未记录(旧版数据)
+- [12-20 13:53:42] 抖音极速版(com.ss.android.ugc.aweme.lite) · 订阅#667 · 组[评价提示-评论区氛围评价卡片] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:52:31] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:52:28] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:52:09] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:51:47] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:51:45] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:51:40] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:51:38] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:51:37] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:51:34] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:51:02] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:50:47] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:50:40] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:50:16] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:49:56] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
+- [12-20 13:48:22] 快手极速版(com.kuaishou.nebula) · 订阅#667 · 组[功能类-自动[显示更多帖子]] · 规则0 · 结果未记录(旧版数据)
 
 ## 3. 详细执行记录（引擎日志最近 120 条，时间正序；表内保留最近 1200 条）
-- [12-17 18:42:47]ℹ️ 🧩 内嵌订阅已启用：id667的GKD订阅🚀（id=667 · 1014 款应用）
-- [12-17 18:42:47]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-17 18:42:47]ℹ️ 📦 厂商预装应用补充规则已合入本地订阅（批次 v6）：新增 9 款：com.hihonor.cloudmusic、com.hihonor.youku.video、com.hihonor.health、cn.longniu.pages、com.chuange.youjia、com.yxl.medicinemanager、com.zhaopin.social、com.douban.frodo、com
-- [12-17 18:42:47]ℹ️ 🛡️ 豆瓣开屏误触治理（#2237）：上游订阅坐标点击组已默认停用，官方安全规则（文本/控件面，无坐标）已合入本地订阅——需要坐标兜底可在订阅页按应用重开
-- [12-17 18:42:47]ℹ️ 🛡️ 微信朋友圈误触治理（#2302）：上游订阅朋友圈规则组已默认停用（头像启发式坐标 + 任意页返回键 = 误触源），官方精准版已合入本地订阅（默认关：文字/结构点击 + 隐藏广告标记坐标限 3 次 + 返回键只救广告落地页）——需要朋友圈广告跳过的请在订阅页开启官方组
-- [12-17 18:42:49]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
-- [12-17 18:42:51]ℹ️ 🔔 发现新版本 v2.1.45（顶部横幅已提示，下载见「版本」页）
-- [12-19 14:48:57]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-19 14:48:59]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
-- [12-19 14:49:01]ℹ️ 🔔 发现新版本 v2.1.47（顶部横幅已提示，下载见「版本」页）
-- [12-19 14:49:22]ℹ️ 🔌 无障碍服务已连接（SelectToSpeakService）· 引擎开始监听 
-- [12-19 14:49:22]ℹ️ 🧱 规则未参与评估（com.android.settings）：已停用组[功能类-选默认USB连接方式] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-选默认USB连接方式"],"versionFilteredRules":0,"activityFilteredRules":0}
-- [12-19 14:49:31]ℹ️ 🧭 应用暂无规则（com.miui.securitycenter）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-19 14:49:31]ℹ️ 🧱 规则未参与评估（com.miui.securitycenter）：已停用组[功能类-USB安装应用,自动点击[继续安装]/功能类-禁止获取定位/功能类-使用返回退出时直接点击[退出] 等10组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-USB安装应用,自动点击[继续安装]","功能类-禁止获取定位","功能类-使用返回退出时直接点击[退出]","功能类-电量已低于20%","功能类-高敏感权限自动确定","功能类-应用信息页-自启动提示","功能类-自动允…
-- [12-19 14:49:54]ℹ️ 🧱 规则未参与评估（com.phoenix.read）：已停用组[功能类-[上滑]继续看短剧/权限提示-通知权限] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-[上滑]继续看短剧","权限提示-通知权限"],"versionFilteredRules":0,"activityFilteredRules":0}
-- [12-19 14:50:00]ℹ️ 🧭 应用暂无规则（com.android.quicksearchbox）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-19 14:50:00]ℹ️ 🧭 应用暂无规则（com.miui.personalassistant）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-19 14:50:06]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme.lite）：已停用组[更新提示/功能类-功能体验邀请弹窗/局部广告-打招呼表情 等13组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["更新提示","功能类-功能体验邀请弹窗","局部广告-打招呼表情","全屏广告-朋友推荐弹窗","权限提示-通知权限","功能类-选择图片时自动勾选原图","全屏广告","全屏广告-添加桌面小组件","功能类-刷到推广视频时[上滑]…
-- [12-19 14:50:11]ℹ️ ❓ 规则未命中（com.phoenix.read）：69 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · query_child_unavailable×1 · not_matched×64 · node_unavailable×4 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.pages.main.MainFragmentActivity","windowStartMs":1797662995211,"scans":69,"statuses":{"query_child_unavailable":1,"not_matched":6…
-- [12-19 14:50:19]ℹ️ ❓ 规则未命中（com.phoenix.read）：258 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×253 · node_unavailable×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.pages.main.MainFragmentActivity","windowStartMs":1797663011455,"scans":258,"statuses":{"not_matched":253,"node_unavailable":5},"g…
-- [12-19 14:50:22]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 14:50:52]ℹ️ 🧭 应用暂无规则（miui.systemui.plugin）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-19 14:50:52]ℹ️ 🧭 应用暂无规则（com.miui.misound）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-19 14:51:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 14:52:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 14:53:46]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 14:55:11]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 14:55:53]ℹ️ ❓ 规则未命中（com.phoenix.read）：50 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×35 · node_unavailable×10 · MatchTimeout×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.biz.impl.HongguoSearchActivity","windowStartMs":1797663019851,"scans":50,"statuses":{"not_matched":35,"node_unavailable…
-- [12-19 14:56:01]ℹ️ ❓ 规则未命中（com.phoenix.read）：147 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×147 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.pages.main.MainFragmentActivity","windowStartMs":1797663353059,"scans":147,"statuses":{"not_matched":147},"groups":["订阅667·开屏广告-全…
-- [12-19 14:56:12]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 14:58:20]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:01:02]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:02:03]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:03:25]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:04:33]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:05:54]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:06:54]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:08:06]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:09:22]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:10:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:12:18]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:13:36]ℹ️ 🧱 规则未参与评估（com.phoenix.read）：已停用组[功能类-[上滑]继续看短剧/权限提示-通知权限] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-[上滑]继续看短剧","权限提示-通知权限"],"versionFilteredRules":0,"activityFilteredRules":0}
-- [12-19 15:13:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:14:48]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:16:08]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:17:24]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:18:52]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-19 15:18:56]ℹ️ ❓ 规则未命中（com.phoenix.read）：18 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×10 · MatchTimeout×8 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity","windowStartMs":1797663441595,"scans":18,"statuses":{"not_matched":…
+- [12-21 23:24:58]ℹ️ 🧭 应用暂无规则（com.miui.misound）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-21 23:25:04]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：当前页面(MainActivity)不适用规则 18 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":18}
+- [12-21 23:25:57]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:26:57]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:27:58]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:28:58]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:29:58]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:30:59]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:31:59]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:32:59]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:34:00]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:35:01]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:36:04]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:37:04]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:38:04]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:38:59]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：当前页面(LivePlayActivity)不适用规则 41 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":41}
+- [12-21 23:39:05]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:40:05]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:41:05]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:42:05]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:43:06]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:44:06]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:45:06]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:46:07]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:47:07]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:48:07]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:48:19]ℹ️ 🧭 应用暂无规则（miui.systemui.plugin）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-21 23:49:07]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:49:29]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-21 23:53:30]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:53:30]ℹ️ 🧭 应用暂无规则（com.miui.misound）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-21 23:53:32]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：当前页面(SearchResultActivity)不适用规则 36 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":36}
+- [12-21 23:54:30]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:55:17]ℹ️ 🧭 应用暂无规则（com.miui.personalassistant）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-21 23:55:32]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:56:32]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:57:33]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:58:36]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:58:40]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-21 23:59:36]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-21 23:59:45]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-22 07:00:02]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:50:24]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:50:37]ℹ️ 🧱 规则未参与评估（com.sankuai.meituan）：当前页面(MainActivity)不适用规则 20 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":20}
+- [12-22 07:51:25]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:52:25]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:52:33]ℹ️ 🧭 应用暂无规则（miui.systemui.plugin）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-22 07:53:25]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:54:26]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:55:26]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:56:26]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:57:26]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:58:26]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:59:26]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 07:59:29]ℹ️ 🧱 规则未参与评估（com.eg.android.AlipayGphone）：当前页面(LoginActivity)不适用规则 54 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":54}
+- [12-22 08:00:26]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:01:27]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:02:28]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:03:28]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:03:44]ℹ️ 🧱 规则未参与评估（com.sankuai.meituan）：当前页面(MSCActivity)不适用规则 26 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":26}
+- [12-22 08:04:29]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:05:29]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:06:29]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:07:29]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:08:30]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:09:30]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:10:30]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:11:30]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:12:30]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:13:31]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:13:50]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-22 08:17:10]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:17:11]ℹ️ 🧱 规则未参与评估（com.sankuai.meituan）：当前页面(MSCActivity)不适用规则 26 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":26}
+- [12-22 08:18:10]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:19:10]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:20:10]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:21:10]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:22:10]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:22:20]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-22 08:50:55]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:50:56]ℹ️ 🧱 规则未参与评估（com.sankuai.meituan）：当前页面(MSCActivity)不适用规则 26 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":26}
+- [12-22 08:50:59]ℹ️ 🧭 应用暂无规则（com.miui.personalassistant）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-22 08:51:01]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：当前页面(MainActivity)不适用规则 18 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":18}
+- [12-22 08:51:19]ℹ️ 🧭 应用暂无规则（miui.systemui.plugin）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-22 08:51:19]ℹ️ 🧭 应用暂无规则（com.miui.misound）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-22 08:51:55]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:52:56]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:53:56]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:54:56]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:55:56]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:56:57]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:57:57]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:58:58]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 08:59:59]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:00:59]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:02:00]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:03:00]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:03:15]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：当前页面(MainActivity)不适用规则 18 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":18}
+- [12-22 09:04:00]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:05:01]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:06:02]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:07:02]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:07:59]ℹ️ 🧭 应用暂无规则（com.miui.personalassistant）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-22 09:08:04]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:09:04]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:10:04]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:11:05]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:12:05]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 09:12:14]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-22 12:18:20]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 12:18:22]ℹ️ 🧭 应用暂无规则（miui.systemui.plugin）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-22 12:18:22]ℹ️ 🧭 应用暂无规则（com.miui.misound）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-22 12:18:40]ℹ️ 🧱 规则未参与评估（com.smile.gifmaker）：当前页面(HomeActivity)不适用规则 2 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":[],"versionFilteredRules":0,"activityFilteredRules":2}
+- [12-22 12:18:44]ℹ️ 🧭 应用暂无规则（com.miui.personalassistant）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-22 12:18:50]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-22 15:38:58]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 16:02:51]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-22 16:54:21]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
+- [12-22 16:54:28]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-22 16:54:36]ℹ️ ✅ 跳过结果确认（com.phoenix.read · 功能类-[上滑]继续看短剧 · ②5秒[上滑]1次）：目标消失(同页规则不再命中) · 94138511ms 内取得证据 · E4-3hd39 {"eventId":"E4-3hd39","appId":"com.phoenix.read","activityId":"com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity","groupName":"功能类-[上…
 
 ## 4. 异常与失败
 （窗口内无警告/错误级记录）
 - 上次崩溃堆栈: 无
 
 ## 5. 统计摘要
-- 详细窗口(120 条内): 执行动作 0 · 动作失败 0 · 匹配未命中汇总 5 · 记录共 48 条
-- 失败原因链: 规则未参与评估 7 · 点击后广告疑似仍在 0 · 引擎闸门拦截 22
-- 应用触发榜: 暂无触发
+- 详细窗口(120 条内): 执行动作 0 · 动作失败 0 · 匹配未命中汇总 0 · 记录共 120 条
+- 失败原因链: 规则未参与评估 11 · 点击后广告疑似仍在 0 · 引擎闸门拦截 96
+- 跳过结果链: 已确认广告消失 1 · 结果未确认 0（eventId 关联动作行）
+- 匹配性能窗口(最近样本): 事件→动作 475/511(n=4) · 事件→首扫 10/26(n=64) · 动作API耗时 209/212(n=4)（p50/p95, ms）
+- 检出通道窗口: 命中 n=4〔rule_delay 4〕｜稳态命中 4（100%）｜地板补偿派发 10765 次
+- 应用触发榜: 抖音(com.ss.android.ugc.aweme) 85 次（动作执行口径，非确认跳过）
+- 应用触发榜: 应用商店(com.xiaomi.market) 20 次（动作执行口径，非确认跳过）
+- 应用触发榜: 快手极速版(com.kuaishou.nebula) 17 次（动作执行口径，非确认跳过）
+- 应用触发榜: 抖音极速版(com.ss.android.ugc.aweme.lite) 11 次（动作执行口径，非确认跳过）
+- 应用触发榜: 爱液视频(com.aiyedd.aysp20251128114958) 5 次（动作执行口径，非确认跳过）
 
 ## 6. 日志说明
 - 采集范围: 详细引擎日志表(上限 1200 条,本次取最近 120 条) + 触发记录表(上限 500 条,本次取 30 条) + 崩溃存档(≤20 份,非删除式读取)
