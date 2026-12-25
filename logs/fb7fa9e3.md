@@ -1,8 +1,9 @@
-<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"fb7fa9e3","model":"OPPO PKT110","android":"17","sdk":37,"ver":"2.1.45","code":97700,"ch":"72小时自动","at":"2026-12-22T14:20:19Z"} -->
+<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"fb7fa9e3","model":"OPPO PKT110","android":"17","sdk":37,"ver":"2.1.45","code":97700,"ch":"72小时自动","at":"2026-12-25T14:43:58Z"} -->
 
-## 0. 批次历史（本设备上传事务日志，最近 4 次）
+## 0. 批次历史（本设备上传事务日志，最近 5 次）
 | 时间 | 版本 | 动作 | 确认消失 | 未命中 | 失败 |
 |---|---|---|---|---|---|
+| 2026-12-25 22:43 | v2.1.45 | 0 | 0 | 45 | 0 |
 | 2026-12-22 22:20 | v2.1.45 | 1 | 1 | 45 | 0 |
 | 2026-12-19 21:56 | v2.1.45 | 1 | 1 | 88 | 0 |
 | 2026-12-16 19:16 | v2.1.41 | 0 | 0 | 84 | 0 |
@@ -14,149 +15,152 @@
 - 上传设备号: fb7fa9e3（安装内稳定随机标识，用于日志归并关联，非硬件标识）
 - 引擎状态: 无障碍服务运行中
 - 上传时前台应用: 
-- 进程本次启动: 无障碍事件 21412 · 规则扫描 12279 · 拦截总数(累计) 277
+- 进程本次启动: 无障碍事件 152581 · 规则扫描 116234 · 拦截总数(累计) 354
 - 上传通道: 72小时自动
-- 能耗估算: 13550 µWh（事件 21412×0.22 + 扫描 12279×0.72，系数估算非实测）
+- 能耗估算: 117255 µWh（事件 152581×0.22 + 扫描 116234×0.72，系数估算非实测）
 
 ## 2. 最新触发记录（最多 30 条）
-- [12-22 21:03:54] ⚡ 执行动作（车来了 · 开屏广告-全局 · 规则）：clickCenter · 成功 · 检出:/root/fresh/117ms {"kind":"action_performed","message":"⚡ 执行动作（车来了 · 开屏广告-全局 · 规则）：clickCenter · 成功 · 检出:/root/fresh/117ms","actionType":"clickCenter","result":true,"durationMs":… · ✅已确认广告消失
-- [12-22 17:35:30] thirdkit(com.oplus.thirdkit) · 订阅#667 · 组[更新提示-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-22 17:34:35] 车来了(com.ygkj.chelaile.standard) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-22 17:32:46] 车来了(com.ygkj.chelaile.standard) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-22 16:52:01] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 16:49:26] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[功能类-进入视频自动静音] · 规则0 · 结果未记录(旧版数据)
-- [12-22 16:48:16] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 16:43:42] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 16:42:38] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 16:42:06] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 15:35:34] 抖音(com.ss.android.ugc.aweme) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
-- [12-22 15:35:24] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 14:35:00] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 14:33:43] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 14:32:50] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 14:32:45] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[功能类-进入视频自动静音] · 规则0 · 结果未记录(旧版数据)
-- [12-22 14:31:36] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 14:30:45] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 14:26:26] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-22 14:25:36] 拼多多(com.xunmeng.pinduoduo) · 本地订阅 · 组[开屏广告] · 规则2 · 结果未记录(旧版数据)
-- [12-21 17:50:21] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-21 17:49:06] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
-- [12-21 17:32:35] 车来了(com.ygkj.chelaile.standard) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-21 17:31:26] 车来了(com.ygkj.chelaile.standard) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
-- [12-21 17:23:56] 抖音(com.ss.android.ugc.aweme) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
-- [12-21 17:23:03] 抖音(com.ss.android.ugc.aweme) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
-- [12-21 17:22:53] 抖音(com.ss.android.ugc.aweme) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
-- [12-21 17:22:43] 抖音(com.ss.android.ugc.aweme) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
-- [12-21 17:22:34] 抖音(com.ss.android.ugc.aweme) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
-- [12-21 17:22:23] 抖音(com.ss.android.ugc.aweme) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
+- [12-25 17:54:18] 抖音(com.ss.android.ugc.aweme) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
+- [12-25 12:47:28] 抖音(com.ss.android.ugc.aweme) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
+- [12-25 12:46:10] 抖音(com.ss.android.ugc.aweme) · 订阅#667 · 组[通知提示-公告弹窗] · 规则1 · 结果未记录(旧版数据)
+- [12-25 12:20:50] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:20:06] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:19:28] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:19:14] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:19:10] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:19:09] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:19:08] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:19:07] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:19:06] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:19:04] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:18:59] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 12:18:39] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 10:05:55] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 08:58:57] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 08:54:31] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 08:49:03] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-25 08:39:34] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-24 21:56:55] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-24 21:56:25] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-24 21:27:42] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-24 20:58:15] 车来了(com.ygkj.chelaile.standard) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-24 16:47:33] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-24 16:13:40] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-24 16:13:39] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-24 16:13:36] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-24 14:29:59] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
+- [12-24 14:27:05] 拼多多(com.xunmeng.pinduoduo) · 订阅#667 · 组[其他-关闭[开启个性化广告]弹窗] · 规则0 · 结果未记录(旧版数据)
 
 ## 3. 详细执行记录（引擎日志最近 120 条，时间正序；表内保留最近 1200 条）
-- [12-22 19:54:04]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:55:04]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:56:04]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:57:05]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:58:06]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:58:21]ℹ️ ❓ 规则未命中（com.phoenix.read）：2031 轮评估未命中（节流汇总：26 窗口同款 · 自 1797940074993） · 组[订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限 / 订阅667·开屏广告-全局] · not_matched×1862 · MatchTimeout×123 · node_unavailable×46  {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797940074993,"scans":2031,"statuses":{"not_matched":1862,"MatchTi…
-- [12-22 19:59:07]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:00:07]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:01:10]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:02:11]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:03:11]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:04:11]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:05:12]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:06:12]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:07:13]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:07:54]ℹ️ ❓ 规则未命中（com.phoenix.read）：35 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×29 · MatchTimeout×6 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941220514,"scans":35,"statuses":{"not_matched":29,"MatchTimeou…
-- [12-22 20:08:02]ℹ️ ❓ 规则未命中（com.phoenix.read）：103 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×103 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941274256,"scans":103,"statuses":{"not_matched":103},"groups":…
-- [12-22 20:08:13]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:08:22]ℹ️ ❓ 规则未命中（com.phoenix.read）：29 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×18 · MatchTimeout×11 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941282693,"scans":29,"statuses":{"not_matched":18,"MatchTimeou…
-- [12-22 20:08:30]ℹ️ ❓ 规则未命中（com.phoenix.read）：106 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×106 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941302295,"scans":106,"statuses":{"not_matched":106},"groups":…
-- [12-22 20:09:14]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:09:38]ℹ️ ❓ 规则未命中（com.phoenix.read）：39 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×31 · MatchTimeout×8 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941333192,"scans":39,"statuses":{"not_matched":31,"MatchTimeou…
-- [12-22 20:09:46]ℹ️ ❓ 规则未命中（com.phoenix.read）：123 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×123 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941378320,"scans":123,"statuses":{"not_matched":123},"groups":…
-- [12-22 20:10:14]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:10:18]ℹ️ ❓ 规则未命中（com.phoenix.read）：32 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×17 · node_unavailable×5 · MatchTimeout×10 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941386765,"scans":32,"statuses":{"not_matched":17,"node_unavai…
-- [12-22 20:10:26]ℹ️ ❓ 规则未命中（com.phoenix.read）：136 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×136 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941418222,"scans":136,"statuses":{"not_matched":136},"groups":…
-- [12-22 20:11:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:12:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:12:54]ℹ️ ❓ 规则未命中（com.phoenix.read）：40 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×28 · node_unavailable×6 · MatchTimeout×6 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941528417,"scans":40,"statuses":{"not_matched":28,"node_unavai…
-- [12-22 20:13:02]ℹ️ ❓ 规则未命中（com.phoenix.read）：135 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×135 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941574561,"scans":135,"statuses":{"not_matched":135},"groups":…
-- [12-22 20:13:16]ℹ️ ❓ 规则未命中（com.phoenix.read）：52 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×46 · MatchTimeout×6 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941582599,"scans":52,"statuses":{"not_matched":46,"MatchTimeou…
-- [12-22 20:13:24]ℹ️ ❓ 规则未命中（com.phoenix.read）：142 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×142 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941596412,"scans":142,"statuses":{"not_matched":142},"groups":…
-- [12-22 20:13:26]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:13:38]ℹ️ ❓ 规则未命中（com.phoenix.read）：33 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×20 · node_unavailable×2 · MatchTimeout×11 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941604417,"scans":33,"statuses":{"not_matched":20,"node_unavai…
-- [12-22 20:13:47]ℹ️ ❓ 规则未命中（com.phoenix.read）：139 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×139 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941618652,"scans":139,"statuses":{"not_matched":139},"groups":…
-- [12-22 20:14:22]ℹ️ ❓ 规则未命中（com.phoenix.read）：41 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×33 · node_unavailable×1 · MatchTimeout×7 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941627060,"scans":41,"statuses":{"not_matched":33,"node_unavai…
-- [12-22 20:14:31]ℹ️ ❓ 规则未命中（com.phoenix.read）：130 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×130 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941662636,"scans":130,"statuses":{"not_matched":130},"groups":…
-- [12-22 20:14:33]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:15:37]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:16:37]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:17:45]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:18:46]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:19:52]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:20:53]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:22:01]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:23:02]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:24:11]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:24:59]ℹ️ ❓ 规则未命中（com.phoenix.read）：2016 轮评估未命中（节流汇总：26 窗口同款 · 自 1797941671253） · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×1870 · MatchTimeout×122 · node_unavailable×20  {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797941671253,"scans":2016,"statuses":{"not_matched":1870,"MatchTi…
-- [12-22 20:25:11]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:26:12]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:27:12]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:28:13]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:29:14]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:30:14]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:31:14]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:32:15]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:33:18]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:34:19]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:35:20]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:35:53]ℹ️ ❓ 规则未命中（com.phoenix.read）：2149 轮评估未命中（节流汇总：28 窗口同款 · 自 1797942299808） · 组[订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限 / 订阅667·开屏广告-全局] · not_matched×1969 · node_unavailable×38 · MatchTimeout×136  {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797942299808,"scans":2149,"statuses":{"not_matched":1969,"node_un…
-- [12-22 20:36:21]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:37:21]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:38:22]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:39:23]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:40:24]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:41:24]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:42:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:43:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:44:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:45:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:45:53]ℹ️ ❓ 规则未命中（com.phoenix.read）：40 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×22 · node_unavailable×7 · MatchTimeout×11 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797943501540,"scans":40,"statuses":{"not_matched":22,"node_unavai…
-- [12-22 20:46:02]ℹ️ ❓ 规则未命中（com.phoenix.read）：153 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×149 · node_unavailable×4 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797943553551,"scans":153,"statuses":{"not_matched":149,"node_unav…
-- [12-22 20:46:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:46:49]ℹ️ ❓ 规则未命中（com.phoenix.read）：23 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×14 · MatchTimeout×9 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797943562351,"scans":23,"statuses":{"not_matched":14,"MatchTimeou…
-- [12-22 20:46:58]ℹ️ ❓ 规则未命中（com.phoenix.read）：130 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×130 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797943609659,"scans":130,"statuses":{"not_matched":130},"groups":…
-- [12-22 20:47:37]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:48:38]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:49:00]ℹ️ ❓ 规则未命中（com.phoenix.read）：44 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×28 · node_unavailable×6 · MatchTimeout×10 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797943713737,"scans":44,"statuses":{"not_matched":28,"node_unavai…
-- [12-22 20:49:08]ℹ️ ❓ 规则未命中（com.phoenix.read）：103 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×99 · node_unavailable×4 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797943740568,"scans":103,"statuses":{"not_matched":99,"node_unava…
-- [12-22 20:49:39]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:49:45]ℹ️ ❓ 规则未命中（com.phoenix.read）：27 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×21 · MatchTimeout×6 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797943748576,"scans":27,"statuses":{"not_matched":21,"MatchTimeou…
-- [12-22 20:49:54]ℹ️ ❓ 规则未命中（com.phoenix.read）：130 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×126 · query_child_unavailable×4 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797943785878,"scans":130,"statuses":{"not_matched":126,"query_chi…
-- [12-22 20:50:10]ℹ️ ❓ 规则未命中（com.phoenix.read）：36 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×20 · MatchTimeout×16 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797943794333,"scans":36,"statuses":{"not_matched":20,"MatchTimeou…
-- [12-22 20:50:18]ℹ️ ❓ 规则未命中（com.phoenix.read）：112 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×112 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797943810035,"scans":112,"statuses":{"not_matched":112},"groups":…
-- [12-22 20:50:39]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:51:44]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:52:47]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:53:48]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:54:48]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:55:49]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:56:22]ℹ️ ❓ 规则未命中（com.phoenix.read）：34 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×26 · MatchTimeout×8 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797944070356,"scans":34,"statuses":{"not_matched":26,"MatchTimeou…
-- [12-22 20:56:31]ℹ️ ❓ 规则未命中（com.phoenix.read）：128 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×128 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797944182553,"scans":128,"statuses":{"not_matched":128},"groups":…
-- [12-22 20:56:50]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:57:14]ℹ️ ❓ 规则未命中（com.phoenix.read）：32 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×15 · node_unavailable×6 · MatchTimeout×11 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797944191046,"scans":32,"statuses":{"not_matched":15,"node_unavai…
-- [12-22 20:57:23]ℹ️ ❓ 规则未命中（com.phoenix.read）：130 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×104 · node_unavailable×26 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1797944234663,"scans":130,"statuses":{"not_matched":104,"node_unav…
-- [12-22 20:57:50]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:58:50]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:59:50]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 21:00:51]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 21:01:52]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 21:02:57]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 21:03:51]ℹ️ 🧱 规则未参与评估（com.ygkj.chelaile.standard）：已停用组[功能类-自动选第1个车🚗/功能类-自动选第1个车🚗后打开地图🗺️/功能类-网络错误自动重试] · 当前页面(SplashActivity)不适用规则 8 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动选第1个车🚗","功能类-自动选第1个车🚗后打开地图🗺️","功能类-网络错误自动重试"],"versionFilteredRules":0,"activityFilteredRules":8}
-- [12-22 21:03:51]ℹ️ ❓ 规则未命中（com.ygkj.chelaile.standard）：30 轮评估未命中 · 组[订阅667·局部广告-卡片广告 / 订阅667·全屏广告-弹窗广告 / 订阅667·开屏广告-全局 / 订阅667·青少年模式-全局] · not_matched×18 · MatchTimeout×12 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"dev.xesam.chelaile.app.module.line.gray.LineDetailActivity","windowStartMs":1797932347667,"scans":30,"statuses":{"not_matched":18,"MatchTimeout":…
-- [12-22 21:03:54]ℹ️ ⚡ 执行动作（车来了 · 开屏广告-全局 · 规则）：clickCenter · 成功 · 检出:/root/fresh/117ms {"kind":"action_performed","message":"⚡ 执行动作（车来了 · 开屏广告-全局 · 规则）：clickCenter · 成功 · 检出:/root/fresh/117ms","actionType":"clickCenter","result":true,"durationMs":…
-- [12-22 21:04:05]ℹ️ 🧱 规则未参与评估（com.coloros.gallery3d）：已停用组[功能类-开启相册同步弹窗] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-开启相册同步弹窗"],"versionFilteredRules":0,"activityFilteredRules":0}
-- [12-22 21:04:10]ℹ️ 🧱 规则未参与评估（com.tencent.mm）：已停用组[分段广告-朋友圈广告/分段广告-朋友圈广告/功能类-微信设备快捷登录 等39组] · 当前页面(LauncherUI)不适用规则 15 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["分段广告-朋友圈广告","分段广告-朋友圈广告","功能类-微信设备快捷登录","功能类-自动授权登录","功能类-微信读书网页版扫码登录自动授权","功能类-自动领取红包","功能类-自动[关闭]已抢完的红包","功能类-自动[选…
-- [12-22 21:04:10]ℹ️ ✅ 跳过结果确认（com.ygkj.chelaile.standard · 开屏广告-全局 · 规则）：目标消失+页面切换 · 16136ms 内取得证据 · Ec-8i3s4 {"eventId":"Ec-8i3s4","appId":"com.ygkj.chelaile.standard","activityId":"dev.xesam.chelaile.app.module.func.SplashActivity","groupName":"开屏广告-全局","ruleName":"",…
-- [12-22 21:04:12]ℹ️ 🧭 应用暂无规则（com.sohu.inputmethod.sogouoem）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 21:04:28]ℹ️ ❓ 规则未命中（com.ygkj.chelaile.standard）：46 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·青少年模式-全局 / 订阅667·局部广告-卡片广告 / 订阅667·全屏广告-弹窗广告] · not_matched×4
+- [12-25 21:27:43]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:28:08]ℹ️ ❓ 规则未命中（com.phoenix.read）：2060 轮评估未命中（节流汇总：24 窗口同款 · 自 1798204674480） · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×1936 · node_unavailable×29 · MatchTimeout×95 · {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798204674480,"scans":2060,"statuses":{"not_matched":1936,"node_un…
+- [12-25 21:28:53]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:29:54]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:30:54]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:31:55]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:32:56]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:33:56]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:34:57]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:35:57]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:36:58]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:37:58]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:38:56]ℹ️ ❓ 规则未命中（com.phoenix.read）：1897 轮评估未命中（节流汇总：22 窗口同款 · 自 1798205288394） · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×1761 · MatchTimeout×105 · node_unavailable×31  {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798205288394,"scans":1897,"statuses":{"not_matched":1761,"MatchTi…
+- [12-25 21:38:59]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:39:59]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:41:00]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:42:00]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:43:01]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:44:01]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:45:02]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:46:02]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:47:03]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:48:03]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:49:03]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:49:48]ℹ️ ❓ 规则未命中（com.phoenix.read）：2461 轮评估未命中（节流汇总：30 窗口同款 · 自 1798205936328） · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×2291 · node_unavailable×45 · MatchTimeout×125  {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798205936328,"scans":2461,"statuses":{"not_matched":2291,"node_un…
+- [12-25 21:50:04]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:50:32]ℹ️ ❓ 规则未命中（com.phoenix.read）：40 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×29 · node_unavailable×4 · MatchTimeout×7 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798206588623,"scans":40,"statuses":{"not_matched":29,"node_unavai…
+- [12-25 21:50:41]ℹ️ ❓ 规则未命中（com.phoenix.read）：139 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×139 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798206632739,"scans":139,"statuses":{"not_matched":139},"groups":…
+- [12-25 21:51:05]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:51:12]ℹ️ ❓ 规则未命中（com.phoenix.read）：35 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×26 · node_unavailable×1 · MatchTimeout×8 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798206641259,"scans":35,"statuses":{"not_matched":26,"node_unavai…
+- [12-25 21:51:21]ℹ️ ❓ 规则未命中（com.phoenix.read）：127 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×127 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798206672854,"scans":127,"statuses":{"not_matched":127},"groups":…
+- [12-25 21:52:10]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:53:10]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:54:09]ℹ️ ❓ 规则未命中（com.phoenix.read）：42 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×19 · node_unavailable×8 · MatchTimeout×15 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798206825026,"scans":42,"statuses":{"not_matched":19,"node_unavai…
+- [12-25 21:54:17]ℹ️ ❓ 规则未命中（com.phoenix.read）：97 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×97 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798206849165,"scans":97,"statuses":{"not_matched":97},"groups":["…
+- [12-25 21:54:19]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:54:41]ℹ️ ❓ 规则未命中（com.phoenix.read）：41 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×24 · node_unavailable×7 · MatchTimeout×10 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798206857601,"scans":41,"statuses":{"not_matched":24,"node_unavai…
+- [12-25 21:54:49]ℹ️ ❓ 规则未命中（com.phoenix.read）：85 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×85 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798206881370,"scans":85,"statuses":{"not_matched":85},"groups":["…
+- [12-25 21:55:19]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:56:20]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:57:20]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:58:21]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:58:29]ℹ️ ❓ 规则未命中（com.phoenix.read）：35 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · query_child_unavailable×4 · not_matched×21 · MatchTimeout×10 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798207073768,"scans":35,"statuses":{"query_child_unavailable":4,"…
+- [12-25 21:58:37]ℹ️ ❓ 规则未命中（com.phoenix.read）：140 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×140 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798207109433,"scans":140,"statuses":{"not_matched":140},"groups":…
+- [12-25 21:59:21]ℹ️ ❓ 规则未命中（com.phoenix.read）：32 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×17 · node_unavailable×4 · MatchTimeout×11 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798207117899,"scans":32,"statuses":{"not_matched":17,"node_unavai…
+- [12-25 21:59:30]ℹ️ ❓ 规则未命中（com.phoenix.read）：149 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×149 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798207161959,"scans":149,"statuses":{"not_matched":149},"groups":…
+- [12-25 21:59:31]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:00:32]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:01:32]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:02:33]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:03:34]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:04:34]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:05:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:06:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:07:21]ℹ️ ❓ 规则未命中（com.phoenix.read）：28 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×14 · node_unavailable×3 · MatchTimeout×11 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798207590221,"scans":28,"statuses":{"not_matched":14,"node_unavai…
+- [12-25 22:07:29]ℹ️ ❓ 规则未命中（com.phoenix.read）：151 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×151 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798207641917,"scans":151,"statuses":{"not_matched":151},"groups":…
+- [12-25 22:07:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:08:06]ℹ️ ❓ 规则未命中（com.phoenix.read）：30 轮评估未命中 · 组[订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局] · not_matched×24 · MatchTimeout×6 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798207649920,"scans":30,"statuses":{"not_matched":24,"MatchTimeou…
+- [12-25 22:08:14]ℹ️ ❓ 规则未命中（com.phoenix.read）：133 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×133 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798207686195,"scans":133,"statuses":{"not_matched":133},"groups":…
+- [12-25 22:08:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:09:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:10:44]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:11:45]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:12:45]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:13:46]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:14:46]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:15:47]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:16:48]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:17:48]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:18:42]ℹ️ ❓ 规则未命中（com.phoenix.read）：2414 轮评估未命中（节流汇总：28 窗口同款 · 自 1798207694618） · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×2264 · MatchTimeout×117 · node_unavailable×32  {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798207694618,"scans":2414,"statuses":{"not_matched":2264,"MatchTi…
+- [12-25 22:18:49]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:19:49]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:20:50]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:21:50]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:22:51]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:23:51]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:24:52]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:25:52]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:26:52]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:27:53]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:28:53]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:29:08]ℹ️ ❓ 规则未命中（com.phoenix.read）：2253 轮评估未命中（节流汇总：26 窗口同款 · 自 1798208322995） · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×2086 · MatchTimeout×132 · node_unavailable×33  {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798208322995,"scans":2253,"statuses":{"not_matched":2086,"MatchTi…
+- [12-25 22:29:54]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:30:55]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:31:55]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:32:56]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:33:44]ℹ️ ❓ 规则未命中（com.phoenix.read）：40 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×26 · node_unavailable×4 · MatchTimeout×10 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209192152,"scans":40,"statuses":{"not_matched":26,"node_unavai…
+- [12-25 22:33:52]ℹ️ ❓ 规则未命中（com.phoenix.read）：126 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×126 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209224247,"scans":126,"statuses":{"not_matched":126},"groups":…
+- [12-25 22:33:56]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:34:27]ℹ️ ❓ 规则未命中（com.phoenix.read）：35 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×19 · node_unavailable×5 · MatchTimeout×11 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209232759,"scans":35,"statuses":{"not_matched":19,"node_unavai…
+- [12-25 22:34:35]ℹ️ ❓ 规则未命中（com.phoenix.read）：140 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×140 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209267788,"scans":140,"statuses":{"not_matched":140},"groups":…
+- [12-25 22:34:57]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:36:01]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:37:02]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:37:52]ℹ️ ❓ 规则未命中（com.phoenix.read）：40 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×21 · node_unavailable×9 · MatchTimeout×10 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209440513,"scans":40,"statuses":{"not_matched":21,"node_unavai…
+- [12-25 22:38:00]ℹ️ ❓ 规则未命中（com.phoenix.read）：154 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×154 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209472317,"scans":154,"statuses":{"not_matched":154},"groups":…
+- [12-25 22:38:03]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:39:03]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:39:05]ℹ️ ❓ 规则未命中（com.phoenix.read）：33 轮评估未命中 · 组[订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限 / 订阅667·开屏广告-全局] · not_matched×23 · MatchTimeout×10 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209480324,"scans":33,"statuses":{"not_matched":23,"MatchTimeou…
+- [12-25 22:39:13]ℹ️ ❓ 规则未命中（com.phoenix.read）：135 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×135 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209545348,"scans":135,"statuses":{"not_matched":135},"groups":…
+- [12-25 22:40:04]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:41:04]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:42:07]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:43:00]ℹ️ ❓ 规则未命中（com.phoenix.read）：33 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×22 · MatchTimeout×11 · 样本[规则1] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209757269,"scans":33,"statuses":{"not_matched":22,"MatchTimeou…
+- [12-25 22:43:08]ℹ️ ❓ 规则未命中（com.phoenix.read）：78 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×78 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209780677,"scans":78,"statuses":{"not_matched":78},"groups":["…
+- [12-25 22:43:10]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.phoenix.read）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:43:29]ℹ️ ❓ 规则未命中（com.phoenix.read）：19 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×13 · MatchTimeout×6 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209788731,"scans":19,"statuses":{"not_matched":13,"MatchTimeou…
+- [12-25 22:43:37]ℹ️ ❓ 规则未命中（com.phoenix.read）：78 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×78 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209809037,"scans":78,"statuses":{"not_matched":78},"groups":["…
+- [12-25 22:43:58]ℹ️ ❓ 规则未命中（com.phoenix.read）：35 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局 / 订阅667·权限提示-通知权限] · not_matched×21 · node_unavailable×8 · MatchTimeout×6 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.component.shortvideo.impl.ShortSeriesActivity","windowStartMs":1798209817576,"scans":35,"statuses":{"not_matched":21,"node_unavai…
+- [12-25 22:43:58]ℹ️ ❓ 规则未命中（com.eg.android.AlipayGphone）：2 轮评估未命中（节流汇总：1 窗口同款 · 自 1798191227194） · 组[本地·开屏广告] · not_matched×2 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.alipay.android.phone.xriver.bundlex.CSGAPushActivity","windowStartMs":1798191227194,"scans":2,"statuses":{"not_matched":2},"groups":["本地·开屏广告…
+- [12-25 22:43:58]ℹ️ ❓ 规则未命中（com.xs.fm）：20 轮评估未命中（节流汇总：1 窗口同款 · 自 1798193314968） · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×20 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dragon.read.reader.speech.page.AudioPlaySingleActivity","windowStartMs":1798193314968,"scans":20,"statuses":{"not_matched":20},"groups":["订阅6…
+- [12-25 22:43:58]ℹ️ ❓ 规则未命中（com.tencent.mm）：94 轮评估未命中（节流汇总：1 窗口同款 · 自 1798187452200） · 组[订阅667·青少年模式] · not_matched×92 · node_unavailable×2 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.tencent.mm.ui.LauncherUI","windowStartMs":1798187452200,"scans":94,"statuses":{"not_matched":92,"
