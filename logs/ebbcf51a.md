@@ -1,125 +1,177 @@
-<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"ebbcf51a","model":"SMARTISAN DT1901A","android":"10","sdk":29,"ver":"2.1.48","code":98000,"ch":"72小时自动","at":"2026-12-22T12:07:37Z"} -->
+<!-- skip-ad-record:{"schema":2,"type":"engine-log","device":"ebbcf51a","model":"SMARTISAN DT1901A","android":"10","sdk":29,"ver":"2.1.49","code":98100,"ch":"72小时自动","at":"2026-12-25T14:29:09Z"} -->
 
-## 0. 批次历史（本设备上传事务日志，最近 1 次）
+## 0. 批次历史（本设备上传事务日志，最近 2 次）
 | 时间 | 版本 | 动作 | 确认消失 | 未命中 | 失败 |
 |---|---|---|---|---|---|
+| 2026-12-25 22:29 | v2.1.49 | 0 | 0 | 26 | 0 |
 | 2026-12-22 20:07 | v2.1.48 | 0 | 0 | 15 | 0 |
 
 ## 1. 基本环境
-- 应用: 开屏卫士 v2.1.48 (98000) · 通道 gkd
+- 应用: 开屏卫士 v2.1.49 (98100) · 通道 gkd
 - 设备: SMARTISAN DT1901A (delta), Android 10 (SDK 29)
 - 上传设备号: ebbcf51a（安装内稳定随机标识，用于日志归并关联，非硬件标识）
 - 引擎状态: 无障碍服务运行中
 - 上传时前台应用: 
-- 进程本次启动: 无障碍事件 3252 · 规则扫描 387 · 拦截总数(累计) 0
+- 进程本次启动: 无障碍事件 40393 · 规则扫描 10581 · 拦截总数(累计) 19
 - 上传通道: 72小时自动
-- 能耗估算: 993 µWh（事件 3252×0.22 + 扫描 387×0.72，系数估算非实测）
+- 能耗估算: 16504 µWh（事件 40393×0.22 + 扫描 10581×0.72，系数估算非实测）
 
 ## 2. 最新触发记录（最多 30 条）
-（暂无触发记录：引擎尚未成功执行任何规则——结合第 3 节匹配未命中汇总可定位原因）
+- [12-24 22:10:57] 芒果客户端(com.manguo.me) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-24 22:09:44] 芒果客户端(com.manguo.me) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-24 22:09:41] 芒果客户端(com.manguo.me) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-23 19:47:38] 芒果客户端(com.manguo.me) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-23 18:15:35] 酷安(com.coolapk.market) · 订阅#667 · 组[开屏广告] · 规则2 · 结果未记录(旧版数据)
+- [12-23 17:58:08] appstore(com.maidang.appstore) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-23 17:58:06] appstore(com.maidang.appstore) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-23 17:57:21] appstore(com.maidang.appstore) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-23 16:28:52] 酷安(com.coolapk.market) · 订阅#667 · 组[开屏广告] · 规则2 · 结果未记录(旧版数据)
+- [12-23 16:27:00] appstore(com.maidang.appstore) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-23 16:17:53] 酷安(com.coolapk.market) · 订阅#667 · 组[开屏广告] · 规则2 · 结果未记录(旧版数据)
+- [12-23 16:07:13] 酷安(com.coolapk.market) · 订阅#667 · 组[开屏广告] · 规则2 · 结果未记录(旧版数据)
+- [12-23 08:08:08] 酷安(com.coolapk.market) · 订阅#667 · 组[开屏广告] · 规则2 · 结果未记录(旧版数据)
+- [12-22 23:18:07] 酷安(com.coolapk.market) · 订阅#667 · 组[开屏广告] · 规则2 · 结果未记录(旧版数据)
+- [12-22 22:54:37] 酷安(com.coolapk.market) · 订阅#667 · 组[开屏广告] · 规则2 · 结果未记录(旧版数据)
+- [12-22 22:41:13] 酷安(com.coolapk.market) · 订阅#667 · 组[开屏广告] · 规则2 · 结果未记录(旧版数据)
+- [12-22 21:58:45] 酷安(com.coolapk.market) · 订阅#667 · 组[开屏广告] · 规则2 · 结果未记录(旧版数据)
+- [12-22 20:09:42] djyz(com.lutongnet.mobile.qqdj.zyjd.djyz) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
+- [12-22 20:09:03] djyz(com.lutongnet.mobile.qqdj.zyjd.djyz) · 订阅#667 · 组[开屏广告-全局] · 规则0 · 结果未记录(旧版数据)
 
 ## 3. 详细执行记录（引擎日志最近 120 条，时间正序；表内保留最近 1200 条）
-- [12-22 19:32:35]⚠️ 🔧 设置归一：匹配开关与总闸错位态已自动拉齐（enableMatch := false，与首页「暂停防护」按钮语义一致）
-- [12-22 19:32:35]ℹ️ ⏸ 防护已暂停（暂停期间不匹配不点击）
-- [12-22 19:32:35]ℹ️ 🧩 内嵌订阅已启用：id667的GKD订阅🚀（id=667 · 1014 款应用）
-- [12-22 19:32:35]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-22 19:32:35]ℹ️ 📦 厂商预装应用补充规则已合入本地订阅（批次 v7）：新增 10 款：com.hihonor.cloudmusic、com.hihonor.youku.video、com.hihonor.health、cn.longniu.pages、com.chuange.youjia、com.yxl.medicinemanager、com.zhaopin.social、com.douban.frodo、co
-- [12-22 19:32:35]ℹ️ 🛡️ 豆瓣开屏误触治理（#2237）：上游订阅坐标点击组已默认停用，官方安全规则（文本/控件面，无坐标）已合入本地订阅——需要坐标兜底可在订阅页按应用重开
-- [12-22 19:32:35]ℹ️ 🛡️ 微信朋友圈误触治理（#2302）：上游订阅朋友圈规则组已默认停用（头像启发式坐标 + 任意页返回键 = 误触源），官方精准版已合入本地订阅（默认关：文字/结构点击 + 隐藏广告标记坐标限 3 次 + 返回键只救广告落地页）——需要朋友圈广告跳过的请在订阅页开启官方组
-- [12-22 19:32:36]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
-- [12-22 19:32:38]ℹ️ 🔔 发现新版本 v2.1.48（顶部横幅已提示，下载见「版本」页）
-- [12-22 19:32:56]ℹ️ 🔌 无障碍服务已连接（SelectToSpeakService）· 引擎开始监听 
-- [12-22 19:32:56]ℹ️ ✅ 全局规则组审计：3 组启用、全局规则 4 条——开屏广告-全局链路健康（普通应用由全局组兜底命中）
-- [12-22 19:32:56]ℹ️ 🧱 规则未参与评估（com.android.settings）：已停用组[功能类-选默认USB连接方式] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-选默认USB连接方式"],"versionFilteredRules":0,"activityFilteredRules":0}
-- [12-22 19:32:56]ℹ️ ⏸️ 扫描未执行（matching_disabled）——引擎闸门拦截，广告不会被处理
-- [12-22 19:33:00]⚠️ 🔧 设置归一：匹配开关与总闸错位态已自动拉齐（enableMatch := true，与首页「暂停防护」按钮语义一致）
-- [12-22 19:33:20]ℹ️ ⚙️ 后台隐藏 → 开
-- [12-22 19:33:32]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:33:45]ℹ️ 🧭 应用暂无规则（com.smartisanos.security）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:33:48]ℹ️ 🧭 应用暂无规则（com.android.packageinstaller）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:33:48]ℹ️ 🧱 规则未参与评估（com.android.packageinstaller）：已停用组[功能类-自动安装应用/功能类-授权本次安装/功能类-继续安装高风险应用 等9组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动安装应用","功能类-授权本次安装","功能类-继续安装高风险应用","功能类-勾选[已了解应用风险检测结果]","功能类-InstallerX自动安装","功能类-确认[未查询到此应用的 ICP 核准信息]","功能类…
-- [12-22 19:33:51]ℹ️ 🧩 规则源就绪：1 个内嵌订阅已启用，规则引擎进入监听
-- [12-22 19:33:51]ℹ️ 📦 厂商预装应用补充规则已合入本地订阅（批次 v13）：新增 4 款：com.eg.android.AlipayGphone、cn.com.yunma.school.app、com.xunmeng.pinduoduo、com.ximalaya.ting.android；跳过 10 款（已有同名规则组，不覆盖）——可在订阅页查看或删除
-- [12-22 19:33:51]ℹ️ 🛡️ 豆瓣开屏误触治理（#2237）：上游订阅坐标点击组已默认停用，官方安全规则（文本/控件面，无坐标）已合入本地订阅——需要坐标兜底可在订阅页按应用重开
-- [12-22 19:33:51]ℹ️ 📦 豆瓣开屏规则已升级至 v6（#2921 跳不过根治）：合入 667 结构化跳过钮 + 坐标级联自愈（首点不中按 0.125/0.135/0.17/0.20 链式补点，宽屏剔除 0.10 误触档）+ 点击时长加固（≥150ms 防短手势不注册），安全文本/控件面原样保留——可在订阅页查看或停用
-- [12-22 19:33:51]ℹ️ 🔌 无障碍服务已连接（SelectToSpeakService）· 引擎开始监听 
-- [12-22 19:33:51]ℹ️ 📦 豆瓣开屏规则已升级至 v7（#3018/#2986 误触根治）：盲坐标级联已全量剪除（点进广告根治——宁可不跳绝不点进广告），保留安全点击/结构化跳过钮/互动广告标记三层——可在订阅页查看或停用
-- [12-22 19:33:51]ℹ️ 🛡️ 微信朋友圈误触治理（#2302）：上游订阅朋友圈规则组已默认停用（头像启发式坐标 + 任意页返回键 = 误触源），官方精准版已合入本地订阅（默认关：文字/结构点击 + 隐藏广告标记坐标限 3 次 + 返回键只救广告落地页）——需要朋友圈广告跳过的请在订阅页开启官方组
-- [12-22 19:33:51]ℹ️ 🛡️ 拼多多 back 误触治理（#2804）：上游订阅弹窗广告规则组已默认停用（返回键动作挂在首页主框架上——点个人中心被弹回首页的误触源），官方安全版已合入本地订阅（只点结构关闭钮，绝不按返回键）——需要弹窗跳过的请在订阅页开启安全版组
-- [12-22 19:33:51]ℹ️ 📦 微信小程序广告规则已升级至 v9（#2816 提速 + #2817 变体）：插屏广告命中即点（不再等 0.8 秒——恢复「开屏就跳」）+ 激励视频新增 vid 关闭钮变体——可在订阅页查看或停用
-- [12-22 19:33:51]ℹ️ 📦 微信朋友圈广告规则已默认开启（v13 批次，#3030/#2969/#2967 修复）：精准点击 + 隐藏广告标记坐标限 3 次 + 返回键只救广告落地页（误触红线原样）——不想跳朋友圈广告可在订阅规则页停用本组
-- [12-22 19:33:52]ℹ️ ✅ 全局规则组审计：3 组启用、全局规则 5 条——开屏广告-全局链路健康（普通应用由全局组兜底命中）
-- [12-22 19:34:08]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:34:25]ℹ️ 🧱 规则未参与评估（com.coolapk.market）：已停用组[分段广告-信息流广告/更新提示/权限提示-通知权限 等7组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["分段广告-信息流广告","更新提示","权限提示-通知权限","局部广告-[大家还下载了]应用推荐","局部广告-信息流广告","功能类-自动保存原图","功能类-消息已读自动[确定]"],"versionFilteredRules…
-- [12-22 19:35:43]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:35:43]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
-- [12-22 19:36:50]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
-- [12-22 19:38:18]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.coolapk.market）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:38:33]ℹ️ 🧭 应用暂无规则（com.android.browser）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:38:33]ℹ️ 🧱 规则未参与评估（com.android.browser）：已停用组[局部广告-关闭[个性推荐开启提示]/分段广告-主页信息流广告/局部广告-搜索结果页底部必应推荐卡片 等4组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告-关闭[个性推荐开启提示]","分段广告-主页信息流广告","局部广告-搜索结果页底部必应推荐卡片","分段广告-小说阅读页面广告"],"versionFilteredRules":0,"activityFilteredRu…
-- [12-22 19:38:42]ℹ️ 🧭 应用暂无规则（com.android.packageinstaller）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:38:42]ℹ️ 🧱 规则未参与评估（com.android.packageinstaller）：已停用组[功能类-自动安装应用/功能类-授权本次安装/功能类-继续安装高风险应用 等9组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动安装应用","功能类-授权本次安装","功能类-继续安装高风险应用","功能类-勾选[已了解应用风险检测结果]","功能类-InstallerX自动安装","功能类-确认[未查询到此应用的 ICP 核准信息]","功能类…
-- [12-22 19:39:15]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
-- [12-22 19:40:22]ℹ️ 🧭 应用暂无规则（com.android.permissioncontroller）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:40:22]ℹ️ 🧱 规则未参与评估（com.android.permissioncontroller）：已停用组[权限提示-定位权限/权限提示-vivo-指定媒体内容] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["权限提示-定位权限","权限提示-vivo-指定媒体内容"],"versionFilteredRules":0,"activityFilteredRules":0}
-- [12-22 19:40:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.waruan123.app）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:41:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.waruan123.app）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:42:25]ℹ️ ❓ 规则未命中（com.coolapk.market）：24 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×24 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.coolapk.market.view.webview.WebViewActivity","windowStartMs":1797939265821,"scans":24,"statuses":{"not_matched":24},"groups":["订阅667·开屏广告"],"…
-- [12-22 19:42:48]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.coolapk.market）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:43:38]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
-- [12-22 19:44:01]ℹ️ ❓ 规则未命中（com.coolapk.market）：81 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×77 · node_unavailable×4 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.coolapk.market.view.splash.SplashAdActivity","windowStartMs":1797939745600,"scans":81,"statuses":{"not_matched":77,"node_unavailable":4},"gro…
-- [12-22 19:44:12]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:44:27]ℹ️ 🧱 规则未参与评估（com.coolapk.market）：已停用组[分段广告-信息流广告/更新提示/权限提示-通知权限 等7组] · 当前页面(FeedDetailActivityV8)不适用规则 4 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["分段广告-信息流广告","更新提示","权限提示-通知权限","局部广告-[大家还下载了]应用推荐","局部广告-信息流广告","功能类-自动保存原图","功能类-消息已读自动[确定]"],"versionFilteredRules…
-- [12-22 19:45:36]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.coolapk.market）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:45:48]ℹ️ ❓ 规则未命中（com.coolapk.market）：24 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×24 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.coolapk.market.view.webview.WebViewActivity","windowStartMs":1797939841184,"scans":24,"statuses":{"not_matched":24},"groups":["订阅667·开屏广告"],"…
-- [12-22 19:46:08]ℹ️ 🧭 应用暂无规则（com.smartisanos.ideapills）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:48:49]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:48:49]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
-- [12-22 19:51:21]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.coolapk.market）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:54:59]ℹ️ 🧱 规则未参与评估（com.coolapk.market）：已停用组[分段广告-信息流广告/更新提示/权限提示-通知权限 等7组] · 当前页面(FeedDetailActivityV8)不适用规则 4 条 ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["分段广告-信息流广告","更新提示","权限提示-通知权限","局部广告-[大家还下载了]应用推荐","局部广告-信息流广告","功能类-自动保存原图","功能类-消息已读自动[确定]"],"versionFilteredRules…
-- [12-22 19:55:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.coolapk.market）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 19:55:19]ℹ️ 🧭 应用暂无规则（com.android.browser）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:55:19]ℹ️ 🧱 规则未参与评估（com.android.browser）：已停用组[局部广告-关闭[个性推荐开启提示]/分段广告-主页信息流广告/局部广告-搜索结果页底部必应推荐卡片 等4组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告-关闭[个性推荐开启提示]","分段广告-主页信息流广告","局部广告-搜索结果页底部必应推荐卡片","分段广告-小说阅读页面广告"],"versionFilteredRules":0,"activityFilteredRu…
-- [12-22 19:55:28]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 19:55:50]ℹ️ ❓ 规则未命中（com.coolapk.market）：159 轮评估未命中（节流汇总：2 窗口同款 · 自 1797939948590） · 组[订阅667·开屏广告] · not_matched×155 · node_unavailable×4 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.coolapk.market.view.photo.PhotoViewV16Activity","windowStartMs":1797939948590,"scans":159,"statuses":{"not_matched":155,"node_unavailable":4}…
-- [12-22 19:58:26]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
-- [12-22 19:58:56]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 20:00:05]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.coolapk.market）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:01:15]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
-- [12-22 20:01:23]ℹ️ 🧭 应用暂无规则（com.android.packageinstaller）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 20:01:24]ℹ️ 🧱 规则未参与评估（com.android.packageinstaller）：已停用组[功能类-自动安装应用/功能类-授权本次安装/功能类-继续安装高风险应用 等9组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动安装应用","功能类-授权本次安装","功能类-继续安装高风险应用","功能类-勾选[已了解应用风险检测结果]","功能类-InstallerX自动安装","功能类-确认[未查询到此应用的 ICP 核准信息]","功能类…
-- [12-22 20:01:58]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
-- [12-22 20:02:15]ℹ️ 🧱 规则未参与评估（com.baidu.netdisk）：已停用组[全屏广告-弹窗广告/局部广告-卡片广告/更新提示 等7组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["全屏广告-弹窗广告","局部广告-卡片广告","更新提示","权限提示-通知权限","评价提示","局部广告-悬浮广告","分段广告-暂不开启自动备份"],"versionFilteredRules":0,"activityFilt…
-- [12-22 20:02:23]ℹ️ ❓ 规则未命中（com.baidu.netdisk）：57 轮评估未命中 · 组[订阅667·开屏广告-全局] · not_matched×45 · node_unavailable×12 · 样本[规则0] ——上传日志可帮我们补规则 {"windowStartMs":1797940935298,"scans":57,"statuses":{"not_matched":45,"node_unavailable":12},"groups":["订阅667·开屏广告-全局"],"sampleRule":"规则0","sampleSelector":"[t…
-- [12-22 20:02:25]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.baidu.netdisk）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:03:20]ℹ️ ❓ 规则未命中（com.baidu.netdisk）：18 轮评估未命中 · 组[订阅667·开屏广告-全局] · not_matched×11 · node_unavailable×3 · MatchTimeout×4 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.baidu.sapi2.newlogin.activity.NewLoginHalfActivity","windowStartMs":1797940943772,"scans":18,"statuses":{"not_matched":11,"node_unavailable":…
-- [12-22 20:03:28]ℹ️ ❓ 规则未命中（com.baidu.netdisk）：71 轮评估未命中 · 组[订阅667·开屏广告-全局] · not_matched×69 · node_unavailable×1 · query_child_unavailable×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.baidu.netdisk.module.sharelink.ChainInfoActivity","windowStartMs":1797941000170,"scans":71,"statuses":{"not_matched":69,"node_unavailable":1,…
-- [12-22 20:03:28]ℹ️ 🧭 应用暂无规则（com.android.permissioncontroller）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 20:03:28]ℹ️ 🧱 规则未参与评估（com.android.permissioncontroller）：已停用组[权限提示-定位权限/权限提示-vivo-指定媒体内容] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["权限提示-定位权限","权限提示-vivo-指定媒体内容"],"versionFilteredRules":0,"activityFilteredRules":0}
-- [12-22 20:03:36]ℹ️ ❓ 规则未命中（com.baidu.netdisk）：46 轮评估未命中 · 组[订阅667·开屏广告-全局] · not_matched×40 · query_child_unavailable×1 · node_unavailable×5 · 样本[规则2] ——上传日志可帮我们补规则 {"activityId":"com.baidu.netdisk.TransferFileActivity","windowStartMs":1797941008178,"scans":46,"statuses":{"not_matched":40,"query_child_unavailable":1,"node_u…
-- [12-22 20:03:40]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.baidu.netdisk）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
-- [12-22 20:05:01]ℹ️ 🧭 应用暂无规则（top.hookvip.pro）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 20:05:37]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
-- [12-22 20:05:47]ℹ️ ❓ 规则未命中（com.baidu.netdisk）：30 轮评估未命中 · 组[订阅667·开屏广告-全局] · not_matched×14 · node_unavailable×10 · query_child_unavailable×1 · MatchTimeout×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.baidu.netdisk.TransferFileActivity","windowStartMs":1797941016725,"scans":30,"statuses":{"not_matched":14,"node_unavailable":10,"query_child_…
-- [12-22 20:06:22]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
-- [12-22 20:06:39]ℹ️ ❓ 规则未命中（com.quyuan.app）：129 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×127 · query_child_unavailable×2 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.quyuan.app.MainActivity","windowStartMs":1797939830810,"scans":129,"statuses":{"not_matched":127,"query_child_unavailable":2},"groups":["订阅66…
-- [12-22 20:06:44]ℹ️ 🧱 规则未参与评估（com.coolapk.market）：已停用组[分段广告-信息流广告/更新提示/权限提示-通知权限 等7组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["分段广告-信息流广告","更新提示","权限提示-通知权限","局部广告-[大家还下载了]应用推荐","局部广告-信息流广告","功能类-自动保存原图","功能类-消息已读自动[确定]"],"versionFilteredRules…
-- [12-22 20:07:37]ℹ️ ❓ 规则未命中（com.coolapk.market）：528 轮评估未命中（节流汇总：9 窗口同款 · 自 1797940550710） · 组[订阅667·开屏广告] · not_matched×512 · node_unavailable×16 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.coolapk.market.view.webview.WebViewActivity","windowStartMs":1797940550710,"scans":528,"statuses":{"not_matched":512,"node_unavailable":16},"…
-- [12-22 20:07:37]ℹ️ ❓ 规则未命中（com.waruan123.app）：35 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×30 · node_unavailable×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.waruan123.app.main","windowStartMs":1797939623694,"scans":35,"statuses":{"not_matched":30,"node_unavailable":5},"groups":["订阅667·开屏广告-全局","订阅…
-- [12-22 20:07:37]ℹ️ ❓ 规则未命中（com.quyuan.app）：60 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×55 · node_unavailable×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.quyuan.app.MainActivity","windowStartMs":1797941199996,"scans":60,"statuses":{"not_matched":55,"node_unavailable":5},"groups":["订阅667·开屏广告-全局…
-- [12-22 20:07:37]ℹ️ ❓ 规则未命中（com.baidu.netdisk）：24 轮评估未命中 · 组[订阅667·开屏广告-全局] · not_matched×24 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.baidu.netdisk.ui.preview.OpenFileDialog","windowStartMs":1797941147997,"scans":24,"statuses":{"not_matched":24},"groups":["订阅667·开屏广告-全局"],"s…
-- [12-22 20:07:37]ℹ️ ❓ 规则未命中（top.hookvip.pro）：70 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×65 · node_unavailable×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"top.hookvip.pro.app.activity.SplashActivity","windowStartMs":1797941058688,"scans":70,"statuses":{"not_matched":65,"node_unavailable":5},"groups"…
+- [12-25 17:45:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 17:46:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 17:47:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 17:48:16]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 17:49:17]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 17:50:17]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 17:51:16]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 17:51:47]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 17:51:48]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 18:02:08]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 18:12:09]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 18:13:31]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 18:21:50]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 18:22:09]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 18:34:22]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 18:37:51]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 18:37:57]ℹ️ 🧭 应用暂无规则（com.android.contacts）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 18:37:57]ℹ️ 🧱 规则未参与评估（com.android.contacts）：已停用组[全屏广告-弹窗广告/更新提示] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["全屏广告-弹窗广告","更新提示"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-25 18:38:02]ℹ️ 🧭 应用暂无规则（com.android.server.telecom）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 18:38:02]ℹ️ 🧱 规则未参与评估（com.android.incallui）：已停用组[功能类-接通话时自动[录音]/功能类-通话时自动开[免提]] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-接通话时自动[录音]","功能类-通话时自动开[免提]"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-25 18:39:24]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 18:40:30]ℹ️ 🧭 应用暂无规则（com.smartisanos.appstore）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 18:40:43]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 18:43:28]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 18:44:32]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 18:44:33]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 19:06:12]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 19:06:15]ℹ️ 🧭 应用暂无规则（com.android.contacts）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 19:06:15]ℹ️ 🧱 规则未参与评估（com.android.contacts）：已停用组[全屏广告-弹窗广告/更新提示] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["全屏广告-弹窗广告","更新提示"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-25 19:06:16]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 19:06:19]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：已停用组[局部广告/更新提示-关闭更新弹窗/功能类-自动[查看原图] 等30组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告","更新提示-关闭更新弹窗","功能类-自动[查看原图]","权限提示-通知权限","功能类-自动勾选原图","其他-休息提醒","全屏广告-小组件弹窗","全屏广告","权限提示-录音权限","权限提示-通讯录权限","…
+- [12-25 19:06:27]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：439 轮评估未命中（节流汇总：16 窗口同款 · 自 1798191489935） · 组[订阅667·开屏广告] · not_matched×435 · node_unavailable×4 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.detail.ultra.ui.UltraDetailActivity","windowStartMs":1798191489935,"scans":439,"statuses":{"not_matched":435,"node_unava…
+- [12-25 19:06:30]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 19:07:31]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 19:08:31]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 19:09:39]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 19:10:39]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 19:12:27]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 19:16:30]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：337 轮评估未命中（节流汇总：12 窗口同款 · 自 1798196787389） · 组[订阅667·开屏广告] · not_matched×332 · node_unavailable×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1798196787389,"scans":337,"statuses":{"not_matched":332,"node_unavailable":5},"groups…
+- [12-25 19:16:53]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 19:17:05]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 19:17:08]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 19:17:09]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 19:19:18]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 19:31:41]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 19:31:46]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：已停用组[局部广告/更新提示-关闭更新弹窗/功能类-自动[查看原图] 等30组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告","更新提示-关闭更新弹窗","功能类-自动[查看原图]","权限提示-通知权限","功能类-自动勾选原图","其他-休息提醒","全屏广告-小组件弹窗","全屏广告","权限提示-录音权限","权限提示-通讯录权限","…
+- [12-25 19:31:54]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：98 轮评估未命中（节流汇总：3 窗口同款 · 自 1798197390385） · 组[订阅667·开屏广告] · not_matched×96 · node_unavailable×2 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.minigame.merge.miniapphost.placeholder.MiniGameActivity1","windowStartMs":1798197390385,"scans":98,"statuses":{"not_matched":96,"node_unavail…
+- [12-25 19:31:57]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 19:32:08]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 19:32:57]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 19:33:20]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 20:09:03]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 20:09:03]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 20:52:28]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 20:53:35]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 21:01:44]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 21:01:50]ℹ️ ❓ 规则未命中（com.coolapk.market）：468 轮评估未命中（节流汇总：3 窗口同款 · 自 1798157609105） · 组[订阅667·开屏广告] · not_matched×464 · node_unavailable×4 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.coolapk.market.view.main.MainActivity","windowStartMs":1798157609105,"scans":468,"statuses":{"not_matched":464,"node_unavailable":4},"groups"…
+- [12-25 21:01:50]ℹ️ ❓ 规则未命中（com.follow.clash）：40 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×40 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.follow.clash.MainActivity","windowStartMs":1798121549941,"scans":40,"statuses":{"not_matched":40},"groups":["订阅667·开屏广告-全局","订阅667·更新提示-全局","…
+- [12-25 21:01:50]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：148 轮评估未命中（节流汇总：5 窗口同款 · 自 1798198314701） · 组[订阅667·开屏广告] · not_matched×148 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1798198314701,"scans":148,"statuses":{"not_matched":148},"groups":["订阅667·开屏广告"],"sam…
+- [12-25 21:01:50]ℹ️ ❓ 规则未命中（com.example.dudian.dudian）：1361 轮评估未命中（节流汇总：15 窗口同款 · 自 1798183856499） · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×1138 · node_unavailable×173 · MatchTimeout×48 · query_c {"activityId":"com.example.dudian.dudian.editing.EditingPreviewActivity","windowStartMs":1798183856499,"scans":1361,"statuses":{"not_matched":1138,"node_unavail…
+- [12-25 21:01:50]ℹ️ ❓ 规则未命中（com.manguo.me）：31 轮评估未命中 · 组[订阅667·青少年模式-全局 / 订阅667·开屏广告-全局 / 订阅667·更新提示-全局] · not_matched×8 · query_child_unavailable×8 · node_unavailable×2 · MatchTimeout×13 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"org.telegram.ui.LaunchActivity","windowStartMs":1798121539966,"scans":31,"statuses":{"not_matched":8,"query_child_unavailable":8,"node_unavailabl…
+- [12-25 21:01:50]ℹ️ ❓ 规则未命中（com.miduoyin.miduoyin）：25 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×20 · MatchTimeout×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.miduoyin.miduoyin.MainActivity","windowStartMs":1798122002599,"scans":25,"statuses":{"not_matched":20,"MatchTimeout":5},"groups":["订阅667·开屏广告…
+- [12-25 21:01:50]ℹ️ ❓ 规则未命中（com.doys.masocloud）：374 轮评估未命中（节流汇总：4 窗口同款 · 自 1798123231989） · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×361 · MatchTimeout×5 · query_child_unavailable×8 · 样本[规则0] ——上传日 {"activityId":"doys.aupsmobile.MainActivity","windowStartMs":1798123231989,"scans":374,"statuses":{"not_matched":361,"MatchTimeout":5,"query_child_unavailable":…
+- [12-25 21:01:50]ℹ️ ❓ 规则未命中（com.dothantech.android.weida）：30 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×20 · node_unavailable×5 · MatchTimeout×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.dothantech.weidacore.main.PrintLabelActivity","windowStartMs":1798157489716,"scans":30,"statuses":{"not_matched":20,"node_unavailable":5,"Mat…
+- [12-25 21:01:50]ℹ️ ❓ 规则未命中（com.larus.nova）：90 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×81 · node_unavailable×4 · MatchTimeout×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.larus.home.impl.MainActivity","windowStartMs":1798124020392,"scans":90,"statuses":{"not_matched":81,"node_unavailable":4,"MatchTimeout":5},"g…
+- [12-25 21:01:50]ℹ️ ❓ 规则未命中（com.hkanC300000V260705.T155858）：25 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×3 · node_unavailable×13 · MatchTimeout×9 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.salmon.film.video.ui.detail.VodDetailActivity","windowStartMs":1798171838104,"scans":25,"statuses":{"not_matched":3,"node_unavailable":13,"Ma…
+- [12-25 21:04:25]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 21:04:26]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
+- [12-25 21:05:00]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 21:06:56]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 21:08:01]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 21:10:17]ℹ️ 🧭 应用暂无规则（com.smartisanos.music）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 21:10:57]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 21:11:05]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 21:15:15]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 21:15:15]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 21:15:23]ℹ️ 🧱 规则未参与评估（com.ss.android.ugc.aweme）：已停用组[局部广告/更新提示-关闭更新弹窗/功能类-自动[查看原图] 等30组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["局部广告","更新提示-关闭更新弹窗","功能类-自动[查看原图]","权限提示-通知权限","功能类-自动勾选原图","其他-休息提醒","全屏广告-小组件弹窗","全屏广告","权限提示-录音权限","权限提示-通讯录权限","…
+- [12-25 21:15:31]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：85 轮评估未命中（节流汇总：1 窗口同款 · 自 1798204523415） · 组[订阅667·开屏广告] · not_matched×84 · node_unavailable×1 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.detail.ultra.ui.UltraDetailActivity","windowStartMs":1798204523415,"scans":85,"statuses":{"not_matched":84,"node_unavail…
+- [12-25 21:15:33]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.ss.android.ugc.aweme）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 21:16:17]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 21:54:36]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 21:54:41]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 21:55:15]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 22:16:13]ℹ️ 🧭 应用暂无规则（com.smartisanos.keyguard）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 22:16:13]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 22:16:23]ℹ️ 🧱 规则未参与评估（com.coolapk.market）：已停用组[分段广告-信息流广告/更新提示/权限提示-通知权限 等7组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["分段广告-信息流广告","更新提示","权限提示-通知权限","局部广告-[大家还下载了]应用推荐","局部广告-信息流广告","功能类-自动保存原图","功能类-消息已读自动[确定]"],"versionFilteredRules…
+- [12-25 22:16:32]ℹ️ ❓ 规则未命中（com.coolapk.market）：96 轮评估未命中（节流汇总：1 窗口同款 · 自 1798208183851） · 组[订阅667·开屏广告] · not_matched×92 · node_unavailable×4 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.coolapk.market.view.splash.SplashAdActivity","windowStartMs":1798208183851,"scans":96,"statuses":{"not_matched":92,"node_unavailable":4},"gro…
+- [12-25 22:16:33]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.coolapk.market）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:16:50]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 22:17:34]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.coolapk.market）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:18:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.coolapk.market）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:19:37]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.coolapk.market）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:19:44]ℹ️ 🧱 规则未参与评估（com.android.settings）：已停用组[功能类-选默认USB连接方式] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-选默认USB连接方式"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-25 22:20:07]ℹ️ 🧱 规则未参与评估（com.larus.nova）：已停用组[功能类-自动创建新对话/全屏广告] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动创建新对话","全屏广告"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-25 22:20:16]ℹ️ ❓ 规则未命中（com.larus.nova）：70 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · node_unavailable×33 · not_matched×37 ——上传日志可帮我们补规则 {"activityId":"com.larus.home.impl.MainActivity","windowStartMs":1798208408822,"scans":70,"statuses":{"node_unavailable":33,"not_matched":37},"groups":["订阅667·开…
+- [12-25 22:20:17]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.larus.nova）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:20:39]ℹ️ ⏸️ 扫描未执行（screen_not_interactive）——引擎闸门拦截，广告不会被处理
+- [12-25 22:21:30]ℹ️ ❓ 规则未命中（com.larus.nova）：15 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×6 · MatchTimeout×9 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.larus.home.impl.MainActivity","windowStartMs":1798208416911,"scans":15,"statuses":{"not_matched":6,"MatchTimeout":9},"groups":["订阅667·开屏广告-全局…
+- [12-25 22:21:35]ℹ️ 🧭 应用暂无规则（com.android.permissioncontroller）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 22:21:35]ℹ️ 🧱 规则未参与评估（com.android.permissioncontroller）：已停用组[权限提示-定位权限/权限提示-vivo-指定媒体内容] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["权限提示-定位权限","权限提示-vivo-指定媒体内容"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-25 22:21:48]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.larus.nova）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:22:49]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.larus.nova）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:23:49]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.larus.nova）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:24:24]ℹ️ 🧱 规则未参与评估（com.follow.clash）：已停用组[功能类-节点自动测延迟] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-节点自动测延迟"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-25 22:24:32]ℹ️ ❓ 规则未命中（com.follow.clash）：140 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×126 · node_unavailable×14 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.follow.clash.MainActivity","windowStartMs":1798208664222,"scans":140,"statuses":{"not_matched":126,"node_unavailable":14},"groups":["订阅667·开屏…
+- [12-25 22:24:35]ℹ️ ⏸️ 扫描未执行（rules_not_alive · com.follow.clash）——全部规则已超时/限次，广告不会被处理（页面切换后自动恢复）
+- [12-25 22:24:35]ℹ️ 🧱 规则未参与评估（com.android.systemui）：已停用组[功能类-自动允许网易云音乐共享整个屏幕/功能类-自动允许白描共享整个屏幕/功能类-自动允许QQ音乐共享整个屏幕 等5组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["功能类-自动允许网易云音乐共享整个屏幕","功能类-自动允许白描共享整个屏幕","功能类-自动允许QQ音乐共享整个屏幕","功能类-自动允许USB调试","功能类-自动允许无线调试(真我📱)"],"versionFilteredR…
+- [12-25 22:24:40]ℹ️ ❓ 规则未命中（com.follow.clash）：35 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · node_unavailable×5 · not_matched×22 · MatchTimeout×8 ——上传日志可帮我们补规则 {"activityId":"com.follow.clash.MainActivity","windowStartMs":1798208672618,"scans":35,"statuses":{"node_unavailable":5,"not_matched":22,"MatchTimeout":8},"grou…
+- [12-25 22:24:48]ℹ️ ❓ 规则未命中（com.follow.clash）：160 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×140 · node_unavailable×20 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.follow.clash.MainActivity","windowStartMs":1798208680800,"scans":160,"statuses":{"not_matched":140,"node_unavailable":20},"groups":["订阅667·开屏…
+- [12-25 22:25:07]ℹ️ 🧭 应用暂无规则（com.quark.browser）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 22:25:08]ℹ️ 🧱 规则未参与评估（com.quark.browser）：已停用组[其他-设置默认浏览器提示/更新提示/全屏广告-弹窗广告 等4组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["其他-设置默认浏览器提示","更新提示","全屏广告-弹窗广告","局部广告"],"versionFilteredRules":0,"activityFilteredRules":0}
+- [12-25 22:27:37]ℹ️ 🧭 应用暂无规则（com.android.recentspsp）：引擎不对其执行扫描（若遇广告未跳过，请上传日志帮助补规则）
+- [12-25 22:28:13]ℹ️ ❓ 规则未命中（com.follow.clash）：35 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×25 · node_unavailable×5 · MatchTimeout×5 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.follow.clash.MainActivity","windowStartMs":1798208688922,"scans":35,"statuses":{"not_matched":25,"node_unavailable":5,"MatchTimeout":5},"grou…
+- [12-25 22:28:23]ℹ️ 🧱 规则未参与评估（com.coolapk.market）：已停用组[分段广告-信息流广告/更新提示/权限提示-通知权限 等7组] ——该App部分广告场景可能因此未被处理，上传日志可帮我们定位 {"incompatibleGroups":[],"disabledGroups":["分段广告-信息流广告","更新提示","权限提示-通知权限","局部广告-[大家还下载了]应用推荐","局部广告-信息流广告","功能类-自动保存原图","功能类-消息已读自动[确定]"],"versionFilteredRules…
+- [12-25 22:28:24]ℹ️ ❓ 规则未命中（com.coolapk.market）：12 轮评估未命中 · 组[订阅667·开屏广告] · node_unavailable×4 · not_matched×8 ——上传日志可帮我们补规则 {"activityId":"com.coolapk.market.view.main.MainActivity","windowStartMs":1798208192657,"scans":12,"statuses":{"node_unavailable":4,"not_matched":8},"groups":["…
+- [12-25 22:28:39]ℹ️ 🔔 发现新版本 v2.1.76（顶部横幅已提示，下载见「版本」页）
+- [12-25 22:29:08]ℹ️ ❓ 规则未命中（com.ss.android.ugc.aweme）：6 轮评估未命中（节流汇总：1 窗口同款 · 自 1798204531491） · 组[订阅667·开屏广告] · not_matched×6 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.ss.android.ugc.aweme.main.MainActivity","windowStartMs":1798204531491,"scans":6,"statuses":{"not_matched":6},"groups":["订阅667·开屏广告"],"sampleR…
+- [12-25 22:29:08]ℹ️ ❓ 规则未命中（com.coolapk.market）：68 轮评估未命中 · 组[订阅667·开屏广告] · not_matched×60 · node_unavailable×8 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.coolapk.market.view.splash.SplashAdActivity","windowStartMs":1798208904522,"scans":68,"statuses":{"not_matched":60,"node_unavailable":8},"gro…
+- [12-25 22:29:08]ℹ️ ❓ 规则未命中（com.larus.nova）：94 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×80 · node_unavailable×8 · query_child_unavailable×6 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.larus.home.impl.MainActivity","windowStartMs":1798208490058,"scans":94,"statuses":{"not_matched":80,"node_unavailable":8,"query_child_unavail…
+- [12-25 22:29:08]ℹ️ ❓ 规则未命中（com.follow.clash）：85 轮评估未命中 · 组[订阅667·开屏广告-全局 / 订阅667·更新提示-全局 / 订阅667·青少年模式-全局] · not_matched×75 · node_unavailable×10 · 样本[规则0] ——上传日志可帮我们补规则 {"activityId":"com.follow.clash.MainActivity","windowStartMs":1798208893188,"scans":85,"statuses":{"not_matched":75,"node_unavailable":10},"groups":["订阅667·开屏广告…
 
 ## 4. 异常与失败
-- [12-22 19:32:35] 🔧 设置归一：匹配开关与总闸错位态已自动拉齐（enableMatch := false，与首页「暂停防护」按钮语义一致）
-- [12-22 19:33:00] 🔧 设置归一：匹配开关与总闸错位态已自动拉齐（enableMatch := true，与首页「暂停防护」按钮语义一致）
+（窗口内无警告/错误级记录）
 - 上次崩溃堆栈: 无
 
 ## 5. 统计摘要
-- 详细窗口(120 条内): 执行动作 0 · 动作失败 0 · 匹配未命中汇总 15 · 记录共 90 条
-- 失败原因链: 规则未参与评估 15 · 点击后广告疑似仍在 0 · 引擎闸门拦截 19
-- 检出通道窗口: 地板补偿派发 1088 次
-- 应用触发榜: 暂无触发
+- 详细窗口(120 条内): 执行动作 0 · 动作失败 0 · 匹配未命中汇总 26 · 记录共 120 条
+- 失败原因链: 规则未参与评估 15 · 点击后广告疑似仍在 0 · 引擎闸门拦截 47
+- 匹配性能窗口(最近样本): 事件→动作 29/53(n=5) · 事件→首扫 643/1861(n=64) · 动作API耗时 37/41(n=5)（p50/p95, ms）
+- 检出通道窗口: 命中 n=5〔event 3 · root 2〕｜地板补偿派发 15888 次
+- 应用触发榜: 酷安(com.coolapk.market) 9 次（动作执行口径，非确认跳过）
+- 应用触发榜: 芒果客户端(com.manguo.me) 4 次（动作执行口径，非确认跳过）
+- 应用触发榜: appstore(com.maidang.appstore) 4 次（动作执行口径，非确认跳过）
+- 应用触发榜: djyz(com.lutongnet.mobile.qqdj.zyjd.djyz) 2 次（动作执行口径，非确认跳过）
 
 ## 6. 日志说明
 - 采集范围: 详细引擎日志表(上限 1200 条,本次取最近 120 条) + 触发记录表(上限 500 条,本次取 30 条) + 崩溃存档(≤20 份,非删除式读取)
