@@ -22,5 +22,5 @@ versionCode: 100900
 
 - versionName：2.1.77 · versionCode：100900
 - 签名证书 SHA-256：`05ada6e3f7a4fc6bf77449611c24f51e1ef4caa0a91a5cdd02c4d877738e6f79`
-- APK：`adshield-v2.1.77.apk` · __APK_SIZE__ bytes · SHA-256 `__APK_SHA256__`
+- APK：`adshield-v2.1.77.apk` · 5424368 bytes · SHA-256 `998092b1947bb98b592cf019570ab3ef4cc75217454d2ed175a7e38baae2a1dc`
 - 完整版本差异（v2.1.76 → v2.1.77）：[docs/release-diff-v2176-to-v2177.md](../docs/release-diff-v2176-to-v2177.md)
