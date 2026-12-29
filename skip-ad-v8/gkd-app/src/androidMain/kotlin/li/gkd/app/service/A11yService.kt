@@ -336,6 +336,19 @@ abstract class A11yService : AccessibilityService(), AndroidAutomationSession {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        // v2.1.78：运行时自身签名校验（对照参考实现的安装来源校验）——非官方签名
+        // 的改版/重打包不启动规则引擎（服务虽显示已开启，但全程不读树不点击），
+        // 防止第三方下载站改版冒充本应用被查杀后拖累同一包名的官方包。
+        if (!li.gkd.app.platform.OfficialSignature.isOfficialPackage()) {
+            LogUtils.w("onServiceConnected blocked: unofficial package signature")
+            EngineEventLogWriter.log(
+                kind = "signature_rejected",
+                level = 1,
+                message = "🚫 检测到非官方签名安装包——无障碍规则执行已停用；请从 Gitee/GitHub 官方渠道下载正版",
+            )
+            ToastUtils.show("此安装包不是官方发布，跳过功能已停用——请从 Gitee/GitHub 官方渠道重新下载")
+            return
+        }
         LogUtils.i("onA11yConnected -> ${this::class.simpleName}")
         val selfComponent = this::class.componentName
         val preferred = preferredComponent

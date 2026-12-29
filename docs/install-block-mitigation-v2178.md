@@ -49,6 +49,10 @@
 5. **补齐系统事件恢复入口**（对照参考实现）
    - `BootReceiver` 除 `BOOT_COMPLETED` / `MY_PACKAGE_REPLACED` 外，增 `USER_UNLOCKED`、`QUICKBOOT_POWERON`，均走 `recoverA11yAfterSystemEvent`（不改安装拦截，但提升更新/解锁后无障碍存活）。
 6. **帮助文案联动**：无障碍帮助中「保存到文件管理器」改为「先到版本页点保存安装包到下载目录 → 文件管理 → 下载」，并指向版本页新弹窗。
+7. **运行时自身签名校验（对照参考实现的安装来源校验）**
+   - 新增 `OfficialSignaturePolicy`（纯策略，jvmTest 锁死）+ `OfficialSignature`（读取当前包签名证书）；
+   - `A11yService.onServiceConnected()` 与 `AutomationService.tryConnect()` 入口校验：发布包签名不匹配官方证书 `05ada6e3…` → 不启动规则引擎/不建特权通道，Toast「此安装包不是官方发布，跳过功能已停用」并记 `signature_rejected` 日志；debug 包放行用于本地开发；
+   - 目的：第三方下载站/网盘仍在分发旧包（v8.x 等），若其中混入被重签加料的改版，被举报/查杀会把同一包名 `com.zai.adshield` 拉进反诈/病毒名单、连累官方新版安装——自校验让改版无法运行核心功能，并作为申诉整改/防冒充证据。
 
 ## 四、用户临时自救步骤（可直接转发）
 
