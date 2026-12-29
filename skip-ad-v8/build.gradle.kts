@@ -510,9 +510,10 @@ plugins {
 // ⑤ 触摸优化/伴生服务清单 enabled=false 默认隐藏，需要时动态启用并等系统重新注册；
 //    H5 无障碍帮助补「开关能点但马上弹回 → 用文件管理器走系统安装器覆盖安装」提示；
 // ⑥ 新增 A11yEnableFlowSimulationTest 13 项纯 JVM 模拟测试。
-extra["gkdVersionName"] = "2.1.77" + project.gitInfo.versionNameSuffix.orEmpty()
+// v2.1.78（101000）：安装拦截整改 + 运行时自签名校验测试构建（正式发版前测试版）
+extra["gkdVersionName"] = "2.1.78" + project.gitInfo.versionNameSuffix.orEmpty()
 
-extra["gkdVersionCode"] = 100900
+extra["gkdVersionCode"] = 101000
 
 object Cfg {
     val compileSdk
