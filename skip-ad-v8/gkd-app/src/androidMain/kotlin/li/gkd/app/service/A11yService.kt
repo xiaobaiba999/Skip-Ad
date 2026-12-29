@@ -389,7 +389,11 @@ abstract class A11yService : AccessibilityService(), AndroidAutomationSession {
         attachKeepAliveOverlay()
         ToastUtils.show(Res.string.a11y_started.getSync())
         AndroidAutomationSessions.onA11yConnected(this)
-        momentsVision = li.gkd.app.matching.moments.WechatMomentsVisionSkipper(this).also { it.start() }
+        // v2.1.78：朋友圈连续截屏识别改为默认关闭（opt-in）——减少后台截屏行为，
+        // 降低被厂商安全云误判为截屏木马/高风险的概率（参考实现/GKD 均无连续截屏）。
+        if (SettingsRepository.settings.value.enableMomentsVisionSkip) {
+            momentsVision = li.gkd.app.matching.moments.WechatMomentsVisionSkipper(this).also { it.start() }
+        }
         CompanionServiceController.update()
         EngineEventLogWriter.log(
             kind = "service_connected",
@@ -397,6 +401,24 @@ abstract class A11yService : AccessibilityService(), AndroidAutomationSession {
             detail = "component=$selfComponent,preferred=$preferred," +
                 "enableMatch=${SettingsRepository.settings.value.enableMatch},automator=${SettingsRepository.settings.value.enableAutomator}",
         )
+    }
+
+    /**
+     * v2.1.78：H5 首页「微信朋友圈截图识别（实验）」开关即时启停——
+     * 开：立即启动 900ms 截屏轮询；关：立即停止并置空（不再持有截屏循环）。
+     * 仅本实例已连接时生效；未连接时只改设置，下次连接按设置决定是否启动。
+     */
+    fun updateMomentsVisionSkipper(enabled: Boolean) {
+        if (instance !== this || destroyed) return
+        if (enabled) {
+            if (momentsVision == null) {
+                momentsVision =
+                    li.gkd.app.matching.moments.WechatMomentsVisionSkipper(this).also { it.start() }
+            }
+        } else {
+            momentsVision?.stop()
+            momentsVision = null
+        }
     }
 
     override fun onDestroy() {

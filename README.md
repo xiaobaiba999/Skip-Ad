@@ -10,6 +10,8 @@
 
 > ✅ **v2.1.77 已发布（2026-12-26）**：修复更新后无障碍开启不了——受控重启（移除→延时→补回）竞态根治、系统回收不再误关总闸并按 10 秒限频自动重绑、覆盖安装（MY_PACKAGE_REPLACED）后按用户意图恢复无障碍登记、内部无障碍入口默认隐藏（列表只留「开屏卫士」）、服务连上同时恢复总闸与匹配（开启即守护）；H5 帮助补充系统安装器覆盖安装引导。**v2.1.75 因朋友圈仍不跳过已召回，请勿安装 v2.1.75。**
 
+> ⚠️ **安装时系统提示「发现风险 / 诈骗应用 / 病毒 / 开发者未验证」？** 这是部分厂商安全云对侧载新版的误报 + Android 17 开发者验证（ADV）策略，**不是安装包损坏**（v2.1.77 与 v2.1.76 同签名、同权限，拦截早于本版发布）。临时放行：① 小米/Redmi：设置 → 应用设置 → 安全守护 → 关闭「安全守护」（或安装页右上角 → 纯净模式 → 授权单次安装）；② 华为/荣耀：设置 → 系统和更新 → 纯净模式 → 关闭「增强防护」；③ 从 Gitee Releases 下载 APK 到「下载」目录，用「文件管理」打开覆盖安装。完整分品牌步骤与根治方案见 [docs/install-block-mitigation-v2178.md](docs/install-block-mitigation-v2178.md)。
+
 [![最新版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v2.1.77-blue?style=flat-square)](#%EF%B8%8F-%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%AE%89%E8%A3%85)
 [![最新发布](https://img.shields.io/github/v/release/xiaobaiba999/Skip-Ad?style=flat-square&label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83)](https://github.com/xiaobaiba999/Skip-Ad/releases/latest)
 [![APK](https://img.shields.io/badge/APK-5.1MB-orange?style=flat-square)](#%EF%B8%8F-%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%AE%89%E8%A3%85)

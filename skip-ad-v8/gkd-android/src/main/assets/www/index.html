@@ -108,6 +108,16 @@
           </div>
           <label class="switch"><input type="checkbox" id="toggle-hide-recent"><span class="slider"></span></label>
         </div>
+        <!-- v2.1.78 微信朋友圈连续截屏识别（v2.1.76 引入）改为默认关闭的可选实验能力：
+             减少后台截屏行为、降低厂商安全云误判风险（参考实现与 GKD 均无后台连续截屏）；
+             常规规则跳过不受影响，需要空节点树朋友圈兜底时可手动开启。 -->
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">微信朋友圈截图识别（实验）</span>
+            <div class="sub-note" style="margin:2px 0 0">默认关闭：开启后仅在微信朋友圈页每 900ms 截屏识别「广告 ⌄」并点击（应对纯图片/空节点树广告）；<b class="hl">关闭可减少后台截屏</b>，降低系统安全误判风险。常规规则跳过不受影响</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-moments-vision"><span class="slider"></span></label>
+        </div>
       </div>
     </section>
 
@@ -230,7 +240,14 @@
           <div class="progress-text" id="page-progress-text">正在连接下载源…</div>
         </div>
         <button class="btn btn-primary btn-block" id="page-dl-btn" style="display:none;margin-top:10px">下载更新</button>
+        <!-- v2.1.78：保存已校验安装包到公共「下载」目录（文件管理器可找到；
+             被系统安全守护/纯净模式拦截时可走系统安装器覆盖安装） -->
+        <button class="btn btn-ghost btn-block" id="page-save-apk-btn" style="display:none;margin-top:8px">保存安装包到下载目录</button>
         <div class="fb-result" id="page-dl-note" style="display:none"></div>
+        <div class="sub-note" id="page-install-help-tip" style="display:none;margin-top:8px">
+          安装时提示「发现风险 / 诈骗应用 / 病毒 / 开发者未验证」？
+          <a href="javascript:void(0)" id="link-install-help" class="hl">点此查看解决办法</a>
+        </div>
         <!-- v2.1.22：下载期间系统通知栏同步显示进度（AutoUpdateProject 式
              版本通知提醒——完成后点通知即可安装） -->
         <div class="sub-note" id="page-dl-tip" style="display:none;margin-top:8px">下载时通知栏同步显示进度，完成后<b class="hl">点通知即可安装</b>（也可在下方按钮安装）</div>

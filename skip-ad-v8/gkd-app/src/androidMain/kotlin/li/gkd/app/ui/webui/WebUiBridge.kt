@@ -335,6 +335,11 @@ class WebUiBridge(activity: MainActivity) {
             // 与设置本体同写（ServiceController.setStatusEnabled 全链），
             // 常驻通知栏实时显示守护状态，防系统杀后台兼一眼知岗哨。
             "statusService" -> li.gkd.app.platform.service.ServiceController.setStatusEnabled(value)
+            // v2.1.78 微信朋友圈截图识别（实验，默认关）：设置本体 + 已连接服务即时启停
+            "momentsVision" -> {
+                SettingsRepository.updateSettings { it.copy(enableMomentsVisionSkip = value) }
+                li.gkd.app.service.A11yService.instance?.updateMomentsVisionSkipper(value)
+            }
         }
         if (key != null) {
             val label =
@@ -347,6 +352,7 @@ class WebUiBridge(activity: MainActivity) {
                     "actionToastCompact" -> "触发提示小气泡"
                     "actionToastClassic" -> "经典提示样式"
                     "matchAllowMode" -> "仅名单内生效"
+                    "momentsVision" -> "微信朋友圈截图识别（实验）"
                     else -> key
                 }
             EngineEventLogWriter.log(
@@ -1891,6 +1897,45 @@ class WebUiBridge(activity: MainActivity) {
         return if (ok) "{\"ok\":true}" else "{\"ok\":false,\"error\":\"无法拉起安装（请允许安装未知应用）\"}"
     }
 
+    /**
+     * v2.1.78：把已下载且通过四重校验的更新包另存到公共「下载」目录，返回文件名。
+     * 背景：应用内下载落在私有缓存（adshield-update.apk），文件管理器找不到——
+     * 用户无法按帮助里的「系统安装器覆盖安装」自救；同时把 APK 交给文件管理或
+     * 系统安装器安装（参考实现/GKD 同款指引）也能绕开应用内自更新被安全守护
+     * 额外关注的问题。失败/超时均返回 JSON 错误，不阻塞桥线程（8s 上限）。
+     */
+    @JavascriptInterface
+    fun saveUpdateApkToDownloads(): String =
+        runBridge("{\"ok\":false,\"error\":\"保存超时，请稍后重试\"}", timeoutMs = 8000L) {
+            val file = UpdateDownload.targetFile()
+            if (!file.exists()) {
+                return@runBridge "{\"ok\":false,\"error\":\"安装包不存在，请先下载更新\"}"
+            }
+            if (!UpdateDownload.isVerified(file)) {
+                return@runBridge "{\"ok\":false,\"reason\":\"verifying\",\"error\":\"正在校验安装包，请稍候再点保存\"}"
+            }
+            val named = java.io.File(file.parentFile, "adshield-v${META.versionName}.apk")
+            val source =
+                try {
+                    if (named.exists()) named.delete()
+                    file.copyTo(named, overwrite = true)
+                    named
+                } catch (_: Throwable) {
+                    file
+                }
+            try {
+                when (val r = li.gkd.app.storage.saveToDownloads(source)) {
+                    is li.gkd.app.platform.PlatformResult.Success ->
+                        "{\"ok\":true,\"name\":" + WebUiState.jsonStr(r.value) +
+                            ",\"path\":" + WebUiState.jsonStr("下载/" + r.value) + "}"
+                    li.gkd.app.platform.PlatformResult.Unsupported ->
+                        "{\"ok\":false,\"error\":\"当前系统不支持保存到下载目录\"}"
+                }
+            } finally {
+                if (source !== file) source.delete()
+            }
+        }
+
     /** v8.2.4：直达本应用的「安装未知应用」授权页（#1227 引导闭环）。 */
     @JavascriptInterface
     fun openInstallPerm(): String {
@@ -2107,6 +2152,7 @@ class WebUiBridge(activity: MainActivity) {
                 "actionToastClassic",
                 "matchAllowMode",
                 "statusService",
+                "momentsVision",
             )
     }
 }

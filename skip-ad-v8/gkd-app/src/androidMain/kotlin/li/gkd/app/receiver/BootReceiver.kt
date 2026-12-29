@@ -13,8 +13,16 @@ class BootReceiver : BroadcastReceiver() {
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_USER_UNLOCKED,
+            "android.intent.action.QUICKBOOT_POWERON",
             -> {
-                val event = if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) "my_package_replaced" else "boot"
+                val event =
+                    when (intent.action) {
+                        Intent.ACTION_MY_PACKAGE_REPLACED -> "my_package_replaced"
+                        Intent.ACTION_USER_UNLOCKED -> "user_unlocked"
+                        "android.intent.action.QUICKBOOT_POWERON" -> "quickboot"
+                        else -> "boot"
+                    }
                 fixRestartAutomatorService()
                 StatusService.autoStart()
                 // v2.1.77：覆盖安装/开机后按用户意图恢复无障碍登记（此前开过且非显式关闭

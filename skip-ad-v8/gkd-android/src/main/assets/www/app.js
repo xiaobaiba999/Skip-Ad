@@ -1305,6 +1305,8 @@ function initPrivNotifyPages() {
   /* 常驻通知页：开关走 bindToggle（statusService 已入原生 H5_STATE_KEYS）、
    * 权限跳转、文案保存/恢复。 */
   bindToggle("toggle-status-service", "statusService", "常驻通知已开启——通知栏实时显示守护状态", "常驻通知已关闭（跳广告照常，仅少了防杀后台保险）");
+  /* v2.1.78 微信朋友圈截图识别（实验，默认关）：开启=朋友圈页 900ms 截屏识别兜底；关闭=不做后台截屏 */
+  bindToggle("toggle-moments-vision", "momentsVision", "微信朋友圈截图识别已开启（仅朋友圈页截屏识别）", "微信朋友圈截图识别已关闭（常规规则跳过不受影响）");
   const permBtn = document.querySelector('#page-feat-notify [data-act="notif-perm"]');
   if (permBtn) permBtn.addEventListener("click", () => {
     if (HAS_BRIDGE && AndroidApp.openNotifSettings) { try { AndroidApp.openNotifSettings(); } catch (e) {} }
@@ -1518,6 +1520,8 @@ function applyHomeState(st) {
   setChkIf($("#toggle-action-toast"), st.actionToast !== false);
   /* v2.1.41 常驻通知开关勾选态（state.statusService 由原生 buildStateJson 下发） */
   setChkIf($("#toggle-status-service"), st.statusService === true);
+  /* v2.1.78 朋友圈截图识别（实验）默认关：与真实设置同步 */
+  setChkIf($("#toggle-moments-vision"), st.momentsVision === true);
   /* v2.1.15 精简小气泡（反馈 #2195 后续）：默认关（保持默认触发提示
    * 样式）；state 下发字段 actionToastCompact 由原生侧并行实现，
    * 缺失时恒为关。 */
@@ -1635,7 +1639,7 @@ function openA11yHelpDialog() {
         '<div class="a11y-help-step">③ 重启后失效：应用详情 → 电池 → <b>允许后台高耗电</b>，并在 i 管家 → 应用管理 → 自启动里允许开屏卫士</div>' +
         '<div class="a11y-help-sec">通用排查</div>' +
         '<div class="a11y-help-step">· 开启时弹的「10 秒安全确认」是系统防诈设计，等它读完再点确定</div>' +
-        '<div class="a11y-help-step">· 开关能点但马上弹回、反复如此：把安装包保存到文件管理器里点开，走系统安装器覆盖安装一次（部分系统会拦截经应用内更新/第三方安装器来源的无障碍授权）</div>' +
+        '<div class="a11y-help-step">· 开关能点但马上弹回、反复如此：先到版本页点「保存安装包到下载目录」，再打开「文件管理 → 下载」点击该安装包覆盖安装一次（部分系统会拦截经应用内更新/第三方安装器来源的无障碍授权；版本页「安装被系统拦截？」有分品牌步骤）</div>' +
         '<div class="a11y-help-step">· 点本页「开启服务」会直达系统开关页，不用自己找</div>' +
         /* v2.1.44 #2936：暂停态自检——总闸暂停 = 全部规则停用，广告不跳
          * 先看首页是否「已暂停」 */
@@ -3947,6 +3951,10 @@ function startPageDownload(d) {
     ? d.apkMirrors.slice()
     : [d.apkUrl];
   dl = { channels: mirrors, idx: 0, fileName: d.apkFileName || "adshield.apk", digest: d.apkDigest || "", size: d.apkSize || 0, lastBytes: -1, lastMoveAt: Date.now() };
+  const sb = $("#page-save-apk-btn");
+  if (sb) sb.style.display = "none";
+  const ih = $("#page-install-help-tip");
+  if (ih) ih.style.display = "";
   beginChannel();
 }
 
@@ -4040,6 +4048,10 @@ function startProgressPoll() {
       setVerState("available", "已下载 · 待安装");
       if (txt) txt.textContent = "下载完成（已通过完整性与官方签名校验），点击安装即覆盖升级";
       if (btn) { btn.textContent = "立即安装"; btn.disabled = false; btn.dataset.phase = "install"; }
+      const saveBtn = $("#page-save-apk-btn");
+      if (saveBtn) saveBtn.style.display = "";
+      const helpTip = $("#page-install-help-tip");
+      if (helpTip) helpTip.style.display = "";
       /* v2.1.54：安装闸补校验（进程重启后遗留的已下载包无校验戳）——
        * 校验通过后自动续装，用户不必再点一次 */
       if (pendingInstallAfterVerify) {
@@ -4193,6 +4205,94 @@ function installDownloadedApk() {
     toast(r.error || "拉起安装失败");
   } catch (e) { toast("拉起安装失败"); }
 }
+
+/* ══ v2.1.78 安装被系统安全策略拦截（风险/诈骗/病毒/开发者未验证）自救 ══
+ * 背景：v2.1.77 起多家厂商安全云把本应用误报为风险/未验证（#3689/#3755/#3844/
+ * #3875/#3925/#3926/#3981）——装包本身同签名同权限，属系统安全策略拦截。
+ * 这里做三件可落地的事：① 把已校验的更新包另存到公共「下载」目录（文件管理器
+ * 可找到，不再藏在应用私有缓存）；② 按品牌给出临时放行步骤（对照参考实现/
+ * GKD 常见问题口径）；③ 失败时给出可执行指引而不是一句「拉起安装失败」。 */
+function saveUpdateApkToDownloads() {
+  if (!HAS_BRIDGE || !AndroidApp.saveUpdateApkToDownloads) { toast("仅 APK 内可用"); return; }
+  try {
+    const r = JSON.parse(AndroidApp.saveUpdateApkToDownloads());
+    if (r.ok) {
+      const name = r.name || "adshield-v" + appVer() + ".apk";
+      toast("已保存到「下载/" + name + "」");
+      const txt = $("#page-progress-text");
+      if (txt) {
+        txt.style.whiteSpace = "pre-line";
+        txt.textContent = "已保存到「下载/" + name + "」\n打开「文件管理 → 下载」点击该安装包即可覆盖安装；若系统提示风险/未验证，点下方「点此查看解决办法」";
+      }
+      const helpTip = $("#page-install-help-tip");
+      if (helpTip) helpTip.style.display = "";
+      return;
+    }
+    if (r.reason === "verifying") {
+      toast("正在校验安装包，请稍候再点保存");
+      startProgressPoll();
+      return;
+    }
+    toast(r.error || "保存失败，请稍后重试");
+  } catch (e) { toast("保存失败，请稍后重试"); }
+}
+
+function openInstallBlockHelpDialog() {
+  const existed = document.getElementById("install-help-dialog");
+  if (existed) { existed.remove(); }
+  dlgOpen("install-help-dialog",
+    '<div class="dlg-card" aria-label="安装被系统拦截的解决办法">' +
+      '<div class="dlg-head">' +
+        '<div class="dlg-title">安装被系统拦截？按机型临时放行</div>' +
+        '<div class="dlg-sub">提示「发现风险/诈骗应用/病毒/恶意软件/开发者未验证」是厂商安全策略对侧载新版的误报——安装包与旧版同签名、同权限，不是文件损坏</div>' +
+      "</div>" +
+      '<div class="dlg-body">' +
+        '<div class="a11y-help-sec">小米 / Redmi（澎湃OS · MIUI）</div>' +
+        '<div class="a11y-help-step">① 设置 → 应用设置 → <b>安全守护</b> → 安全守护设置 → 关闭「安全守护」（需验证身份，装完可再打开）</div>' +
+        '<div class="a11y-help-step">② 或在安装页右上角「设置」→「纯净模式」→ <b>授权单次安装</b>，再回到安装包重装</div>' +
+        '<div class="a11y-help-step">③ 页面有「了解开发者验证」时按提示走一次性高级流程；装完若手机管家报毒 → 病毒扫描 → 对开屏卫士选<b>信任/忽略</b>后无障碍才可用</div>' +
+        '<div class="a11y-help-sec">华为 / 荣耀（HarmonyOS 4 及以下 · MagicOS）</div>' +
+        '<div class="a11y-help-step">① 设置 → 系统和更新 → <b>纯净模式</b> → 关闭「增强防护」（装完建议再打开）</div>' +
+        '<div class="a11y-help-step">② 设置 → 安全 → 更多安全设置 → 安装外部来源应用 → 允许「开屏卫士 / 文件管理」</div>' +
+        '<div class="a11y-help-step">③ 手机管家报「恶意软件/病毒」→ 病毒查杀 → 忽略/加入白名单后重装</div>' +
+        '<div class="a11y-help-sec">OPPO / 一加 / vivo / 其它</div>' +
+        '<div class="a11y-help-step">设置 → 安全/隐私 → 安装未知应用 → 允许「开屏卫士」；若有安全守护/安装检测拦截，临时关闭或对开屏卫士选信任后重试</div>' +
+        '<div class="a11y-help-sec">通用做法（推荐）</div>' +
+        '<div class="a11y-help-step">① 下载完成后点<b>「保存安装包到下载目录」</b>，打开「文件管理 → 下载」点击 adshield-v' + appVer() + '.apk 用系统安装器覆盖安装（无需卸载，数据保留）</div>' +
+        '<div class="a11y-help-step">② 有电脑时可用 ADB：<code>adb install -r adshield-v' + appVer() + '.apk</code>（需开启 USB 调试；部分机型系统安全仍可能拦截）</div>' +
+        '<div class="a11y-help-step">③ 也可在 Gitee Releases 页直接下载安装包到「下载」目录：gitee.com/zhao-zhao-lu123/skid-ad/releases</div>' +
+        '<div class="a11y-help-step">④ 暂时不更新也可以：已安装的旧版通常可继续使用；根治需开发者侧完成各厂商开发者验证（ADV）与误报申诉，通过后新版即可正常安装</div>' +
+      "</div>" +
+      '<div class="dlg-foot">' +
+        '<button type="button" class="btn btn-primary" data-act="close">我知道了</button>' +
+      "</div>" +
+    "</div>");
+  const w = document.getElementById("install-help-dialog");
+  if (w) {
+    w.addEventListener("click", ev => {
+      const a = ev.target.closest ? ev.target.closest("[data-act]") : null;
+      if ((a && a.getAttribute("data-act") === "close") || ev.target === w) {
+        if (dlgGuardVV && dlgGuardVV.wrap === w) dlgClose(); else dismissDlgEl(w);
+      }
+    });
+  }
+}
+const saveApkBtn = $("#page-save-apk-btn");
+if (saveApkBtn) saveApkBtn.addEventListener("click", saveUpdateApkToDownloads);
+const installHelpLink = $("#link-install-help");
+if (installHelpLink) installHelpLink.addEventListener("click", openInstallBlockHelpDialog);
+/* 检查更新发现可下载版本时，直接亮出「安装被拦截」帮助入口（不必等下载完）。 */
+(function () {
+  const dlBtn0 = $("#page-dl-btn");
+  const ih0 = $("#page-install-help-tip");
+  if (!dlBtn0 || !ih0) return;
+  try {
+    const mo = new MutationObserver(() => {
+      if (dlBtn0.style.display !== "none" && dlBtn0.style.display !== "") ih0.style.display = "";
+    });
+    mo.observe(dlBtn0, { attributes: true, attributeFilter: ["style"] });
+  } catch (e) {}
+})();
 
 /* ══════════ 引擎画像（日志上传正文 · v4.2.0 更具体） ══════════ */
 function fmtTs(t) {

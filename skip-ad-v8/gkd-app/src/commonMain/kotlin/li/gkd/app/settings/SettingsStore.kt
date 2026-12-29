@@ -42,8 +42,14 @@ data class SettingsStore(
     val customNotifTitle: String = "开屏卫士",
     val customNotifText: String = "",
     val updateChannel: Int = UpdateChannel.Stable.value,
-    // v7.15.14 behavior: periodic sanitized report upload (3 times / 24h) is on by default.
-    val enableAutoLogUpload: Boolean = true,
+    // v2.1.78：自动日志上传默认关闭（对齐参考实现「无自动上传」、降低高危画像；
+    // 用户仍可在「我的/意见反馈」手动上传日志，老用户已显式开启的设置保持不变）。
+    val enableAutoLogUpload: Boolean = false,
+    // v2.1.78：微信朋友圈「广告 ⌄」连续截屏识别（v2.1.76 引入）改为默认关闭的
+    // 可选实验能力——后台每 900ms takeScreenshot 属于厂商安全云最敏感的行为组合，
+    // 参考实现/GKD 均无后台连续截屏；需要纯图片/空节点树朋友圈兜底的用户可在
+    // 首页开关手动打开（设置即时生效，无需重连服务）。
+    val enableMomentsVisionSkip: Boolean = false,
     val appSort: Int = AppSort.ByUsedTime.value,
     val showBlockApp: Boolean = true,
     val appRuleSort: Int = RuleSort.ByDefault.value,

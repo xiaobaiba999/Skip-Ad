@@ -203,6 +203,8 @@ object WebUiState {
         // v2.1.41 常驻通知模块（GKD 同源 StatusService）：H5 #toggle-status-service
         // 勾选态同步（功能模块·常驻通知页开关）
         sb.append(",\"statusService\":").append(settings.enableStatusService)
+        // v2.1.78 微信朋友圈截图识别（实验）开关勾选态（默认关闭）
+        sb.append(",\"momentsVision\":").append(settings.enableMomentsVisionSkip)
         sb.append(",\"stats\":{\"auto\":").append(auto)
             .append(",\"popup\":").append(popup)
             .append(",\"feed\":").append(feed)
