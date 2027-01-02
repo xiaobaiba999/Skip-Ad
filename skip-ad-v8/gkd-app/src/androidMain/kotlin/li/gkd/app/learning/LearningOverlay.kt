@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -59,6 +60,9 @@ data class LearningState(
  * **自动回到卫士的快照选点页**（`startActivity` + `open_learning_snapshot`）；
  * 长按悬浮球 = 退出快照学习。不派发任何目标动作，也不轮询节点。
  */
+/** 无障碍悬浮球不可用且缺少普通悬浮窗权限：由入口自动拉起系统悬浮窗设置页。 */
+internal class OverlayPermissionRequired(override val message: String) : IllegalStateException(message)
+
 internal class LearningOverlay(private val service: A11yService) {
     private val handler = Handler(Looper.getMainLooper())
     private val wm: WindowManager get() = service.getSystemService(WindowManager::class.java)
@@ -95,6 +99,9 @@ internal class LearningOverlay(private val service: A11yService) {
         state.value = LearningState(active = true, message = "在当前页面或目标应用中点快照")
         try {
             showBar()
+        } catch (e: OverlayPermissionRequired) {
+            stop(e.message)
+            throw e
         } catch (e: Exception) {
             stop("无法显示快照按钮，请检查无障碍连接")
             error(state.value.message)
@@ -271,7 +278,7 @@ internal class LearningOverlay(private val service: A11yService) {
             if (!recoverable) throw error
         }
         if (Build.VERSION.SDK_INT < 26 || !Settings.canDrawOverlays(service)) {
-            throw IllegalStateException("无障碍悬浮球不可用——请到系统设置允许「开屏卫士显示在其他应用上层」后重试")
+            throw OverlayPermissionRequired("无障碍悬浮球不可用，需要「显示在其他应用上层」权限——已打开系统设置，允许后重试快照")
         }
         params.type = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
         params.token = null
@@ -327,6 +334,24 @@ object LearningModule {
         return null
     }
 
+    /** 对照上游 2.6.226：无障碍悬浮层不可用时自动拉起普通悬浮窗权限设置页（小米等机型需手开）。 */
+    private fun openOverlayPermissionSettings(service: A11yService) {
+        runCatching {
+                service.startActivity(
+                    Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${service.packageName}"))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                )
+            }
+            .onFailure {
+                runCatching {
+                    service.startActivity(
+                        Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }
+            }
+    }
+
     private fun startOnMain(service: A11yService): String? {
         if (A11yService.instance !== service) return ACCESSIBILITY_OFF_MESSAGE
         gate()?.let { return it }
@@ -334,7 +359,10 @@ object LearningModule {
             service.learningOverlay.start(withImage = true)
             li.gkd.app.util.ToastUtils.show(START_TOAST)
             null
-        }.getOrElse { it.message ?: "暂时无法开启快照学习" }
+        }.getOrElse { error ->
+            if (error is OverlayPermissionRequired) openOverlayPermissionSettings(service)
+            error.message ?: "暂时无法开启快照学习"
+        }
     }
 
     fun stop(message: String? = "快照学习已退出") {

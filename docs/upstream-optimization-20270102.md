@@ -68,3 +68,27 @@
 - 说明：本机构建环境 `Temp/android-sdk` 缺失的平台元数据/占位文件（`platforms/android-37.0/build.prop`、`framework.aidl` 等）已在环境侧补齐以让 Gradle 可解析 SDK；**均位于临时目录，未进入仓库**。
 - `check-appjs.sh` / secret-scan：本日改动不涉及 H5 与凭据。
 
+## 四、第二轮补同步（最新版复查：仍为 v2.6.226）
+
+复查上游：最新 Release 仍为 **v2.6.226**（2027-01-01），main 最新提交 `aaad6f20a2`；没有更新版本。对照 2.6.204/2.6.219/2.6.226 更新说明，补齐两项可落地修复：
+
+1. **无障碍悬浮层不可用时自动拉起普通悬浮窗权限设置页**（对照 2.6.226「无障碍悬浮窗无法使用时，新增自动申请普通悬浮窗权限」）
+   - `LearningOverlay.kt`：新增 `OverlayPermissionRequired`；`attach()` 在无障碍悬浮层失败且未授予「显示在其他应用上层」时抛出该异常（保留应用悬浮层回退不变）。
+   - `LearningModule.startOnMain()`：捕获该异常后自动 `startActivity(ACTION_MANAGE_OVERLAY_PERMISSION, package:<新包名>)`（失败回落通用悬浮窗设置页），并返回可读提示（含新包名 `com.kpws.adshield` 对应的授权对象）；用户允许后重试即可。
+   - `LearningOverlay.start()`：捕获到权限需求异常时保留原始异常类型与文案，不再被通用错误吞掉。
+2. **特权连接后「修改系统设置（WSS）」授权结果回读与提示**（对照 2.6.226「小米机型授权 wss 失败」修复思路）
+   - `PrivilegeContext.grantSelf()`：授权前后读取 `PermissionStates.writeSecureSettings`；原先未授权、自动 `pm grant` 后仍未生效时写警告日志并 Toast 提示（「特权服务已连接，但修改系统设置授权未生效……用 ADB 执行帮助里的 pm grant 命令」），不再静默认为已授权（避免无障碍自动恢复/重绑表现为「开了又掉」）。
+
+### 复查后确认「无需移植 / 不适用」的项
+| 上游 2.6.204~2.6.226 条目 | 本仓库对照结论 |
+| --- | --- |
+| Shizuku 身份读取改用公开 SDK | 本仓库 Shizuku 接入已全部走公开 SDK（`Shizuku.pingBinder/getVersion/checkSelfPermission/getBinder/bindUserService`），不读隐藏 `IShizukuService.uid`，无此缺陷 |
+| 关闭无线 ADB 后本地特权服务接管 / 断开恢复 | 参考实现是自研无线 ADB 本地守护进程架构；本仓库特权走 Shizuku/root UserService（priv-kit）+ `PrivilegeRecovery`/`PrivilegeOwnerLifecycle`，无同构缺陷；不另引入第二套特权进程 |
+| 一个控件多条相同规则只执行 1 次 | `RuleQuery.kt` 一轮评估成功提交一个动作后即返回（已覆盖）；多事件并发由规则冷却/状态机约束 |
+| 常驻状态栏通知划走后运行异常 / 规则页闪退 | 本仓库通知走 `NotificationDispatcher`（`setOngoing` + `deleteIntent` 收口），规则页为 `RulesActivity`/H5 规则页，无同构实现；未复现同款问题 |
+| 快照学习兼容 Android 11 以下 | 本仓库快照学习含截图冻结（依赖 API 30+ 截图链路），非等价功能，暂不移植 |
+| 自定义规则导入 txt 格式 | 本仓库自定义规则入口为快照学习/手动创建，无规则文件导入 UI，暂不移植 |
+| 网盘更新源 / 红果·公众号专属规则 / 音量键快捷绑定 | 通道策略冲突、私有规则数据、本仓库无音量键绑定——均不移植 |
+
+- 第二轮验证：`:gkd-app:compileAndroidMain` **BUILD SUCCESSFUL**（2m 20s，41 tasks；`LearningOverlay`/`PrivilegeContext` 编译通过）；本轮 H5 无改动。
+
