@@ -1,3 +1,19 @@
+## 🚨 旧版 v2.1.77 用户点这里下载 v2.2.1（只需手动安装一次）
+
+> 旧版 v2.1.77 应用内「重新下载」会提示「安装包身份不符」并删除安装包（旧版内置校验写死旧包名 `com.zai.adshield`，无法远程修改；v2.2.x 已换新包名 `com.kpws.adshield`）。请**不要再点旧版内下载**，直接点下面任一链接用浏览器下载 **v2.2.1** 安装包；装好后开屏提示/横幅会一键引导卸载旧版，之后版本即可在应用内正常更新。
+>
+> 旧版内也可点底部「**我的**」→「**Gitee 仓库（国内源）**」或「**GitHub 仓库**」打开本页（本页第一屏即下方下载链接，往下滑一点就能看到）；链接点不开时请长按复制网址到手机浏览器打开。
+
+- [⬇️ 下载 v2.2.1（gh-proxy 大陆加速，推荐）](https://gh-proxy.com/https://github.com/xiaobaiba999/Skip-Ad/releases/download/v2.2.1/adshield-v2.2.1.apk)
+- [⬇️ 下载 v2.2.1（jsDelivr gcore 备线）](https://gcore.jsdelivr.net/gh/xiaobaiba999/Skip-Ad@cdn/adshield-v2.2.1.apk)
+- [⬇️ 下载 v2.2.1（jsDelivr testingcf 备线）](https://testingcf.jsdelivr.net/gh/xiaobaiba999/Skip-Ad@cdn/adshield-v2.2.1.apk)
+- [⬇️ Gitee Releases（国内源，故障恢复后可用）](https://gitee.com/zhao-zhao-lu123/skid-ad/releases/tag/v2.2.1)
+- [⬇️ GitHub Release 页面](https://github.com/xiaobaiba999/Skip-Ad/releases/tag/v2.2.1)
+
+安装包大小 5,432,032 字节 · SHA-256 `793bdca1a4104990ce8ceaeaef1194fc145d5c2aa5fa0cea521dbd266b2b7010` · 官方签名证书与旧版一致 · 新包名 `com.kpws.adshield`（与旧版并存，装好后按提示卸载旧版即可）。
+
+---
+
 <div align="center">
 
 <img src="android-app/assets/www/mascot.png" width="140" alt="开屏卫士吉祥物"/>
@@ -7,20 +23,6 @@
 **新一代安卓广告跳过工具 —— GKD 内核 × 开屏卫士产品层，融合重写**
 
 在开源项目 [GKD](https://github.com/gkd-kit/gkd)（GPL-3.0，本项目基线为上游 1.13.2）核心技术基础上重构、融合与产品化开发：开屏 · 弹窗 · 信息流 · 反馈面板，无障碍事件驱动匹配，只点应用自带的「跳过 / 关闭」键。
-
-## 🚨 旧版 v2.1.77 用户点这里下载 v2.2.1（只需手动安装一次）
-
-> 旧版 v2.1.77 应用内「重新下载」会提示「安装包身份不符」并删除安装包（旧版内置校验写死旧包名 `com.zai.adshield`，无法远程修改；v2.2.x 已换新包名 `com.kpws.adshield`）。请**不要再点旧版内下载**，直接点下面任一链接用浏览器下载 **v2.2.1** 安装包；装好后开屏提示/横幅会一键引导卸载旧版，之后版本即可在应用内正常更新。
->
-> 旧版内也可点底部「**我的**」→「**Gitee 仓库（国内源）**」或「**GitHub 仓库**」打开本页下载。
-
-- [⬇️ 下载 v2.2.1（gh-proxy 大陆加速，推荐）](https://gh-proxy.com/https://github.com/xiaobaiba999/Skip-Ad/releases/download/v2.2.1/adshield-v2.2.1.apk)
-- [⬇️ 下载 v2.2.1（jsDelivr gcore 备线）](https://gcore.jsdelivr.net/gh/xiaobaiba999/Skip-Ad@cdn/adshield-v2.2.1.apk)
-- [⬇️ 下载 v2.2.1（jsDelivr testingcf 备线）](https://testingcf.jsdelivr.net/gh/xiaobaiba999/Skip-Ad@cdn/adshield-v2.2.1.apk)
-- [⬇️ Gitee Releases（国内源，故障恢复后可用）](https://gitee.com/zhao-zhao-lu123/skid-ad/releases/tag/v2.2.1)
-- [⬇️ GitHub Release 页面](https://github.com/xiaobaiba999/Skip-Ad/releases/tag/v2.2.1)
-
-安装包大小 5,432,032 字节 · SHA-256 `793bdca1a4104990ce8ceaeaef1194fc145d5c2aa5fa0cea521dbd266b2b7010` · 官方签名证书与旧版一致 · 新包名 `com.kpws.adshield`（与旧版并存，装好后按提示卸载旧版即可）。
 
 > ✅ **v2.2.1 已发布（2027-01-02）**：新版**开屏提示**新增旧版卸载指引——检测到旧包名版（v2.1.77 及以前）仍安装时，开屏提示醒目显示「新版已安装完成，可以卸载旧版了」并提供「卸载旧版」按钮（一键拉起系统卸载页，仅卸载旧版，不影响新版）；首页横幅/首次弹窗同步保留。同包名 `com.kpws.adshield` + 官方签名，v2.2.0 用户可直接应用内更新覆盖安装；继承 v2.2.0 新包名安装修复、安装拦截整改、自签名校验与引擎/性能优化。
 
