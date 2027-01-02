@@ -12,6 +12,8 @@
 
 安装包大小 5,432,032 字节 · SHA-256 `793bdca1a4104990ce8ceaeaef1194fc145d5c2aa5fa0cea521dbd266b2b7010` · 官方签名证书与旧版一致 · 新包名 `com.kpws.adshield`（与旧版并存，装好后按提示卸载旧版即可）。
 
+> 📌 本问题的根因、根治方案与后续版本永久规则见 GitHub 置顶永久记录：[#4245 新版本安装失败根治与永久规则](https://github.com/xiaobaiba999/Skip-Ad/issues/4245)。
+
 ---
 
 <div align="center">

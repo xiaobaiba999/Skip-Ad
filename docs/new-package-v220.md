@@ -1,5 +1,7 @@
 # v2.2.0 换新包名（com.kpws.adshield）与旧用户迁移说明（2027-01-02）
 
+> 永久记录（GitHub 置顶 Issue，永久保留）：<https://github.com/xiaobaiba999/Skip-Ad/issues/4245>
+
 ## 一、背景与诊断结论
 
 - 2026-12-25 起，旧包名 `com.zai.adshield` 的新版本 APK 在小米 / Redmi 澎湃OS 4（以及同期华为、荣耀、一加等）安装时被系统拦截：「发现风险：该应用为诈骗应用，已禁止安装」+「开发者未验证」；
