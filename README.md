@@ -10,7 +10,7 @@
 
 > ✅ **v2.2.0 已发布（2027-01-02）**：换用全新包名 `com.kpws.adshield`（官方签名不变），彻底解决旧包名 `com.zai.adshield` 被厂商/反诈云端名单误标导致的 12-25 起新版无法安装问题；新版启动检测旧版并弹窗/横幅提示「可以卸载旧版了」一键系统卸载；合并安装拦截整改（默认关朋友圈截屏与自动日志上传、移除定位、更新包存下载目录、分品牌自救、运行时官方签名校验）与上游对照/全模块优化（动作级屏幕尺寸快照、查询节点固定、子节点预取、悬浮层失败回退与自动申请权限、WSS 授权回读、特权恢复退避、通知静默刷新）。**后续版本永久固定包名 `com.kpws.adshield`，不再更换。**
 
-> ⚠️ **旧版 v2.1.77 用户注意**：v2.2.0 包名不同，安装不会覆盖旧版；装好新版并按引导开启无障碍后，按新版弹窗/横幅提示卸载旧版即可（新包名是全新应用沙箱，本地白名单/自定义规则/统计需重设，规则库自动同步）。新用户直接安装 `adshield-v2.2.0.apk` 只出现一个「开屏卫士」。完整说明见 [docs/new-package-v220.md](docs/new-package-v220.md)；安装被拦截排查见 [docs/install-block-mitigation-v2178.md](docs/install-block-mitigation-v2178.md)。
+> ⚠️ **旧版 v2.1.77 用户注意（应用内更新会失败，请手动下载）**：v2.2.0 更换了新包名 `com.kpws.adshield`，而 v2.1.77 应用内下载校验只认旧包名 `com.zai.adshield`，下载完成后会提示「安装包身份不符（不是开屏卫士的安装包）」并删除安装包，重试无效。请**不要用旧版应用内下载**，直接用浏览器打开 [Gitee v2.2.0 下载页](https://gitee.com/zhao-zhao-lu123/skid-ad/releases/tag/v2.2.0)（直链 `https://gitee.com/zhao-zhao-lu123/skid-ad/releases/download/v2.2.0/adshield-v2.2.0.apk`）手动下载安装；装好新版并按引导开启无障碍后，按新版弹窗/横幅提示卸载旧版即可（新包名是全新应用沙箱，本地白名单/自定义规则/统计需重设，规则库自动同步）。新用户直接安装 `adshield-v2.2.0.apk` 只出现一个「开屏卫士」。**v2.2.0 起包名永久固定，后续版本应用内更新恢复正常。** 完整说明见 [docs/new-package-v220.md](docs/new-package-v220.md)；安装被拦截排查见 [docs/install-block-mitigation-v2178.md](docs/install-block-mitigation-v2178.md)。
 
 [![最新版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v2.2.0-blue?style=flat-square)](#%EF%B8%8F-%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%AE%89%E8%A3%85)
 [![最新发布](https://img.shields.io/github/v/release/xiaobaiba999/Skip-Ad?style=flat-square&label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83)](https://github.com/xiaobaiba999/Skip-Ad/releases/latest)

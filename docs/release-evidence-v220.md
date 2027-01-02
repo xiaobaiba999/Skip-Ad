@@ -105,3 +105,26 @@ BUILD SUCCESSFUL in 6m 58s
 2. `scripts/release-build.sh` 闸4d：产物包名 != `com.kpws.adshield` 即构建失败。
 3. `scripts/update_manifest.py` 默认 `--expect-package com.kpws.adshield`（仍严格校验 APK 实际包名）；产出清单 `packageName` 留空保持旧客户端迁移兼容。
 4. 后续新版本发布：流程与 v2.2.0 相同（发布提交 → tag → 四闸构建 → dist/清单提交 → main/tag/cdn → Release/清单核验），无需再换包名即可被 v2.2.0 客户端检测更新并正常覆盖安装。
+
+---
+
+## 七、v2.1.77 旧版应用内更新跨包名限制与处置（2027-01-02 追加）
+
+### 现象
+旧版 v2.1.77 用户检查更新能发现 v2.2.0（清单 versionCode 102000 / 跨包名校验放行），但下载完成后提示：
+「安装包校验未通过：安装包身份不符（不是开屏卫士的安装包），已删除，请重新下载」，重试同样失败。
+
+### 根因
+v2.1.77 冻结的 `UpdateApkVerifier.verifyBlocking()` 第 3 闸硬编码：
+`archiveInfo.packageName != META.appId`（META.appId = 应用自身包名 `com.zai.adshield`）。
+v2.2.0 为脱离旧包名云端拦截改用新包名 `com.kpws.adshield`，APK 身份与新包名一致但与旧运行包名不同 → 必然被旧版校验拒绝并删档。
+该逻辑随旧版 APK 本地执行，服务端无法修改旧客户端代码；旧包名 APK 又会被厂商云端拦截安装，无法用旧包名中转包绕过。
+
+### 处置（本次修复）
+1. **旧用户迁移指引前置**：更新清单 `releaseNotes`（`update/latest.json` 双副本）、GitHub/Gitee Release 正文、`docs/release-notes-v2.2.0.md`、`docs/new-package-v220.md`、README 顶部均加入醒目说明：
+   - 旧版 v2.1.77 应用内下载会报「安装包身份不符」，请勿反复重试；
+   - 直接用浏览器从 Gitee 下载页安装 v2.2.0：<https://gitee.com/zhao-zhao-lu123/skid-ad/releases/tag/v2.2.0>（直链 `.../releases/download/v2.2.0/adshield-v2.2.0.apk`）；GitHub Releases 同为官方源；
+   - 装好新版后按新版弹窗/横幅提示卸载旧版。
+2. **清单字段与版本不变**：versionName/versionCode/releaseTag/apkSha256/apkSize/packageName 空值均不改动，仅 `releaseNotes` 与 `manifestUpdatedAt` 更新；`publishedAt` 保持 2027-01-02T12:40:54Z（`check-version-record.py --expect-version 2.2.0` 仍通过；`check-release-notes.py` 通过）；GitHub main 已刷新并重新 purge jsDelivr `@main` 缓存。
+3. **v2.2.0 及之后更新链正常**：v2.2.0 运行包名为 `com.kpws.adshield`，与后续同包名 APK 一致，`UpdateApkVerifier` 包名/版本/签名校验恢复通过；后续版本只递增 versionCode（102100…），应用内检查更新/下载/安装无需手动操作。
+4. **说明**：这是旧版二进制校验历史债务，无法通过服务端代码热修；本次修复确保旧用户在更新页/发布页可见明确手动下载指引，且从 v2.2.0 起彻底断根（包名永久固定 + 构建闸4d + CLAUDE.md §零）。
