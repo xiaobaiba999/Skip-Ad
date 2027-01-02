@@ -1,5 +1,6 @@
 package li.gkd.app.matching.query
 
+import android.os.Build
 import android.util.Log
 import android.util.LruCache
 import android.view.accessibility.AccessibilityNodeInfo
@@ -46,6 +47,8 @@ private const val MAX_CACHE_SIZE = MAX_DESCENDANTS_SIZE
 // Bound diagnostic samples without changing the candidates used for matching.
 private const val MAX_ANOMALOUS_CANDIDATES = 3
 private const val MAX_CANDIDATE_FIELD_LENGTH = 256
+// 对照上游 2.6.204：API 33+ 子节点预取提示只给中小 childCount 的节点，避免超大列表节点过度预取。
+private const val PREFETCH_MAX_CHILDREN = 12
 
 private val AccessibilityNodeInfo?.notExpiredNode: AccessibilityNodeInfo?
     get() {
@@ -226,7 +229,18 @@ class A11yQueryContext(
 
     private fun getA11Child(node: AccessibilityNodeInfo, index: Int): AccessibilityNodeInfo? {
         guardInterrupt()
-        return measure(NodeReadOperation.Child, { listOf(node, index) }) { node.getChild(index) }
+        return measure(NodeReadOperation.Child, { listOf(node, index) }) {
+                if (Build.VERSION.SDK_INT >= 33 && node.childCount in 2..PREFETCH_MAX_CHILDREN) {
+                    // 平台提示：一次跨进程读取顺便预取兄弟/后代，减少树遍历 Binder 往返。
+                    node.getChild(
+                        index,
+                        AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS or
+                            AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID,
+                    )
+                } else {
+                    node.getChild(index)
+                }
+            }
             ?.setGeneratedTime()
     }
 
