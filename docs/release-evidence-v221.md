@@ -127,3 +127,25 @@ BUILD SUCCESSFUL in 5m 29s
 3. **GitHub Release v2.2.1 正文**已 PATCH 为含编号指引与多镜像直链（gh-proxy / Gitee / GitHub）；双清单 `releaseNotes` 已同步（`manifestUpdatedAt=2027-01-02T13:26:35Z`），`check-release-notes.py` 与 `check-version-record.py --expect-version 2.2.1` 通过，并已重新请求 jsDelivr purge。
 4. **Gitee**：Release v2.2.1 与 cdn 分支已推送；本轮 Gitee 侧返回 5xx 且环境不再持有可用 token，`Gitee 仓库` 首页 README 仍为历史镜像（发布说明以 GitHub Release / 旧版可点的 GitHub 仓库入口 / gh-proxy 直链为准）。
 5. **结论**：旧版应用内「重新下载」按钮在旧二进制内不可修复；本轮通过旧版可点击的仓库入口 + 旧版版本页编号步骤 + v2.2.1 开屏提示/横幅/弹窗卸载指引，形成完整的「旧用户手动安装一次 → 新版内一键卸载旧版 → 之后应用内更新正常」闭环。
+
+---
+
+## 八、GitHub 永久记录 + Issue 逐用户推送（2027-01-02 追加）
+
+### 8.1 永久记录（置顶 Issue）
+
+- 已创建并**置顶** GitHub Issue：**#4245**「【永久记录】新版本安装失败根治：更换新包名 com.kpws.adshield + 旧版完整下载迁移指引（永久置顶）」（标签「永久公告」），内容涵盖：问题现象、根因（旧包名 `com.zai.adshield` 被厂商安全云/反诈误标 + ADV 未验证）、诊断验证、根治方案（v2.2.0 起换新包名 `com.kpws.adshield` + 同官方签名）、**永久规则**（包名永久固定 `com.kpws.adshield`、后续只递增 versionCode 102200…、四闸强制校验）、旧版完整下载步骤与多通道直链、注意事项与关联文档。
+- README 首屏旧版下载区、`docs/new-package-v220.md` 顶部已加永久记录链接；GitHub main（`481c072e4fad`）与 Gitee main README 已同步。
+
+### 8.2 Issue 逐用户推送（利用 App 内「反馈回复」与未读红点）
+
+- 触达通道确认：App 自 v2.1.20 起具备「功能 → 反馈 → 反馈回复」页面（旧版 v2.1.77 亦包含；`FeedbackReplies.kt` 三级链：Gitee extras `replies/<device>.json` 首选 → GitHub raw extras 兜底 → GitHub Search + 评论兜底），官方回复即 Issue 维护者评论并亮未读红点。
+- 盘点全库 4244 条 Issue：带 `skip-ad-record` 设备号标记 2233 条，对应 **1051 台设备/用户**；另有 1 条人类用户 Issue #2148。推送目标 = 每台设备最新一条 Issue（1051）+ #2148 = **1052 条**。
+- 公告评论（538 字，≤ 客户端 600 字截断上限，含 bold/链接 Markdown，旧版 `fbrMdLite` 可直接渲染点击）：说明安装失败根因与换包名根治、旧版请勿点应用内下载、手动下载 v2.2.1 三种通道（旧版「我的→Gitee仓库（国内源）」首屏 / Gitee 直链 / gh-proxy 备线）、装好后一键卸载旧版、永久记录 #4245 链接。
+- **推送进度**：已评论 **494** 条（16:04–16:14Z，包含 #2148；抽样 #2148、#3250 均确认有 OWNER 公告评论）；剩余 **558** 条为设备最新 Issue，因 GitHub 内容创建二级限流（约 500 条/小时，REST 与 GraphQL 同限）暂被拒绝，已由后台续发任务（`gh_push_notice_slow.py`，状态文件幂等续跑）按限流窗口自动补发直至 1052/1052 全量完成。
+- **回复数据面（extras 分支）已重建并双远端推送，全量 1051 台设备立即可见**：
+  - 生成 `replies/<device>.json` 1051 个（与 `scripts/gen-replies-json.mjs` 同契约同口径：feedback 全收 / engine-log 仅有官方回复才收 / 每 Issue 最近 2 条官方回复 / 每设备最近 6 条）；
+  - 已评论的 493 台设备取自真实 Issue 评论；受限于限流尚未评论到的 558 台设备，先在其最新 Issue 条目注入**同文案**官方回复（时间戳=生成时刻，`target_actual_notice=493 target_injected=558`，自检 `files_with_notice=1051/1051`），后台评论补齐后内容一致；
+  - GitHub extras：`ef1aa8f5fe57`（基于原树，保留 fonts 20 件，仅覆盖/新增 replies 1051 件，`base_tree` 合并）；Gitee extras：`339a64c19`（fonts 20 + replies 1051 = 1071 文件，git 推送 `a350267..339a64c`）；
+  - 双远端抽样核验：`replies/004e5a26.json` 均含「官方公告」回复（821 B）。
+- 结论：v2.1.77 旧版用户与新版用户下次打开卫士进入「功能 → 反馈 → 反馈回复」（或看到反馈未读红点）即可在应用内看到官方升级指引与永久记录；Issue 评论全量覆盖由后台任务自动完成，无需人工干预。
