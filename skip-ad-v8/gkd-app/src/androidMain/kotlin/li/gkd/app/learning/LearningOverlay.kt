@@ -8,6 +8,7 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.MotionEvent
@@ -62,6 +63,7 @@ internal class LearningOverlay(private val service: A11yService) {
     private val handler = Handler(Looper.getMainLooper())
     private val wm: WindowManager get() = service.getSystemService(WindowManager::class.java)
     private var bar: View? = null
+    private var attachedWm: WindowManager? = null
     @Volatile private var epoch = 0L
     private var capturing = false
     private var enginePaused = false
@@ -231,7 +233,7 @@ internal class LearningOverlay(private val service: A11yService) {
                         params.y = (startY + event.rawY - downY).toInt()
                             .coerceIn(0, maxOf(0, service.resources.displayMetrics.heightPixels - dp(112)))
                         ballX = params.x; ballY = params.y
-                        runCatching { wm.updateViewLayout(layout, params) }
+                        runCatching { (attachedWm ?: wm).updateViewLayout(layout, params) }
                     }
                 }
                 MotionEvent.ACTION_UP -> {
@@ -244,7 +246,38 @@ internal class LearningOverlay(private val service: A11yService) {
             true
         }
         bar = layout
-        wm.addView(layout, params)
+        try {
+            attachedWm = attach(layout, params)
+        } catch (error: Throwable) {
+            bar = null
+            attachedWm = null
+            throw error
+        }
+    }
+
+    /**
+     * 对照上游 2.6.226：无障碍悬浮层失败（BadToken/Security/InvalidDisplay）时回退普通应用悬浮层；
+     * 未授予「显示在其他应用上层」时返回明确指引，避免快照学习直接不可用。
+     */
+    private fun attach(view: View, params: WindowManager.LayoutParams): WindowManager {
+        try {
+            wm.addView(view, params)
+            return wm
+        } catch (error: RuntimeException) {
+            val recoverable =
+                error is WindowManager.BadTokenException ||
+                    error is SecurityException ||
+                    error is WindowManager.InvalidDisplayException
+            if (!recoverable) throw error
+        }
+        if (Build.VERSION.SDK_INT < 26 || !Settings.canDrawOverlays(service)) {
+            throw IllegalStateException("无障碍悬浮球不可用——请到系统设置允许「开屏卫士显示在其他应用上层」后重试")
+        }
+        params.type = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        params.token = null
+        val appManager = service.applicationContext.getSystemService(WindowManager::class.java)
+        appManager.addView(view, params)
+        return appManager
     }
 
     private var downX = 0f
@@ -254,7 +287,10 @@ internal class LearningOverlay(private val service: A11yService) {
     private var moved = false
     private var longPressed = false
 
-    private fun remove(view: View?) { if (view != null) runCatching { wm.removeViewImmediate(view) } }
+    private fun remove(view: View?) {
+        if (view != null) runCatching { (attachedWm ?: wm).removeViewImmediate(view) }
+        attachedWm = null
+    }
 }
 
 /**
