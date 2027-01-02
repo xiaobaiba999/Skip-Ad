@@ -126,7 +126,12 @@ class BaseCase(unittest.TestCase):
                "--release-json", rel_path, "--apk", apk, "--out", out_path]
         if rm_path:
             cmd += ["--repo-manifest", rm_path]
-        cmd += (extra_args or [])
+        extra = list(extra_args or [])
+        # v2.2.0 换新包名后脚本默认期望 com.kpws.adshield；本文件历史夹具 APK 仍是旧包名
+        # com.zai.adshield——夹具调用显式指定旧包名，用例传 --expect-package 时以用例为准。
+        if "--expect-package" not in extra:
+            extra = ["--expect-package", "com.zai.adshield"] + extra
+        cmd += extra
         r = subprocess.run(cmd, capture_output=True, text=True)
         return r.returncode, (r.stdout + r.stderr)
 
@@ -145,7 +150,8 @@ class TestLegitimateVersions(BaseCase):
         self.assertEqual(m["apkSha256"], asset["digest"].split(":", 1)[1])
         self.assertEqual(m["apkSize"], asset["size"])
         self.assertEqual(m["apkUrl"], asset["browser_download_url"])
-        self.assertEqual(m["packageName"], "com.zai.adshield")
+        # v2.2.0 换包名迁移：清单包名留空以兼容旧包名客户端（v2.1.77）接收更新提示。
+        self.assertEqual(m["packageName"], "")
 
     def test_v7_15_14_formula_path(self):
         """v7.15.14 → 86400：公式路径（vc==公式值；正文无 versionCode 行也放行）。"""

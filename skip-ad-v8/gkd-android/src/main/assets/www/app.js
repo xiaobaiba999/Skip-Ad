@@ -34,8 +34,8 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "
 var fbInited = false;
 var fbSubmitting = false;
 var fbAppListDone = false;
-function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.1.78"; }
-function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "101000"; }
+function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.2.0"; }
+function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "102000"; }
 
 /* ══════════ 吉祥物（v4.1.0 全新形象：白机器人小侠 + 绿披风跳跃） ══════════
  * 与启动器图标同源；state: on（跳跃浮动）/ off（灰度待命） */
@@ -996,25 +996,24 @@ injectSwitchFx();
  * 更新，不要嘟嘟拉拉一大串字显示在记录里」）：功能条目改为一句话短条目
  * （每条 ≤ 20 字）；详细证据与发布核验一律不入记录（在 docs/release-evidence-v816.md）。 */
 const CURRENT_RELEASE = {
-  version: "2.1.77",
-  versionCode: 100900,
-  date: "2026-12-26",
-  title: "无障碍开启与重绑修复版",
-  /* v2.1.77（100900 · 正式版）：针对 #3793/#3801「更新后无障碍开启不了」——
-  *  ① 受控重启竞态根治：移除→延时→补回期间断开不再关总闸/不再中止留下空登记；
-  *  ② 系统回收（登记仍在）不误判用户关闭：不关总闸 + 限频自动重绑；
-  *  ③ 覆盖安装后按用户意图恢复无障碍登记（MY_PACKAGE_REPLACED，需写安全设置权限）；
-  *  ④ 触摸优化/伴生服务默认隐藏，系统列表只留「开屏卫士」入口；
-  *  ⑤ 服务连上同时恢复总闸与匹配，开启即守护；H5 帮助补系统安装器覆盖安装提示。 */
+  version: "2.2.0",
+  versionCode: 102000,
+  date: "2027-01-02",
+  title: "新包名安装修复与性能优化版",
+  /* v2.2.0（102000 · 正式版）：换新包名 com.kpws.adshield 解决旧包名被云端误标导致新版无法安装
+  *  ① 新包名 + 官方签名不变，新用户全新安装不再被拦；旧版 v2.1.77 装新版后卸载旧版；
+  *  ② 风险画像整改：默认关朋友圈截屏与自动日志上传、移除定位、更新包落下载目录 + 自救指引；
+  *  ③ 运行时官方签名校验，非官方改版停用规则引擎；
+  *  ④ 上游对照优化：动作级屏幕尺寸快照、查询节点固定、快照悬浮层回退。 */
   features: [
-    "无障碍开启重绑竞态修复",
-    "系统回收不再误关总闸",
-    "覆盖安装后自动恢复无障碍",
-    "内部无障碍入口默认隐藏",
-    "开启后立即恢复防护状态",
+    "更换新包名恢复新版本安装",
+    "旧用户装新版后可卸旧版",
+    "默认关朋友圈截屏与日志上传",
+    "移除定位权限并加自签名校验",
+    "屏幕坐标与查询性能优化",
   ],
-  summary: "v2.1.77 正式版：修复更新后无障碍开启不了——受控重启竞态根治、系统回收不再误关总闸并限频自动重绑、覆盖安装后按用户意图恢复登记、内部无障碍入口默认隐藏、开启即恢复防护。",
-  notes: "【无障碍】修复更新后开启不了：受控重启（移除→延时→补回）期间断开不再关闭总闸、不再中止留下空登记；系统回收（登记仍在）不再误判为用户关闭，保持总闸并按 10 秒限频自动重绑；覆盖安装（MY_PACKAGE_REPLACED）后此前开过且非显式关闭的设备有写安全设置权限时自动写回登记；服务连上同时恢复总闸与匹配开关，开启即守护（不再 5 秒假暂停）；触摸优化/伴生服务默认隐藏，系统无障碍列表只显示「开屏卫士」一个入口；H5 帮助补充「开关能点但马上弹回时用文件管理器走系统安装器覆盖安装」。",
+  summary: "v2.2.0 正式版：更换包名为 com.kpws.adshield，绕过旧包名云端误标，恢复新版本正常安装；默认关闭朋友圈截屏与自动日志上传、移除定位权限、加入官方签名校验；屏幕几何快照、查询节点固定与悬浮层回退优化。",
+  notes: "【安装修复】旧包名 com.zai.adshield 被厂商/反诈云端名单误标，新版本无法安装。v2.2.0 更换新包名 com.kpws.adshield（官方签名不变），全新安装不再被拦；v2.1.77 旧用户安装新版后桌面会短暂出现两个「开屏卫士」，确认新版可用后卸载旧版即可，本地白名单/自定义规则/统计需重新设置，规则库自动同步。【风险画像】默认关闭朋友圈连续截屏（改实验开关）、默认关闭自动日志上传、移除定位权限；更新包可保存到下载目录并附分品牌安装拦截自救指引；运行时校验官方签名，非官方改版停用规则引擎。【性能】动作级屏幕尺寸快照兼容智能分辨率；规则查询内固定节点减少重复读取；快照悬浮球无障碍层失败回退应用悬浮层。",
 };
 
 
@@ -3818,7 +3817,7 @@ async function fetchLatestBrowser() {
     const m = await fetchJsonTimed(url, ms);
     if (m && m.versionCode > 0 && (m.versionName || "").length && (m.releaseTag || "").length
         && (!m.apkUrl || String(m.apkUrl).startsWith("https://"))
-        && (!m.packageName || m.packageName === "com.zai.adshield")) {
+        && (!m.packageName || m.packageName === "com.kpws.adshield" || m.packageName === "com.zai.adshield")) {
       if (!best || m.versionCode > best.versionCode) best = m;
     }
   };

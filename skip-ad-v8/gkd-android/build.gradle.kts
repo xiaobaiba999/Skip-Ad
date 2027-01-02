@@ -22,7 +22,10 @@ plugins {
 android {
     namespace = "li.gkd.android"
     defaultConfig {
-        applicationId = "com.zai.adshield"
+        // v2.2.0 起换用新包名 com.kpws.adshield：旧包名 com.zai.adshield 被厂商/反诈云端名单误标，
+        // 同签名下新包名可正常安装（已由 v2.1.78 诊断包在小米澎湃OS 4 实测验证）。
+        // 旧包名版 v2.1.77 与新版并行安装，旧用户安装新版后卸载旧版即可。
+        applicationId = "com.kpws.adshield"
         versionCode = rootProject.extra["gkdVersionCode"] as Int
         versionName = rootProject.extra["gkdVersionName"] as String
 

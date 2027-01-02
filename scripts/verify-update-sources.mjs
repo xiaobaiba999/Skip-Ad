@@ -79,7 +79,7 @@ function validManifest(json) {
   if (!(json.versionCode > 0) || !json.versionName || !json.releaseTag) return false;
   if (json.apkUrl && !String(json.apkUrl).startsWith("https://")) return false;
   const pkg = json.packageName ?? "";
-  if (pkg && pkg !== "com.zai.adshield") return false;
+  if (pkg && pkg !== "com.kpws.adshield" && pkg !== "com.zai.adshield") return false;
   return true;
 }
 
