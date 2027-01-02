@@ -2,7 +2,12 @@
 
 versionCode: 102100
 
-> ⚠️ **v2.1.77 旧版用户请手动下载安装**：v2.1.77 内置校验只认旧包名 `com.zai.adshield`，在旧版应用内下载 v2.2.x 新包名 APK 会提示「安装包身份不符」并删除安装包，重试无效。请直接用浏览器打开 Gitee 下载页安装：<https://gitee.com/zhao-zhao-lu123/skid-ad/releases/tag/v2.2.1>（直链 <https://gitee.com/zhao-zhao-lu123/skid-ad/releases/download/v2.2.1/adshield-v2.2.1.apk>）；装好新版后按开屏提示卸载旧版即可。v2.2.0/v2.2.1 起同包名更新恢复正常。
+1. 旧版 v2.1.77 请勿点应用内下载（旧校验不认新包名，必失败）
+2. 请在旧版点「我的→Gitee仓库/GitHub仓库」用浏览器下载
+3. 或浏览器打开 gitee.com/zhao-zhao-lu123/skid-ad/releases
+4. 装好 v2.2.1 后开屏提示会引导一键卸载旧版
+
+> ⚠️ **v2.1.77 旧版用户请手动下载安装**：v2.1.77 内置校验只认旧包名 `com.zai.adshield`，在旧版应用内下载 v2.2.x 新包名 APK 会提示「安装包身份不符」并删除安装包，重试无效。请直接用浏览器打开 Gitee 下载页安装：<https://gitee.com/zhao-zhao-lu123/skid-ad/releases/tag/v2.2.1>（直链 <https://gitee.com/zhao-zhao-lu123/skid-ad/releases/download/v2.2.1/adshield-v2.2.1.apk>）；若 Gitee 暂时不可用，可用 <https://gh-proxy.com/https://github.com/xiaobaiba999/Skip-Ad/releases/download/v2.2.1/adshield-v2.2.1.apk>。装好新版后按开屏提示卸载旧版即可。v2.2.0/v2.2.1 起同包名更新恢复正常。
 >
 > 正式发布（2027-01-02）· 在 v2.2.0 基础上，把「旧版可卸载」提示直接放进新版开屏提示，并附一键卸载旧版按钮。
 

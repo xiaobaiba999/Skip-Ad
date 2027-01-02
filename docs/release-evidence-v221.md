@@ -110,3 +110,20 @@ BUILD SUCCESSFUL in 5m 29s
 - versionCode：102100 > 102000；versionName 与 tag `v2.2.1` 同名同码；签名证书一致；
 - 清单发现：v2.2.0 客户端多源合流（raw main / gh-proxy raw main / jsDelivr / @tag 探测链 / GitHub API）中 gh-proxy raw main 与 `@v2.2.1` 清单均已实测返回 2.2.1/102100；下载校验通过后可覆盖安装并保留无障碍授权与本地数据；
 - 旧版 v2.1.77 仍受历史跨包名校验限制（见 v2.2.0 证据档第七节），需手动从 Gitee/GitHub/镜像下载 v2.2.1 安装；安装后开屏提示/横幅/弹窗均提示卸载旧版。
+
+---
+
+## 七、旧版 v2.1.77 用户下载路径加固（2027-01-02 追加）
+
+旧版 v2.1.77 内置 `UpdateApkVerifier` 硬编码校验包名必须等于旧包名 `com.zai.adshield`，下载新包名 APK 必被删除，旧客户端二进制无法远程修复；旧包名 APK 又被厂商云端拦截安装，无法中转。因此旧用户必须**手动安装一次** v2.2.1。本轮把所有无需重发旧包的引导通道做到最可达：
+
+1. **旧版应用内版本页直接显示下载步骤**：`release-notes-v2.2.1.md` 与双清单 `releaseNotes` 顶部加入 4 条短编号指引（旧版 `notesToHeadlines` 只解析 `#`/编号/`-` 行且最多 5 条——此前 blockquote `>` 提示被旧版解析器忽略，截图实证旧版仍只显示功能条目）：
+   `1. 旧版 v2.1.77 请勿点应用内下载（旧校验不认新包名，必失败）`
+   `2. 请在旧版点「我的→Gitee仓库/GitHub仓库」用浏览器下载`
+   `3. 或浏览器打开 gitee.com/zhao-zhao-lu123/skid-ad/releases`
+   `4. 装好 v2.2.1 后开屏提示会引导一键卸载旧版`
+   旧版 v2.1.77 版本页「新版本功能」将直接显示上述编号步骤（标题+4 条），不再只显示功能摘要。
+2. **利用旧版既有可点击入口**：旧版「我的」页有「GitHub 仓库」「Gitee 仓库（国内源）」按钮（`AndroidApp.openUrl` 拉起系统浏览器）。GitHub 仓库 README 已更新顶部旧版下载指引与 v2.2.1 多通道链接；旧用户可从旧版 App 内直达浏览器下载，不依赖旧版重新下载按钮。
+3. **GitHub Release v2.2.1 正文**已 PATCH 为含编号指引与多镜像直链（gh-proxy / Gitee / GitHub）；双清单 `releaseNotes` 已同步（`manifestUpdatedAt=2027-01-02T13:26:35Z`），`check-release-notes.py` 与 `check-version-record.py --expect-version 2.2.1` 通过，并已重新请求 jsDelivr purge。
+4. **Gitee**：Release v2.2.1 与 cdn 分支已推送；本轮 Gitee 侧返回 5xx 且环境不再持有可用 token，`Gitee 仓库` 首页 README 仍为历史镜像（发布说明以 GitHub Release / 旧版可点的 GitHub 仓库入口 / gh-proxy 直链为准）。
+5. **结论**：旧版应用内「重新下载」按钮在旧二进制内不可修复；本轮通过旧版可点击的仓库入口 + 旧版版本页编号步骤 + v2.2.1 开屏提示/横幅/弹窗卸载指引，形成完整的「旧用户手动安装一次 → 新版内一键卸载旧版 → 之后应用内更新正常」闭环。
