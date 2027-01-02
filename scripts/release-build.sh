@@ -14,7 +14,8 @@
 #   闸3 官方签名：-PGKD_* 四属性注入（keystore=android-app/keystore/adshield.keystore）；
 #   闸4 产物验证：编译后 apksigner 证书 SHA-256 必须等于官方证书基线
 #        05ada6e3f7a4fc6bf77449611c24f51e1ef4caa0a91a5cdd02c4d877738e6f79
-#        + versionName 无 '-' 后缀 + versionCode 大于 dist 历史最大。
+#        + versionName 无 '-' 后缀 + versionCode 大于 dist 历史最大
+#        + 包名永久固定 com.kpws.adshield（v2.2.0 起，不得更换——见 CLAUDE.md §零）。
 #
 # 用法：scripts/release-build.sh <期望versionName> [输出路径.apk]
 #   例：scripts/release-build.sh 2.1.32 dist/adshield-v2.1.32.apk
@@ -30,6 +31,7 @@ EXPECT_VER="${1:?用法: release-build.sh <期望versionName> [输出.apk]}"
 OUT="${2:-$ROOT/dist/adshield-v$EXPECT_VER.apk}"
 case "$OUT" in /*) ;; *) OUT="$ROOT/$OUT";; esac  # v2.1.32 修复：OUT 一律锚定仓库根（相对路径曾被解析进 skip-ad-v8/dist/）
 OFFICIAL_CERT="05ada6e3f7a4fc6bf77449611c24f51e1ef4caa0a91a5cdd02c4d877738e6f79"
+EXPECT_PACKAGE="com.kpws.adshield"  # v2.2.0 起永久固定包名（CLAUDE.md §零）
 KS="$ROOT/android-app/keystore/adshield.keystore"
 
 # ── 闸1：干净树 ──
@@ -73,10 +75,11 @@ mkdir -p "$(dirname "$OUT")"
   --console=plain | tail -3
 cp gkd-android/build/outputs/apk/gkd/release/gkd-android-gkd-release.apk "$OUT"
 
-# ── 闸4：产物三验证 ──
+# ── 闸4：产物四验证 ──
 BADGE="$($AAPT dump badging "$OUT" 2>/dev/null)"
 GOT_VER="$(echo "$BADGE" | grep -o "versionName='[^']*'" | head -1 | sed "s/versionName='//;s/'$//")"
 GOT_CODE="$(echo "$BADGE" | grep -o "versionCode='[0-9]*'" | head -1 | grep -o '[0-9]*')"
+GOT_PKG="$(echo "$BADGE" | grep -o "package: name='[^']*'" | head -1 | sed "s/package: name='//;s/'$//")"
 CERT="$($APKSIGNER verify --print-certs "$OUT" 2>/dev/null | grep -o "SHA-256 digest: [0-9a-f]*" | head -1 | sed 's/SHA-256 digest: //')"
 
 # 4a versionName 无后缀且等于期望
@@ -99,10 +102,14 @@ done
 if [ -n "$LAST_CODE" ] && [ "$GOT_CODE" -le "$LAST_CODE" ]; then
   echo "✗ 闸4c：versionCode=$GOT_CODE ≤ dist 历史最大 $LAST_CODE（$LAST_REF）"; exit 1
 fi
+# 4d 包名永久固定（v2.2.0 起不得更换，见 CLAUDE.md §零）
+if [ "$GOT_PKG" != "$EXPECT_PACKAGE" ]; then
+  echo "✗ 闸4d：包名=$GOT_PKG ≠ 固定包名 $EXPECT_PACKAGE（v2.2.0 起包名永久固定，不得更换）"; exit 1
+fi
 
 SHA256="$(sha256sum "$OUT" | cut -d' ' -f1)"
 SIZE="$(stat -c%s "$OUT")"
-echo "✓ 闸4：versionName=$GOT_VER（无后缀）· versionCode=$GOT_CODE（>$LAST_CODE）· 官方证书 ✓"
+echo "✓ 闸4：versionName=$GOT_VER（无后缀）· versionCode=$GOT_CODE（>$LAST_CODE）· 包名=$GOT_PKG（固定）· 官方证书 ✓"
 echo "✓ 产物：$OUT · $SIZE bytes"
 echo "✓ SHA-256：$SHA256"
 echo "DONE —— 记得随后：GitHub Release 上传 → cdn 孤儿分支 → extras（如本轮有新答复）→ README/清单提交"

@@ -62,6 +62,9 @@ import li.gkd.app.ui.androidState
 import li.gkd.app.util.tryStartActivity
 import li.gkd.db.Db
 
+/** v2.2.0 换新包名后：旧包名版（v2.1.77 及以前）的包名，仅用于检测并引导卸载旧版。 */
+private const val LEGACY_APP_PACKAGE = "com.zai.adshield"
+
 /** v8.2.0 启动心跳（JS init 完成 → bridge.bootOk()；MainActivity 看门狗
  *  据此判定页面是否卡死——卡死时自动 reload，「只能退出重进」由 App 代办）。
  *  v2.1.5 新增 [reset]：页面导航/重载前清零——旧心跳在重载后最多还能“新鲜”
@@ -335,6 +338,11 @@ class WebUiBridge(activity: MainActivity) {
             // 与设置本体同写（ServiceController.setStatusEnabled 全链），
             // 常驻通知栏实时显示守护状态，防系统杀后台兼一眼知岗哨。
             "statusService" -> li.gkd.app.platform.service.ServiceController.setStatusEnabled(value)
+            // v2.1.78 微信朋友圈截图识别（实验，默认关）：设置本体 + 已连接服务即时启停
+            "momentsVision" -> {
+                SettingsRepository.updateSettings { it.copy(enableMomentsVisionSkip = value) }
+                li.gkd.app.service.A11yService.instance?.updateMomentsVisionSkipper(value)
+            }
         }
         if (key != null) {
             val label =
@@ -347,6 +355,7 @@ class WebUiBridge(activity: MainActivity) {
                     "actionToastCompact" -> "触发提示小气泡"
                     "actionToastClassic" -> "经典提示样式"
                     "matchAllowMode" -> "仅名单内生效"
+                    "momentsVision" -> "微信朋友圈截图识别（实验）"
                     else -> key
                 }
             EngineEventLogWriter.log(
@@ -1891,6 +1900,95 @@ class WebUiBridge(activity: MainActivity) {
         return if (ok) "{\"ok\":true}" else "{\"ok\":false,\"error\":\"无法拉起安装（请允许安装未知应用）\"}"
     }
 
+    /**
+     * v2.2.0：检测旧包名版（com.zai.adshield，v2.1.77 及以前）是否仍安装在本机，
+     * 供 H5 提示「新版已安装完成，可以卸载旧版了」。
+     */
+    @JavascriptInterface
+    @Suppress("DEPRECATION")
+    fun legacyAppStatus(): String {
+        var installed = false
+        var versionName: String? = null
+        try {
+            val info = app.packageManager.getPackageInfo(LEGACY_APP_PACKAGE, 0)
+            installed = true
+            versionName = info.versionName
+        } catch (_: Throwable) {
+        }
+        return "{\"installed\":$installed,\"versionName\":" + WebUiState.jsonStr(versionName) + "}"
+    }
+
+    /**
+     * v2.2.0：拉起系统卸载确认页卸载旧包名版（仅 com.zai.adshield，不影响新版与旧版数据）。
+     * 返回 {"ok":true} 表示已拉起系统卸载页；实际是否卸载由用户在系统确认框操作。
+     */
+    @JavascriptInterface
+    @Suppress("DEPRECATION")
+    fun uninstallLegacyApp(): String {
+        val installed = try {
+            app.packageManager.getPackageInfo(LEGACY_APP_PACKAGE, 0)
+            true
+        } catch (_: Throwable) {
+            false
+        }
+        if (!installed) {
+            return "{\"ok\":false,\"reason\":\"not_installed\",\"error\":\"未检测到旧版，可能已卸载\"}"
+        }
+        val data = Uri.parse("package:$LEGACY_APP_PACKAGE")
+        val fromActivity = try {
+            activityRef.get()?.let { activity ->
+                activity.startActivity(Intent(Intent.ACTION_DELETE, data))
+                true
+            } ?: false
+        } catch (_: Throwable) {
+            false
+        }
+        val ok = fromActivity ||
+            tryStartActivitySafe(
+                Intent(Intent.ACTION_DELETE, data).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        return if (ok) "{\"ok\":true}" else "{\"ok\":false,\"error\":\"无法打开卸载页，请到系统设置 → 应用 中手动卸载旧版\"}"
+    }
+
+    /**
+     * v2.1.78：把已下载且通过四重校验的更新包另存到公共「下载」目录，返回文件名。
+     * 背景：应用内下载落在私有缓存（adshield-update.apk），文件管理器找不到——
+     * 用户无法按帮助里的「系统安装器覆盖安装」自救；同时把 APK 交给文件管理或
+     * 系统安装器安装（参考实现/GKD 同款指引）也能绕开应用内自更新被安全守护
+     * 额外关注的问题。失败/超时均返回 JSON 错误，不阻塞桥线程（8s 上限）。
+     */
+    @JavascriptInterface
+    fun saveUpdateApkToDownloads(): String =
+        runBridge("{\"ok\":false,\"error\":\"保存超时，请稍后重试\"}", timeoutMs = 8000L) {
+            val file = UpdateDownload.targetFile()
+            if (!file.exists()) {
+                return@runBridge "{\"ok\":false,\"error\":\"安装包不存在，请先下载更新\"}"
+            }
+            if (!UpdateDownload.isVerified(file)) {
+                return@runBridge "{\"ok\":false,\"reason\":\"verifying\",\"error\":\"正在校验安装包，请稍候再点保存\"}"
+            }
+            val named = java.io.File(file.parentFile, "adshield-v${META.versionName}.apk")
+            val source =
+                try {
+                    if (named.exists()) named.delete()
+                    file.copyTo(named, overwrite = true)
+                    named
+                } catch (_: Throwable) {
+                    file
+                }
+            try {
+                when (val r = li.gkd.app.storage.saveToDownloads(source)) {
+                    is li.gkd.app.platform.PlatformResult.Success ->
+                        "{\"ok\":true,\"name\":" + WebUiState.jsonStr(r.value) +
+                            ",\"path\":" + WebUiState.jsonStr("下载/" + r.value) + "}"
+                    li.gkd.app.platform.PlatformResult.Unsupported ->
+                        "{\"ok\":false,\"error\":\"当前系统不支持保存到下载目录\"}"
+                }
+            } finally {
+                if (source !== file) source.delete()
+            }
+        }
+
     /** v8.2.4：直达本应用的「安装未知应用」授权页（#1227 引导闭环）。 */
     @JavascriptInterface
     fun openInstallPerm(): String {
@@ -2107,6 +2205,7 @@ class WebUiBridge(activity: MainActivity) {
                 "actionToastClassic",
                 "matchAllowMode",
                 "statusService",
+                "momentsVision",
             )
     }
 }

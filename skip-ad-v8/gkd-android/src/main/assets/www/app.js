@@ -34,8 +34,8 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "
 var fbInited = false;
 var fbSubmitting = false;
 var fbAppListDone = false;
-function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.1.77"; }
-function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "100900"; }
+function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.2.0"; }
+function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "102000"; }
 
 /* ══════════ 吉祥物（v4.1.0 全新形象：白机器人小侠 + 绿披风跳跃） ══════════
  * 与启动器图标同源；state: on（跳跃浮动）/ off（灰度待命） */
@@ -996,25 +996,24 @@ injectSwitchFx();
  * 更新，不要嘟嘟拉拉一大串字显示在记录里」）：功能条目改为一句话短条目
  * （每条 ≤ 20 字）；详细证据与发布核验一律不入记录（在 docs/release-evidence-v816.md）。 */
 const CURRENT_RELEASE = {
-  version: "2.1.77",
-  versionCode: 100900,
-  date: "2026-12-26",
-  title: "无障碍开启与重绑修复版",
-  /* v2.1.77（100900 · 正式版）：针对 #3793/#3801「更新后无障碍开启不了」——
-  *  ① 受控重启竞态根治：移除→延时→补回期间断开不再关总闸/不再中止留下空登记；
-  *  ② 系统回收（登记仍在）不误判用户关闭：不关总闸 + 限频自动重绑；
-  *  ③ 覆盖安装后按用户意图恢复无障碍登记（MY_PACKAGE_REPLACED，需写安全设置权限）；
-  *  ④ 触摸优化/伴生服务默认隐藏，系统列表只留「开屏卫士」入口；
-  *  ⑤ 服务连上同时恢复总闸与匹配，开启即守护；H5 帮助补系统安装器覆盖安装提示。 */
+  version: "2.2.0",
+  versionCode: 102000,
+  date: "2027-01-02",
+  title: "新包名安装修复与性能优化版",
+  /* v2.2.0（102000 · 正式版）：换新包名 com.kpws.adshield 解决旧包名被云端误标导致新版无法安装
+  *  ① 新包名 + 官方签名不变，新用户全新安装不再被拦；旧版 v2.1.77 装新版后卸载旧版；
+  *  ② 风险画像整改：默认关朋友圈截屏与自动日志上传、移除定位、更新包落下载目录 + 自救指引；
+  *  ③ 运行时官方签名校验，非官方改版停用规则引擎；
+  *  ④ 上游对照优化：动作级屏幕尺寸快照、查询节点固定、快照悬浮层回退。 */
   features: [
-    "无障碍开启重绑竞态修复",
-    "系统回收不再误关总闸",
-    "覆盖安装后自动恢复无障碍",
-    "内部无障碍入口默认隐藏",
-    "开启后立即恢复防护状态",
+    "更换新包名恢复新版本安装",
+    "装新版后提示卸载旧版",
+    "默认关朋友圈截屏与日志上传",
+    "移除定位权限并加自签名校验",
+    "屏幕坐标与查询性能优化",
   ],
-  summary: "v2.1.77 正式版：修复更新后无障碍开启不了——受控重启竞态根治、系统回收不再误关总闸并限频自动重绑、覆盖安装后按用户意图恢复登记、内部无障碍入口默认隐藏、开启即恢复防护。",
-  notes: "【无障碍】修复更新后开启不了：受控重启（移除→延时→补回）期间断开不再关闭总闸、不再中止留下空登记；系统回收（登记仍在）不再误判为用户关闭，保持总闸并按 10 秒限频自动重绑；覆盖安装（MY_PACKAGE_REPLACED）后此前开过且非显式关闭的设备有写安全设置权限时自动写回登记；服务连上同时恢复总闸与匹配开关，开启即守护（不再 5 秒假暂停）；触摸优化/伴生服务默认隐藏，系统无障碍列表只显示「开屏卫士」一个入口；H5 帮助补充「开关能点但马上弹回时用文件管理器走系统安装器覆盖安装」。",
+  summary: "v2.2.0 正式版：更换包名为 com.kpws.adshield，绕过旧包名云端误标，恢复新版本正常安装；装好新版后提示并可一键卸载旧版；默认关闭朋友圈截屏与自动日志上传、移除定位权限、加入官方签名校验；屏幕几何快照、查询节点固定与悬浮层回退优化。",
+  notes: "【安装修复】旧包名 com.zai.adshield 被厂商/反诈云端名单误标，新版本无法安装。v2.2.0 更换新包名 com.kpws.adshield（官方签名不变），全新安装不再被拦；v2.1.77 旧用户安装新版后桌面会短暂出现两个「开屏卫士」，新版启动后会提示并可一键拉起系统卸载旧版，确认新版可用后卸载旧版即可，本地白名单/自定义规则/统计需重新设置，规则库自动同步。【风险画像】默认关闭朋友圈连续截屏（改实验开关）、默认关闭自动日志上传、移除定位权限；更新包可保存到下载目录并附分品牌安装拦截自救指引；运行时校验官方签名，非官方改版停用规则引擎。【性能】动作级屏幕尺寸快照兼容智能分辨率；规则查询内固定节点减少重复读取；快照悬浮球无障碍层失败回退应用悬浮层。",
 };
 
 
@@ -1305,6 +1304,8 @@ function initPrivNotifyPages() {
   /* 常驻通知页：开关走 bindToggle（statusService 已入原生 H5_STATE_KEYS）、
    * 权限跳转、文案保存/恢复。 */
   bindToggle("toggle-status-service", "statusService", "常驻通知已开启——通知栏实时显示守护状态", "常驻通知已关闭（跳广告照常，仅少了防杀后台保险）");
+  /* v2.1.78 微信朋友圈截图识别（实验，默认关）：开启=朋友圈页 900ms 截屏识别兜底；关闭=不做后台截屏 */
+  bindToggle("toggle-moments-vision", "momentsVision", "微信朋友圈截图识别已开启（仅朋友圈页截屏识别）", "微信朋友圈截图识别已关闭（常规规则跳过不受影响）");
   const permBtn = document.querySelector('#page-feat-notify [data-act="notif-perm"]');
   if (permBtn) permBtn.addEventListener("click", () => {
     if (HAS_BRIDGE && AndroidApp.openNotifSettings) { try { AndroidApp.openNotifSettings(); } catch (e) {} }
@@ -1491,6 +1492,7 @@ function refreshHome() {
   }
   renderHero(running, enabledInSettings, masterOn);
   refreshBattery(running);
+  try { refreshLegacyBanner(false, false); } catch (e) {}
 }
 
 /* v8.2.8：首页 state 应用收口（轮询路径与 __stateCb 推送路径共用） */
@@ -1518,6 +1520,8 @@ function applyHomeState(st) {
   setChkIf($("#toggle-action-toast"), st.actionToast !== false);
   /* v2.1.41 常驻通知开关勾选态（state.statusService 由原生 buildStateJson 下发） */
   setChkIf($("#toggle-status-service"), st.statusService === true);
+  /* v2.1.78 朋友圈截图识别（实验）默认关：与真实设置同步 */
+  setChkIf($("#toggle-moments-vision"), st.momentsVision === true);
   /* v2.1.15 精简小气泡（反馈 #2195 后续）：默认关（保持默认触发提示
    * 样式）；state 下发字段 actionToastCompact 由原生侧并行实现，
    * 缺失时恒为关。 */
@@ -1635,7 +1639,7 @@ function openA11yHelpDialog() {
         '<div class="a11y-help-step">③ 重启后失效：应用详情 → 电池 → <b>允许后台高耗电</b>，并在 i 管家 → 应用管理 → 自启动里允许开屏卫士</div>' +
         '<div class="a11y-help-sec">通用排查</div>' +
         '<div class="a11y-help-step">· 开启时弹的「10 秒安全确认」是系统防诈设计，等它读完再点确定</div>' +
-        '<div class="a11y-help-step">· 开关能点但马上弹回、反复如此：把安装包保存到文件管理器里点开，走系统安装器覆盖安装一次（部分系统会拦截经应用内更新/第三方安装器来源的无障碍授权）</div>' +
+        '<div class="a11y-help-step">· 开关能点但马上弹回、反复如此：先到版本页点「保存安装包到下载目录」，再打开「文件管理 → 下载」点击该安装包覆盖安装一次（部分系统会拦截经应用内更新/第三方安装器来源的无障碍授权；版本页「安装被系统拦截？」有分品牌步骤）</div>' +
         '<div class="a11y-help-step">· 点本页「开启服务」会直达系统开关页，不用自己找</div>' +
         /* v2.1.44 #2936：暂停态自检——总闸暂停 = 全部规则停用，广告不跳
          * 先看首页是否「已暂停」 */
@@ -1897,6 +1901,113 @@ $("#btn-battery").addEventListener("click", () => {
   }
   toast("请在系统设置中操作");
 });
+
+/* ══ v2.2.0 换新包名：旧版可卸载提示 ══
+ * 新包名（com.kpws.adshield）与旧包名（com.zai.adshield，v2.1.77 及以前）是两个
+ * 独立应用：装好新版后旧版仍在桌面。这里检测旧包名是否仍安装——首页常驻横幅 +
+ * 首次进入弹窗提示「新版已安装完成，可以卸载旧版了」，一键拉起系统卸载确认页。 */
+let legacyStatus = null;
+let legacyPromptShown = false;
+
+function queryLegacyStatus(force) {
+  if (!HAS_BRIDGE || !AndroidApp.legacyAppStatus) { legacyStatus = { installed: false }; return legacyStatus; }
+  if (legacyStatus && !force) return legacyStatus;
+  try {
+    legacyStatus = JSON.parse(AndroidApp.legacyAppStatus());
+  } catch (e) {
+    legacyStatus = { installed: false };
+  }
+  return legacyStatus;
+}
+
+function legacyLabel(st) {
+  const v = st && st.versionName ? " v" + st.versionName : "";
+  return "旧版「开屏卫士」" + v;
+}
+
+function refreshLegacyBanner(force, allowDialog) {
+  const st = queryLegacyStatus(force);
+  const installed = !!(st && st.installed);
+  const banner = $("#legacy-banner");
+  if (banner) {
+    const show = installed;
+    const want = show ? "show" : "hide";
+    if (banner.dataset.b !== want) {
+      banner.style.display = show ? "" : "none";
+      banner.dataset.b = want;
+    }
+    const tip = $("#legacy-banner-tip");
+    if (tip) setTxtIf(tip, "新版已安装，可以卸载" + legacyLabel(st) + "了");
+  }
+  const dlg = document.getElementById("legacy-uninstall-dialog");
+  if (!installed) {
+    if (dlg) { if (dlgGuardVV && dlgGuardVV.wrap === dlg) dlgClose(); else dismissDlgEl(dlg); }
+    return;
+  }
+  if (dlg) return;
+  if (!legacyPromptShown && allowDialog !== false && !document.getElementById("splash-tip-modal")) {
+    legacyPromptShown = true;
+    showLegacyUninstallDialog(st);
+  }
+}
+
+function openLegacyUninstall() {
+  if (!HAS_BRIDGE || !AndroidApp.uninstallLegacyApp) {
+    toast("请到系统设置 → 应用 中卸载旧版「开屏卫士」");
+    return;
+  }
+  try {
+    const r = JSON.parse(AndroidApp.uninstallLegacyApp());
+    if (r && r.ok) {
+      const dlg = document.getElementById("legacy-uninstall-dialog");
+      if (dlg) { if (dlgGuardVV && dlgGuardVV.wrap === dlg) dlgClose(); else dismissDlgEl(dlg); }
+      toast("请在系统卸载确认框中卸载旧版，新版不受影响");
+      return;
+    }
+    if (r && r.reason === "not_installed") {
+      legacyStatus = { installed: false };
+      refreshLegacyBanner(true, false);
+      return;
+    }
+    toast((r && r.error) || "请到系统设置 → 应用 中手动卸载旧版");
+  } catch (e) {
+    toast("请到系统设置 → 应用 中手动卸载旧版");
+  }
+}
+
+function showLegacyUninstallDialog(st) {
+  const existed = document.getElementById("legacy-uninstall-dialog");
+  if (existed) existed.remove();
+  dlgOpen("legacy-uninstall-dialog",
+    '<div class="dlg-card" aria-label="旧版可以卸载了">' +
+      '<div class="dlg-head">' +
+        '<div class="dlg-title">新版已安装完成</div>' +
+        '<div class="dlg-sub">检测到手机里还留着' + legacyLabel(st) + '，现在可以卸载旧版了</div>' +
+      "</div>" +
+      '<div class="dlg-body">' +
+        '<div class="a11y-help-step">① 卸载旧版不影响新版使用；新版本地为全新应用，白名单/自定义规则/统计需重新设置，规则库会自动同步</div>' +
+        '<div class="a11y-help-step">② 请确认桌面已打开过新版「开屏卫士」并开启无障碍，再卸载旧版</div>' +
+      "</div>" +
+      '<div class="dlg-foot">' +
+        '<button type="button" class="btn btn-ghost" data-act="later">稍后再卸</button>' +
+        '<button type="button" class="btn btn-primary" data-act="uninstall">卸载旧版</button>' +
+      "</div>" +
+    "</div>");
+  const w = document.getElementById("legacy-uninstall-dialog");
+  if (w) {
+    w.addEventListener("click", ev => {
+      const a = ev.target.closest ? ev.target.closest("[data-act]") : null;
+      const act = a ? a.getAttribute("data-act") : "";
+      if (act === "uninstall") { openLegacyUninstall(); return; }
+      if (act === "later" || ev.target === w) {
+        if (dlgGuardVV && dlgGuardVV.wrap === w) dlgClose(); else dismissDlgEl(w);
+      }
+    });
+  }
+}
+
+const legacyBannerBtn = $("#btn-uninstall-legacy");
+if (legacyBannerBtn) legacyBannerBtn.addEventListener("click", openLegacyUninstall);
 
 /* ══════════ v5.8.0 保活体检（防呆简化版）══════════
  * 用户实锤：「保活体验太多描述一大串，优化怎么简单怎么来」——
@@ -3527,6 +3638,8 @@ function closeSplashTip() {
     /* v2.1.38：释放路径统一走 updNotifyFound（四闸命中就地渲染/排队，不丢弃） */
     try { updNotifyFound(pend.d, pend.latest); } catch (e) {}
   }
+  /* v2.2.0：开屏提示关闭后补弹「旧版可卸载」提示（提示在场时让位，横幅不受影响） */
+  try { if (typeof refreshLegacyBanner === "function") refreshLegacyBanner(false); } catch (e) {}
 }
 function showSplashTip() {
   if ($("#splash-tip-modal")) return;
@@ -3814,7 +3927,7 @@ async function fetchLatestBrowser() {
     const m = await fetchJsonTimed(url, ms);
     if (m && m.versionCode > 0 && (m.versionName || "").length && (m.releaseTag || "").length
         && (!m.apkUrl || String(m.apkUrl).startsWith("https://"))
-        && (!m.packageName || m.packageName === "com.zai.adshield")) {
+        && (!m.packageName || m.packageName === "com.kpws.adshield" || m.packageName === "com.zai.adshield")) {
       if (!best || m.versionCode > best.versionCode) best = m;
     }
   };
@@ -3947,6 +4060,10 @@ function startPageDownload(d) {
     ? d.apkMirrors.slice()
     : [d.apkUrl];
   dl = { channels: mirrors, idx: 0, fileName: d.apkFileName || "adshield.apk", digest: d.apkDigest || "", size: d.apkSize || 0, lastBytes: -1, lastMoveAt: Date.now() };
+  const sb = $("#page-save-apk-btn");
+  if (sb) sb.style.display = "none";
+  const ih = $("#page-install-help-tip");
+  if (ih) ih.style.display = "";
   beginChannel();
 }
 
@@ -4040,6 +4157,10 @@ function startProgressPoll() {
       setVerState("available", "已下载 · 待安装");
       if (txt) txt.textContent = "下载完成（已通过完整性与官方签名校验），点击安装即覆盖升级";
       if (btn) { btn.textContent = "立即安装"; btn.disabled = false; btn.dataset.phase = "install"; }
+      const saveBtn = $("#page-save-apk-btn");
+      if (saveBtn) saveBtn.style.display = "";
+      const helpTip = $("#page-install-help-tip");
+      if (helpTip) helpTip.style.display = "";
       /* v2.1.54：安装闸补校验（进程重启后遗留的已下载包无校验戳）——
        * 校验通过后自动续装，用户不必再点一次 */
       if (pendingInstallAfterVerify) {
@@ -4193,6 +4314,94 @@ function installDownloadedApk() {
     toast(r.error || "拉起安装失败");
   } catch (e) { toast("拉起安装失败"); }
 }
+
+/* ══ v2.1.78 安装被系统安全策略拦截（风险/诈骗/病毒/开发者未验证）自救 ══
+ * 背景：v2.1.77 起多家厂商安全云把本应用误报为风险/未验证（#3689/#3755/#3844/
+ * #3875/#3925/#3926/#3981）——装包本身同签名同权限，属系统安全策略拦截。
+ * 这里做三件可落地的事：① 把已校验的更新包另存到公共「下载」目录（文件管理器
+ * 可找到，不再藏在应用私有缓存）；② 按品牌给出临时放行步骤（对照参考实现/
+ * GKD 常见问题口径）；③ 失败时给出可执行指引而不是一句「拉起安装失败」。 */
+function saveUpdateApkToDownloads() {
+  if (!HAS_BRIDGE || !AndroidApp.saveUpdateApkToDownloads) { toast("仅 APK 内可用"); return; }
+  try {
+    const r = JSON.parse(AndroidApp.saveUpdateApkToDownloads());
+    if (r.ok) {
+      const name = r.name || "adshield-v" + appVer() + ".apk";
+      toast("已保存到「下载/" + name + "」");
+      const txt = $("#page-progress-text");
+      if (txt) {
+        txt.style.whiteSpace = "pre-line";
+        txt.textContent = "已保存到「下载/" + name + "」\n打开「文件管理 → 下载」点击该安装包即可覆盖安装；若系统提示风险/未验证，点下方「点此查看解决办法」";
+      }
+      const helpTip = $("#page-install-help-tip");
+      if (helpTip) helpTip.style.display = "";
+      return;
+    }
+    if (r.reason === "verifying") {
+      toast("正在校验安装包，请稍候再点保存");
+      startProgressPoll();
+      return;
+    }
+    toast(r.error || "保存失败，请稍后重试");
+  } catch (e) { toast("保存失败，请稍后重试"); }
+}
+
+function openInstallBlockHelpDialog() {
+  const existed = document.getElementById("install-help-dialog");
+  if (existed) { existed.remove(); }
+  dlgOpen("install-help-dialog",
+    '<div class="dlg-card" aria-label="安装被系统拦截的解决办法">' +
+      '<div class="dlg-head">' +
+        '<div class="dlg-title">安装被系统拦截？按机型临时放行</div>' +
+        '<div class="dlg-sub">提示「发现风险/诈骗应用/病毒/恶意软件/开发者未验证」是厂商安全策略对侧载新版的误报——安装包与旧版同签名、同权限，不是文件损坏</div>' +
+      "</div>" +
+      '<div class="dlg-body">' +
+        '<div class="a11y-help-sec">小米 / Redmi（澎湃OS · MIUI）</div>' +
+        '<div class="a11y-help-step">① 设置 → 应用设置 → <b>安全守护</b> → 安全守护设置 → 关闭「安全守护」（需验证身份，装完可再打开）</div>' +
+        '<div class="a11y-help-step">② 或在安装页右上角「设置」→「纯净模式」→ <b>授权单次安装</b>，再回到安装包重装</div>' +
+        '<div class="a11y-help-step">③ 页面有「了解开发者验证」时按提示走一次性高级流程；装完若手机管家报毒 → 病毒扫描 → 对开屏卫士选<b>信任/忽略</b>后无障碍才可用</div>' +
+        '<div class="a11y-help-sec">华为 / 荣耀（HarmonyOS 4 及以下 · MagicOS）</div>' +
+        '<div class="a11y-help-step">① 设置 → 系统和更新 → <b>纯净模式</b> → 关闭「增强防护」（装完建议再打开）</div>' +
+        '<div class="a11y-help-step">② 设置 → 安全 → 更多安全设置 → 安装外部来源应用 → 允许「开屏卫士 / 文件管理」</div>' +
+        '<div class="a11y-help-step">③ 手机管家报「恶意软件/病毒」→ 病毒查杀 → 忽略/加入白名单后重装</div>' +
+        '<div class="a11y-help-sec">OPPO / 一加 / vivo / 其它</div>' +
+        '<div class="a11y-help-step">设置 → 安全/隐私 → 安装未知应用 → 允许「开屏卫士」；若有安全守护/安装检测拦截，临时关闭或对开屏卫士选信任后重试</div>' +
+        '<div class="a11y-help-sec">通用做法（推荐）</div>' +
+        '<div class="a11y-help-step">① 下载完成后点<b>「保存安装包到下载目录」</b>，打开「文件管理 → 下载」点击 adshield-v' + appVer() + '.apk 用系统安装器覆盖安装（无需卸载，数据保留）</div>' +
+        '<div class="a11y-help-step">② 有电脑时可用 ADB：<code>adb install -r adshield-v' + appVer() + '.apk</code>（需开启 USB 调试；部分机型系统安全仍可能拦截）</div>' +
+        '<div class="a11y-help-step">③ 也可在 Gitee Releases 页直接下载安装包到「下载」目录：gitee.com/zhao-zhao-lu123/skid-ad/releases</div>' +
+        '<div class="a11y-help-step">④ 暂时不更新也可以：已安装的旧版通常可继续使用；根治需开发者侧完成各厂商开发者验证（ADV）与误报申诉，通过后新版即可正常安装</div>' +
+      "</div>" +
+      '<div class="dlg-foot">' +
+        '<button type="button" class="btn btn-primary" data-act="close">我知道了</button>' +
+      "</div>" +
+    "</div>");
+  const w = document.getElementById("install-help-dialog");
+  if (w) {
+    w.addEventListener("click", ev => {
+      const a = ev.target.closest ? ev.target.closest("[data-act]") : null;
+      if ((a && a.getAttribute("data-act") === "close") || ev.target === w) {
+        if (dlgGuardVV && dlgGuardVV.wrap === w) dlgClose(); else dismissDlgEl(w);
+      }
+    });
+  }
+}
+const saveApkBtn = $("#page-save-apk-btn");
+if (saveApkBtn) saveApkBtn.addEventListener("click", saveUpdateApkToDownloads);
+const installHelpLink = $("#link-install-help");
+if (installHelpLink) installHelpLink.addEventListener("click", openInstallBlockHelpDialog);
+/* 检查更新发现可下载版本时，直接亮出「安装被拦截」帮助入口（不必等下载完）。 */
+(function () {
+  const dlBtn0 = $("#page-dl-btn");
+  const ih0 = $("#page-install-help-tip");
+  if (!dlBtn0 || !ih0) return;
+  try {
+    const mo = new MutationObserver(() => {
+      if (dlBtn0.style.display !== "none" && dlBtn0.style.display !== "") ih0.style.display = "";
+    });
+    mo.observe(dlBtn0, { attributes: true, attributeFilter: ["style"] });
+  } catch (e) {}
+})();
 
 /* ══════════ 引擎画像（日志上传正文 · v4.2.0 更具体） ══════════ */
 function fmtTs(t) {
@@ -5836,6 +6045,8 @@ function heroNormalizeOnce() {
     if (document.visibilityState === "visible") {
       refreshHome();
       renderKeepAlive();
+      /* v2.2.0：回前台（含从系统卸载页返回）重新检测旧版是否仍安装 */
+      try { refreshLegacyBanner(true); } catch (e) {}
       /* v2.1.21（2026-12-12 v2.1.42 口径更新）：回前台即时重算深色模式
        * （后台期间 60s 节拍冻结，跨过跟随系统/自定义时段变化的会话回前台
        * 即刻收敛正确主题） */
@@ -5905,6 +6116,9 @@ function heroNormalizeOnce() {
   // v2.1.2：补版本页前台闸（与回前台路径同口径）——tab 记忆恢复到版本页的
   // 会话不再叠加开屏提示；首屏重活均已让出，同步恢复不拖哨兵。
   setTimeout(() => { if (tipDue() && !updBannerActive && !updDlActive && activePage() !== "version") showSplashTip(); }, 800);
+  /* v2.2.0：进入后检测旧包名版是否仍在——亮横幅并按需弹窗；开屏提示在场时
+   * 弹窗让位，关掉开屏提示（closeSplashTip）后再补弹，避免两层提示叠加。 */
+  setTimeout(() => { try { refreshLegacyBanner(true); } catch (e) {} }, 1200);
   // v2.1.2 tab 记忆读侧：看门狗 reload / 退出重进后回到用户最后所在页
   // （「一直往首页跳」根治——下载中 reload 直接回到版本页+进度接续）。
   try { restoreLastPage(); } catch (e) {}

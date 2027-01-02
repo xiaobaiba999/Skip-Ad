@@ -8,6 +8,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import li.gkd.app.data.calc
 import li.gkd.app.logging.LogUtils
 import li.gkd.app.matching.diagnostics.MatchActionOperation
@@ -16,6 +17,7 @@ import li.gkd.app.matching.diagnostics.MatchStage
 import li.gkd.app.matching.diagnostics.diagnosticText
 import li.gkd.app.matching.diagnostics.observeActionOperation
 import li.gkd.app.model.ActionResult
+import li.gkd.app.model.ScreenSize
 import li.gkd.app.priv.privilegeContextFlow
 import li.gkd.app.priv.toHidden
 import li.gkd.app.service.A11yService
@@ -28,6 +30,13 @@ import li.gkd.app.util.ScreenUtils
 
 private fun a11yGestureFallback(): A11yService? =
     if (SettingsRepository.settings.value.useA11y) A11yService.instance else null
+
+/** 一次动作只冻结一份屏幕尺寸快照：坐标计算、越界检查与手势回退共用，避免智能分辨率中途漂移。 */
+private suspend fun screenSnapshot(): ScreenUtils.Snapshot =
+    currentCoroutineContext()[ScreenUtils.Snapshot] ?: ScreenUtils.snapshot()
+
+private suspend fun currentScreenSize(): ScreenSize =
+    currentCoroutineContext()[ScreenUtils.Snapshot]?.size ?: ScreenUtils.getSize()
 
 /**
  * v2.1.44：可靠点击手势时长（#2921 第三重根因——短手势不注册）。
@@ -120,7 +129,7 @@ sealed class ActionPerformer(val action: String) {
                         ),
                 )
             }
-            performAction(node, locationProps, captureInputs)
+            withContext(screenSnapshot()) { performAction(node, locationProps, captureInputs) }
         } catch (error: PositionCalculationException) {
             ActionResult(action, false, coordinateError = error.error)
         }
@@ -156,9 +165,10 @@ sealed class ActionPerformer(val action: String) {
             locationProps: RawSubscription.LocationProps,
             captureInputs: Boolean,
         ): ActionResult {
-            val position = calculateActionPosition(node, locationProps, captureInputs)
+            val screenSize = currentScreenSize()
+            val position = calculateActionPosition(node, locationProps, captureInputs, screenSize)
             val (x, y) = position
-            coordinateBoundsFailure(action, position, "position")?.let {
+            coordinateBoundsFailure(action, position, "position", screenSize = screenSize)?.let {
                 return it
             }
             // v8.0.8：坐标点击前目标校验——节点在匹配与执行之间可能被回收/不可见
@@ -234,10 +244,11 @@ sealed class ActionPerformer(val action: String) {
             locationProps: RawSubscription.LocationProps,
             captureInputs: Boolean,
         ): ActionResult {
-            val position = calculateActionPosition(node, locationProps, captureInputs)
+            val screenSize = currentScreenSize()
+            val position = calculateActionPosition(node, locationProps, captureInputs, screenSize)
             val (x, y) = position
             // 某些系统的 ViewConfiguration.getLongPressTimeout() 返回 300 , 这将导致触发普通的 click 事件
-            coordinateBoundsFailure(action, position, "position")?.let {
+            coordinateBoundsFailure(action, position, "position", screenSize = screenSize)?.let {
                 return it
             }
             // v8.0.8：同 ClickCenter 的目标可见性校验（位于派发前，坐标错误路径优先）
@@ -330,17 +341,17 @@ sealed class ActionPerformer(val action: String) {
                         result = false,
                         failureKind = "swipe_arg_missing",
                     )
-            val screenSize = ScreenUtils.getSize()
+            val screenSize = currentScreenSize()
             val startP = swipeArg.start.calc(rect, "swipeArg.start", captureInputs, screenSize)
             val endP = swipeArg.end?.calc(rect, "swipeArg.end", captureInputs, screenSize) ?: startP
             val startX = startP.first
             val startY = startP.second
             val endX = endP.first
             val endY = endP.second
-            coordinateBoundsFailure(action, startP, "swipeArg.start", endP)?.let {
+            coordinateBoundsFailure(action, startP, "swipeArg.start", endP, screenSize)?.let {
                 return it
             }
-            coordinateBoundsFailure(action, endP, "swipeArg.end")?.let {
+            coordinateBoundsFailure(action, endP, "swipeArg.end", screenSize = screenSize)?.let {
                 return it
             }
             TrackService.addSwipePosition(startX, startY, endX, endY, swipeArg.duration)
@@ -404,9 +415,10 @@ private fun calculateActionPosition(
     node: AccessibilityNodeInfo,
     locationProps: RawSubscription.LocationProps,
     captureInputs: Boolean,
+    screenSize: ScreenSize,
 ): Pair<Float, Float> {
     val rect = node.toHidden.boundsInScreen
-    return locationProps.position?.calc(rect, captureInputs = captureInputs)
+    return locationProps.position?.calc(rect, captureInputs = captureInputs, screenSize = screenSize)
         ?: (((rect.right + rect.left) / 2f) to ((rect.bottom + rect.top) / 2f))
 }
 
@@ -415,8 +427,9 @@ private fun coordinateBoundsFailure(
     position: Pair<Float, Float>,
     field: String,
     resultPosition: Pair<Float, Float> = position,
+    screenSize: ScreenSize,
 ): ActionResult? =
-    if (ScreenUtils.contains(position.first, position.second)) null
+    if (ScreenUtils.contains(position.first, position.second, screenSize)) null
     else
         ActionResult(
             action = action,

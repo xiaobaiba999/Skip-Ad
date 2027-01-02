@@ -122,7 +122,8 @@ def main(argv):
     ap.add_argument("--apk", required=True, help="已下载的 APK 资产路径")
     ap.add_argument("--repo-manifest", default=None, help="仓库现有清单（陈旧守卫；缺省跳过守卫）")
     ap.add_argument("--out", default=None, help="输出路径（缺省只校验不写文件）")
-    ap.add_argument("--expect-package", default="com.zai.adshield")
+    ap.add_argument("--expect-package", default="com.kpws.adshield",
+                    help="APK 包名（v2.2.0 起换新包名 com.kpws.adshield；旧包名 com.zai.adshield 被云端名单误标）")
     ap.add_argument("--expect-cert-sha256", default=DEFAULT_EXPECT_CERT_SHA256,
                     help="APK 签名证书 SHA-256 指纹（默认历史正式签名；"
                          "不一致 = 错签，覆盖升级必被 Android 拒绝）")
@@ -299,7 +300,10 @@ def main(argv):
         "apkFileName": apk_asset.get("name") or "adshield.apk",
         "apkSha256": actual_sha,
         "apkSize": actual_size,
-        "packageName": pkg,
+        # v2.2.0 换包名迁移：清单包名留空——旧包名客户端（v2.1.77）validated()/H5 校验
+        # 对空包名放行，才能收到 v2.2.0 更新提示并下载安装新包名 APK（系统按新应用安装、
+        # 不覆盖旧版）；新包名客户端同样放行。真实包名仍由 --expect-package 严格校验 APK。
+        "packageName": "",
         "minSupportedVersionCode": int(rel.get("min_supported_version_code") or 0),
         "mandatoryUpdate": False,
         "manifestUpdatedAt": rel.get("published_at") or "",

@@ -75,6 +75,14 @@ object NotificationDispatcher {
                 .setContentIntent(contentIntent)
                 .setOngoing(spec.ongoing)
                 .setAutoCancel(spec.autoCancel)
+                // 同一通知频繁刷新（常驻状态计数/下载进度）只首次提示，后续静默更新，避免反复亮屏/响铃
+                .setOnlyAlertOnce(true)
+                .setLocalOnly(true)
+                .setShowWhen(spec !is ForegroundNotification)
+                .setCategory(
+                    if (spec is ForegroundNotification) NotificationCompat.CATEGORY_SERVICE
+                    else NotificationCompat.CATEGORY_PROGRESS,
+                )
         /* v2.1.22：进度条（下载进度百分比 / 连接期不确定态） */
         if (posted?.progressIndeterminate == true) {
             builder.setProgress(0, 0, true)

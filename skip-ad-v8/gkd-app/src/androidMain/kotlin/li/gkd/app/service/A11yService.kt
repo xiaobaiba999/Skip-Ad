@@ -336,6 +336,19 @@ abstract class A11yService : AccessibilityService(), AndroidAutomationSession {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        // v2.1.78：运行时自身签名校验（对照参考实现的安装来源校验）——非官方签名
+        // 的改版/重打包不启动规则引擎（服务虽显示已开启，但全程不读树不点击），
+        // 防止第三方下载站改版冒充本应用被查杀后拖累同一包名的官方包。
+        if (!li.gkd.app.platform.OfficialSignature.isOfficialPackage()) {
+            LogUtils.w("onServiceConnected blocked: unofficial package signature")
+            EngineEventLogWriter.log(
+                kind = "signature_rejected",
+                level = 1,
+                message = "🚫 检测到非官方签名安装包——无障碍规则执行已停用；请从 Gitee/GitHub 官方渠道下载正版",
+            )
+            ToastUtils.show("此安装包不是官方发布，跳过功能已停用——请从 Gitee/GitHub 官方渠道重新下载")
+            return
+        }
         LogUtils.i("onA11yConnected -> ${this::class.simpleName}")
         val selfComponent = this::class.componentName
         val preferred = preferredComponent
@@ -389,7 +402,11 @@ abstract class A11yService : AccessibilityService(), AndroidAutomationSession {
         attachKeepAliveOverlay()
         ToastUtils.show(Res.string.a11y_started.getSync())
         AndroidAutomationSessions.onA11yConnected(this)
-        momentsVision = li.gkd.app.matching.moments.WechatMomentsVisionSkipper(this).also { it.start() }
+        // v2.1.78：朋友圈连续截屏识别改为默认关闭（opt-in）——减少后台截屏行为，
+        // 降低被厂商安全云误判为截屏木马/高风险的概率（参考实现/GKD 均无连续截屏）。
+        if (SettingsRepository.settings.value.enableMomentsVisionSkip) {
+            momentsVision = li.gkd.app.matching.moments.WechatMomentsVisionSkipper(this).also { it.start() }
+        }
         CompanionServiceController.update()
         EngineEventLogWriter.log(
             kind = "service_connected",
@@ -397,6 +414,24 @@ abstract class A11yService : AccessibilityService(), AndroidAutomationSession {
             detail = "component=$selfComponent,preferred=$preferred," +
                 "enableMatch=${SettingsRepository.settings.value.enableMatch},automator=${SettingsRepository.settings.value.enableAutomator}",
         )
+    }
+
+    /**
+     * v2.1.78：H5 首页「微信朋友圈截图识别（实验）」开关即时启停——
+     * 开：立即启动 900ms 截屏轮询；关：立即停止并置空（不再持有截屏循环）。
+     * 仅本实例已连接时生效；未连接时只改设置，下次连接按设置决定是否启动。
+     */
+    fun updateMomentsVisionSkipper(enabled: Boolean) {
+        if (instance !== this || destroyed) return
+        if (enabled) {
+            if (momentsVision == null) {
+                momentsVision =
+                    li.gkd.app.matching.moments.WechatMomentsVisionSkipper(this).also { it.start() }
+            }
+        } else {
+            momentsVision?.stop()
+            momentsVision = null
+        }
     }
 
     override fun onDestroy() {

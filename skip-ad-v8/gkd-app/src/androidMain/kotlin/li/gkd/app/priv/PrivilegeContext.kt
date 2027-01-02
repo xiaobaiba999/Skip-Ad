@@ -228,9 +228,18 @@ private constructor(
 
     fun grantSelf() {
         try {
+            val hadWss = PermissionStates.writeSecureSettings.updateAndGet()
             if (hasAppOpsPermission()) allowAllSelfMode()
             if (hasPermission(AndroidPermissions.GRANT_RUNTIME_PERMISSIONS))
                 allowAllSelfPermission()
+            // 对照上游 2.6.226：小米等机型 pm grant 写安全设置可能不生效——结果回读并提示，
+            // 不再静默认为已授权（否则无障碍自动恢复/重绑在用户侧表现为「开了又掉」）。
+            if (!hadWss && !PermissionStates.writeSecureSettings.updateAndGet()) {
+                LogUtils.w("Privilege connected but WRITE_SECURE_SETTINGS is still not granted")
+                li.gkd.app.util.ToastUtils.show(
+                    "特权服务已连接，但「修改系统设置」授权未生效——可在特权服务页重新授权或用 ADB 执行帮助里的 pm grant 命令",
+                )
+            }
         } catch (e: Exception) {
             LogUtils.e("Automatic permission grant failed", e)
         }

@@ -153,6 +153,19 @@ private constructor(
 
         fun tryConnect(silent: Boolean = false) {
             synchronized(connectLock) {
+                // v2.1.78：特权通道同样做运行时自身签名校验（与无障碍路径同源）
+                if (!li.gkd.app.platform.OfficialSignature.isOfficialPackage()) {
+                    LogUtils.w("automation blocked: unofficial package signature")
+                    li.gkd.app.record.EngineEventLogWriter.log(
+                        kind = "signature_rejected",
+                        level = 1,
+                        message = "🚫 检测到非官方签名安装包——特权通道规则执行已停用；请从 Gitee/GitHub 官方渠道下载正版",
+                    )
+                    if (!silent) {
+                        ToastUtils.show("此安装包不是官方发布，跳过功能已停用——请从 Gitee/GitHub 官方渠道重新下载")
+                    }
+                    return@synchronized
+                }
                 uiAutomationOccupiedFlow.value = false
                 if (uiAutomationFlow.value?.connected == true) {
                     return@synchronized

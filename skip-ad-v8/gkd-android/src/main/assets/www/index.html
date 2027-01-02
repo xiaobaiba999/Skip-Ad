@@ -44,6 +44,12 @@
         <button class="link-btn" id="btn-battery">去设置</button>
       </div>
 
+      <!-- v2.2.0 换新包名：检测到旧包名版仍安装时提示可卸载旧版 -->
+      <div class="battery-banner" id="legacy-banner" style="display:none">
+        <span id="legacy-banner-tip">新版已安装，旧版可以卸载了</span>
+        <button class="link-btn" id="btn-uninstall-legacy">卸载旧版</button>
+      </div>
+
       <!-- 守护状态 -->
       <div class="hero-card" id="hero-card">
         <div class="hero-mascot" id="hero-mascot"></div>
@@ -107,6 +113,16 @@
             <div class="sub-note" style="margin:2px 0 0">在「最近任务」里隐藏卫士卡片——防手滑清掉后台；需要加锁的机型请先在最近任务加锁再开启</div>
           </div>
           <label class="switch"><input type="checkbox" id="toggle-hide-recent"><span class="slider"></span></label>
+        </div>
+        <!-- v2.1.78 微信朋友圈连续截屏识别（v2.1.76 引入）改为默认关闭的可选实验能力：
+             减少后台截屏行为、降低厂商安全云误判风险（参考实现与 GKD 均无后台连续截屏）；
+             常规规则跳过不受影响，需要空节点树朋友圈兜底时可手动开启。 -->
+        <div class="switch-row">
+          <div>
+            <span class="sw-name">微信朋友圈截图识别（实验）</span>
+            <div class="sub-note" style="margin:2px 0 0">默认关闭：开启后仅在微信朋友圈页每 900ms 截屏识别「广告 ⌄」并点击（应对纯图片/空节点树广告）；<b class="hl">关闭可减少后台截屏</b>，降低系统安全误判风险。常规规则跳过不受影响</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-moments-vision"><span class="slider"></span></label>
         </div>
       </div>
     </section>
@@ -230,7 +246,14 @@
           <div class="progress-text" id="page-progress-text">正在连接下载源…</div>
         </div>
         <button class="btn btn-primary btn-block" id="page-dl-btn" style="display:none;margin-top:10px">下载更新</button>
+        <!-- v2.1.78：保存已校验安装包到公共「下载」目录（文件管理器可找到；
+             被系统安全守护/纯净模式拦截时可走系统安装器覆盖安装） -->
+        <button class="btn btn-ghost btn-block" id="page-save-apk-btn" style="display:none;margin-top:8px">保存安装包到下载目录</button>
         <div class="fb-result" id="page-dl-note" style="display:none"></div>
+        <div class="sub-note" id="page-install-help-tip" style="display:none;margin-top:8px">
+          安装时提示「发现风险 / 诈骗应用 / 病毒 / 开发者未验证」？
+          <a href="javascript:void(0)" id="link-install-help" class="hl">点此查看解决办法</a>
+        </div>
         <!-- v2.1.22：下载期间系统通知栏同步显示进度（AutoUpdateProject 式
              版本通知提醒——完成后点通知即可安装） -->
         <div class="sub-note" id="page-dl-tip" style="display:none;margin-top:8px">下载时通知栏同步显示进度，完成后<b class="hl">点通知即可安装</b>（也可在下方按钮安装）</div>
@@ -799,9 +822,9 @@
           <summary>OPPO / 一加 / 真我（ColorOS / realme UI）</summary>
           <div class="faq-a">设置 → 无障碍 → 已下载的服务 → 开屏卫士 → 开启。部分版本在「设置 → 系统设置 → 无障碍」。<br><br>ColorOS 会在重启、清理后台时把第三方无障碍服务停用，而且应用没有权限自启——系统默认禁用第三方应用的高级权限与修改系统设置的权限。解决方法有两种：<br><br><b class="hl">1、手工禁用系统优化</b>（ColorOS 16 以下叫「权限监控」）<br>ColorOS 16 以上默认隐藏这一项，需要先切到英文才会显示；开完再切回中文不影响，开关会保留。英文界面下它叫 Disable system optimization（Settings → System → Developer options，拉到最底部）。点启用后会弹出警告，点第二项并保持开启，再切回中文，回到卫士重新启用无障碍服务，之后重启就不会再掉了。<br><br><b class="hl">2、用 ADB 授权</b><br>用电脑连接 ADB，或在手机上用支持无线调试的终端工具，按顺序执行下面的命令，之后系统对卫士的限制会少很多：<br>· 第一条：在开发者选项里显示「禁用系统优化」。不先打开它，后面的授权命令会报错（Neither user 2000 nor current process has GRANT_RUNTIME_PERMISSIONS），这不是命令写错，也不需要 root。<br>· 第二、三条：解除本应用的受限设置、授予写系统设置权限（让卫士具备直接修改系统安全设置的能力）。授权成功后可以再次关闭「禁用系统优化」，已授予的权限不会失效。<br>· 第四条：把卫士加入 ColorOS 的无障碍豁免名单——先读取原名单，只在缺少时追加，不改动其它应用。<br><br>电池优化白名单、自启动、允许后台运行这三项在系统设置里手动打开即可，不需要命令。
           <pre class="faq-code"><code>adb shell settings put secure system_opt_enable 1
-adb shell appops set com.zai.adshield ACCESS_RESTRICTED_SETTINGS allow
-adb shell pm grant com.zai.adshield android.permission.WRITE_SECURE_SETTINGS
-adb shell 'key=accessibility_turn_off_skip_package; current=$(settings --user 0 get secure "$key") || exit 1; [ "$current" != null ] || current=; case ":$current:" in *:com.zai.adshield:*) ;; *) settings --user 0 put secure "$key" "${current:+$current:}com.zai.adshield" || exit 1;; esac; settings --user 0 get secure "$key"'</code></pre></div>
+adb shell appops set com.kpws.adshield ACCESS_RESTRICTED_SETTINGS allow
+adb shell pm grant com.kpws.adshield android.permission.WRITE_SECURE_SETTINGS
+adb shell 'key=accessibility_turn_off_skip_package; current=$(settings --user 0 get secure "$key") || exit 1; [ "$current" != null ] || current=; case ":$current:" in *:com.kpws.adshield:*) ;; *) settings --user 0 put secure "$key" "${current:+$current:}com.kpws.adshield" || exit 1;; esac; settings --user 0 get secure "$key"'</code></pre></div>
         </details>
         <details class="faq-item">
           <summary>小米 / 红米（HyperOS / MIUI）</summary>
@@ -818,8 +841,8 @@ adb shell 'key=accessibility_turn_off_skip_package; current=$(settings --user 0 
         <details class="faq-item">
           <summary>vivo / iQOO（OriginOS）</summary>
           <div class="faq-a">设置 → 快捷与辅助 → 无障碍 → 已下载的服务 → 开屏卫士。<br><br>1、初次安装后，系统默认不允许解除「权限限制」，无障碍服务会显示灰色、不可使用。用电脑连接 ADB，或在手机上用支持无线调试的终端工具，执行下面第一条命令解除限制，才能启用无障碍服务。<br><br>2、第二条命令授予写系统设置权限（让卫士具备直接修改系统安全设置的能力）。
-          <pre class="faq-code"><code>adb shell appops set com.zai.adshield ACCESS_RESTRICTED_SETTINGS allow
-adb shell pm grant com.zai.adshield android.permission.WRITE_SECURE_SETTINGS</code></pre></div>
+          <pre class="faq-code"><code>adb shell appops set com.kpws.adshield ACCESS_RESTRICTED_SETTINGS allow
+adb shell pm grant com.kpws.adshield android.permission.WRITE_SECURE_SETTINGS</code></pre></div>
         </details>
         <details class="faq-item">
           <summary>三星（One UI）</summary>
@@ -828,8 +851,8 @@ adb shell pm grant com.zai.adshield android.permission.WRITE_SECURE_SETTINGS</co
         <details class="faq-item">
           <summary>魅族（Flyme）</summary>
           <div class="faq-a">设置 → 辅助功能 → 无障碍 → 已下载的服务 → 开屏卫士。<br><br><b class="hl">支付保护会拦住无障碍</b>：开关点不动、点完自己弹回，或 ADB 授权失败，都是它造成的。先到「手机管家 → 支付保护」关闭支付保护（或把卫士加入信任列表），再回来开无障碍；不关的话执行命令必定报错。<br><br><b class="hl">Flyme 自带的进程冻结是第二个坑</b>：无障碍开着、进程也没被杀，照样会因为进程被冻结而不工作。按下面顺序处理：<br>1、在首页开启「后台隐藏」，不要在最近任务里锁定卡片。<br>2、手机管家 → 隐私权限 → 后台管理 → 开屏卫士 →「允许后台运行」。如果这里显示「禁止后台运行」，说明之前被限制过，必须改回来才生效；同一路径下的「自启动管理」也要允许自启动。<br>3、设置 → 电池 → 耗电管理 → 开屏卫士 → 从「智能」改成「手动」，把所有开关勾满。<br>4、要更进一步：用 ADB 授予「写系统设置」权限（见下方命令），让卫士具备直接修改系统安全设置的能力。<br><br>另外<b class="hl">不要开省电模式</b>，它会让系统强制冻结非前台应用的网络和唤醒能力。
-          <pre class="faq-code"><code>adb shell appops set com.zai.adshield ACCESS_RESTRICTED_SETTINGS allow
-adb shell pm grant com.zai.adshield android.permission.WRITE_SECURE_SETTINGS</code></pre></div>
+          <pre class="faq-code"><code>adb shell appops set com.kpws.adshield ACCESS_RESTRICTED_SETTINGS allow
+adb shell pm grant com.kpws.adshield android.permission.WRITE_SECURE_SETTINGS</code></pre></div>
         </details>
         <details class="faq-item">
           <summary>原生 Android / 其它机型</summary>
