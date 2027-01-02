@@ -34,8 +34,8 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "
 var fbInited = false;
 var fbSubmitting = false;
 var fbAppListDone = false;
-function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.2.0"; }
-function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "102000"; }
+function appVer() { if (HAS_BRIDGE) { try { return AndroidApp.versionName(); } catch (e) {} } return "2.2.1"; }
+function appCode() { if (HAS_BRIDGE) { try { return String(AndroidApp.versionCode()); } catch (e) {} } return "102100"; }
 
 /* ══════════ 吉祥物（v4.1.0 全新形象：白机器人小侠 + 绿披风跳跃） ══════════
  * 与启动器图标同源；state: on（跳跃浮动）/ off（灰度待命） */
@@ -996,24 +996,24 @@ injectSwitchFx();
  * 更新，不要嘟嘟拉拉一大串字显示在记录里」）：功能条目改为一句话短条目
  * （每条 ≤ 20 字）；详细证据与发布核验一律不入记录（在 docs/release-evidence-v816.md）。 */
 const CURRENT_RELEASE = {
-  version: "2.2.0",
-  versionCode: 102000,
+  version: "2.2.1",
+  versionCode: 102100,
   date: "2027-01-02",
-  title: "新包名安装修复与性能优化版",
-  /* v2.2.0（102000 · 正式版）：换新包名 com.kpws.adshield 解决旧包名被云端误标导致新版无法安装
-  *  ① 新包名 + 官方签名不变，新用户全新安装不再被拦；旧版 v2.1.77 装新版后卸载旧版；
-  *  ② 风险画像整改：默认关朋友圈截屏与自动日志上传、移除定位、更新包落下载目录 + 自救指引；
-  *  ③ 运行时官方签名校验，非官方改版停用规则引擎；
-  *  ④ 上游对照优化：动作级屏幕尺寸快照、查询节点固定、快照悬浮层回退。 */
+  title: "开屏提示卸载旧版指引版",
+  /* v2.2.1（102100 · 正式版）：开屏提示直接展示旧版卸载指引 + 一键卸载旧版按钮
+  *  ① 新版开屏提示检测旧包名版（v2.1.77 及以前）仍安装时醒目提示可卸载并给「卸载旧版」按钮；
+  *  ② 更新清单/Release/README 前置旧版 v2.1.77 跨包名需手动下载指引；
+  *  ③ 同新包名 com.kpws.adshield + 官方签名，v2.2.0 起应用内更新恢复正常；
+  *  ④ 继承 v2.2.0 安装拦截整改、自签名校验与引擎/性能优化。 */
   features: [
-    "更换新包名恢复新版本安装",
-    "装新版后提示卸载旧版",
+    "开屏提示显示卸载旧版指引",
+    "开屏提示一键卸载旧版按钮",
+    "旧版 v2.1.77 手动下载指引",
     "默认关朋友圈截屏与日志上传",
-    "移除定位权限并加自签名校验",
     "屏幕坐标与查询性能优化",
   ],
-  summary: "v2.2.0 正式版：更换包名为 com.kpws.adshield，绕过旧包名云端误标，恢复新版本正常安装；装好新版后提示并可一键卸载旧版；默认关闭朋友圈截屏与自动日志上传、移除定位权限、加入官方签名校验；屏幕几何快照、查询节点固定与悬浮层回退优化。",
-  notes: "【安装修复】旧包名 com.zai.adshield 被厂商/反诈云端名单误标，新版本无法安装。v2.2.0 更换新包名 com.kpws.adshield（官方签名不变），全新安装不再被拦；v2.1.77 旧用户安装新版后桌面会短暂出现两个「开屏卫士」，新版启动后会提示并可一键拉起系统卸载旧版，确认新版可用后卸载旧版即可，本地白名单/自定义规则/统计需重新设置，规则库自动同步。【风险画像】默认关闭朋友圈连续截屏（改实验开关）、默认关闭自动日志上传、移除定位权限；更新包可保存到下载目录并附分品牌安装拦截自救指引；运行时校验官方签名，非官方改版停用规则引擎。【性能】动作级屏幕尺寸快照兼容智能分辨率；规则查询内固定节点减少重复读取；快照悬浮球无障碍层失败回退应用悬浮层。",
+  summary: "v2.2.1 正式版：新版开屏提示新增「旧版可卸载」醒目提示与一键卸载旧版按钮（仅旧包名版，不影响新版）；更新说明/下载页明确旧版 v2.1.77 需手动下载安装；同包名 com.kpws.adshield，后续版本应用内更新与覆盖安装正常。",
+  notes: "【开屏提示】新版启动的开屏提示会检测旧包名版（v2.1.77 及以前）是否仍安装：若仍在，提示中醒目显示「新版已安装完成，可以卸载旧版了」并提供「卸载旧版」按钮，点击拉起系统卸载确认页（只卸载旧包名版，不影响新版；首页横幅同步保留，旧版卸载后自动消失）。【更新指引】旧版 v2.1.77 内置校验只认旧包名，应用内下载 v2.2.0+ 会提示安装包身份不符并删除；请直接到 Gitee Releases 手动下载安装，v2.2.1 起同包名更新恢复正常。【继承】新包名 com.kpws.adshield 永久固定、禁用定位/默认关朋友圈截屏与自动日志上传、自签名校验、屏幕尺寸快照/查询节点固定/子节点预取等优化。",
 };
 
 
@@ -3644,6 +3644,22 @@ function closeSplashTip() {
 function showSplashTip() {
   if ($("#splash-tip-modal")) return;
   splashTipShown = true; /* v2.1.38：实弹标记（splashTipOccupying 搐浅修复） */
+  /* v2.2.1：开屏提示内直接展示「旧版可卸载」——检测旧包名版是否仍安装 */
+  let legacy = null;
+  let legacyOn = false;
+  try {
+    legacy = queryLegacyStatus(false);
+    legacyOn = !!(legacy && legacy.installed);
+  } catch (e) {}
+  if (legacyOn) legacyPromptShown = true;
+  const legacyNote = legacyOn
+    ? '<div class="tip-scope">⚠️ 检测到旧版「开屏卫士」'
+      + (legacy && legacy.versionName ? " v" + legacy.versionName : "")
+      + ' 仍在手机上——<b>新版已安装完成，可以卸载旧版了</b>（卸载旧版不影响新版；本地设置需重新配置，规则库会自动同步）。</div>'
+    : '';
+  const legacyBtn = legacyOn
+    ? '<button data-act="uninstall-legacy" class="tip-btn tip-btn-go" disabled>卸载旧版</button>'
+    : '';
   const wrap = document.createElement("div");
   wrap.id = "splash-tip-modal";
   wrap.style.cssText = "position:fixed;inset:0;z-index:120;background:rgba(4,12,8,.62);"
@@ -3654,8 +3670,9 @@ function showSplashTip() {
     + '<ul class="tip-list">'
     + '<li>开屏广告<b>露头即点</b>、软件内弹窗/插屏自动关闭——日常零操作。</li>'
     + '<li>把卫士<b>固定在后台</b>（最近任务加锁 + 电池白名单）：后台被清理会导致息屏或切应用回来时第一条广告漏拦（帮助页有指引）。</li>'
-    + '<li>引擎日志每 72 小时自动提交一次（三天一次），也可点下方「去上传日志」立即上传。</li>'
+    + '<li>日志默认<b>不会自动上传</b>；需要排查问题时可在「反馈」中手动附带日志提交，或点下方「去上传日志」。</li>'
     + '</ul>'
+    + legacyNote
     /* v2.1.26 醒目提示（用户指令「开屏提示内容增加：默认只开启跳过 app
      * 开屏广告，其他针对性问题去订阅规则分类自行开启，提示文字用醒目
      * 颜色」）：琥珀金醒目条——默认订阅只开「开屏广告」组，弹窗/信息流
@@ -3672,6 +3689,7 @@ function showSplashTip() {
     + '<div class="tip-weekly">你上传的<b>日志和反馈</b>直接驱动下一次版本迭代与修复</div>'
     + '<div class="tip-hold" id="tip-hold" aria-live="polite">请阅读提示（3s）</div>'
     + '<div class="tip-btns">'
+    + legacyBtn
     + '<button data-act="ok" class="tip-btn" disabled>知道了</button>'
     + '<button data-act="mute" class="tip-btn tip-btn-mute" disabled>24 小时不再提示</button>'
     + '<button data-act="upload" class="tip-btn tip-btn-go" disabled>去上传日志</button>'
@@ -3729,6 +3747,11 @@ function showSplashTip() {
       closeSplashTip();
       gotoPage("me");
       setTimeout(() => { void doUploadLog(); }, 350);
+    } else if (act === "uninstall-legacy") {
+      legacyPromptShown = true;
+      store.set("tipPinVer", appVer());
+      closeSplashTip();
+      openLegacyUninstall();
     }
   });
 }

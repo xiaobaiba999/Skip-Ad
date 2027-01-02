@@ -510,12 +510,11 @@ plugins {
 // ⑤ 触摸优化/伴生服务清单 enabled=false 默认隐藏，需要时动态启用并等系统重新注册；
 //    H5 无障碍帮助补「开关能点但马上弹回 → 用文件管理器走系统安装器覆盖安装」提示；
 // ⑥ 新增 A11yEnableFlowSimulationTest 13 项纯 JVM 模拟测试。
-// v2.2.0（102000）：换新包名 com.kpws.adshield（旧包名 com.zai.adshield 被云端名单误标导致
-// 新版无法安装）+ 安装拦截整改（默认关朋友圈截屏/自动上传、去定位、公共下载目录、自签名校验）
-// + 上游对照优化（屏幕几何快照、查询节点固定、快照悬浮层回退）
-extra["gkdVersionName"] = "2.2.0" + project.gitInfo.versionNameSuffix.orEmpty()
+// v2.2.1（102100）：开屏提示内直接显示旧版卸载指引与「卸载旧版」按钮（检测旧包名版仍安装时）；
+// 更新清单/Release 默认下载指引修复；同新包名 com.kpws.adshield + 官方签名，承接 v2.2.0 之后覆盖更新
+extra["gkdVersionName"] = "2.2.1" + project.gitInfo.versionNameSuffix.orEmpty()
 
-extra["gkdVersionCode"] = 102000
+extra["gkdVersionCode"] = 102100
 
 object Cfg {
     val compileSdk
