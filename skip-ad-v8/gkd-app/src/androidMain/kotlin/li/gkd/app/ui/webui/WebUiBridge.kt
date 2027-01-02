@@ -62,6 +62,9 @@ import li.gkd.app.ui.androidState
 import li.gkd.app.util.tryStartActivity
 import li.gkd.db.Db
 
+/** v2.2.0 换新包名后：旧包名版（v2.1.77 及以前）的包名，仅用于检测并引导卸载旧版。 */
+private const val LEGACY_APP_PACKAGE = "com.zai.adshield"
+
 /** v8.2.0 启动心跳（JS init 完成 → bridge.bootOk()；MainActivity 看门狗
  *  据此判定页面是否卡死——卡死时自动 reload，「只能退出重进」由 App 代办）。
  *  v2.1.5 新增 [reset]：页面导航/重载前清零——旧心跳在重载后最多还能“新鲜”
@@ -1895,6 +1898,56 @@ class WebUiBridge(activity: MainActivity) {
         }
         val ok = tryStartActivitySafe(intent)
         return if (ok) "{\"ok\":true}" else "{\"ok\":false,\"error\":\"无法拉起安装（请允许安装未知应用）\"}"
+    }
+
+    /**
+     * v2.2.0：检测旧包名版（com.zai.adshield，v2.1.77 及以前）是否仍安装在本机，
+     * 供 H5 提示「新版已安装完成，可以卸载旧版了」。
+     */
+    @JavascriptInterface
+    @Suppress("DEPRECATION")
+    fun legacyAppStatus(): String {
+        var installed = false
+        var versionName: String? = null
+        try {
+            val info = app.packageManager.getPackageInfo(LEGACY_APP_PACKAGE, 0)
+            installed = true
+            versionName = info.versionName
+        } catch (_: Throwable) {
+        }
+        return "{\"installed\":$installed,\"versionName\":" + WebUiState.jsonStr(versionName) + "}"
+    }
+
+    /**
+     * v2.2.0：拉起系统卸载确认页卸载旧包名版（仅 com.zai.adshield，不影响新版与旧版数据）。
+     * 返回 {"ok":true} 表示已拉起系统卸载页；实际是否卸载由用户在系统确认框操作。
+     */
+    @JavascriptInterface
+    @Suppress("DEPRECATION")
+    fun uninstallLegacyApp(): String {
+        val installed = try {
+            app.packageManager.getPackageInfo(LEGACY_APP_PACKAGE, 0)
+            true
+        } catch (_: Throwable) {
+            false
+        }
+        if (!installed) {
+            return "{\"ok\":false,\"reason\":\"not_installed\",\"error\":\"未检测到旧版，可能已卸载\"}"
+        }
+        val data = Uri.parse("package:$LEGACY_APP_PACKAGE")
+        val fromActivity = try {
+            activityRef.get()?.let { activity ->
+                activity.startActivity(Intent(Intent.ACTION_DELETE, data))
+                true
+            } ?: false
+        } catch (_: Throwable) {
+            false
+        }
+        val ok = fromActivity ||
+            tryStartActivitySafe(
+                Intent(Intent.ACTION_DELETE, data).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        return if (ok) "{\"ok\":true}" else "{\"ok\":false,\"error\":\"无法打开卸载页，请到系统设置 → 应用 中手动卸载旧版\"}"
     }
 
     /**

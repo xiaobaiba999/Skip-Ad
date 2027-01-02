@@ -44,6 +44,12 @@
         <button class="link-btn" id="btn-battery">去设置</button>
       </div>
 
+      <!-- v2.2.0 换新包名：检测到旧包名版仍安装时提示可卸载旧版 -->
+      <div class="battery-banner" id="legacy-banner" style="display:none">
+        <span id="legacy-banner-tip">新版已安装，旧版可以卸载了</span>
+        <button class="link-btn" id="btn-uninstall-legacy">卸载旧版</button>
+      </div>
+
       <!-- 守护状态 -->
       <div class="hero-card" id="hero-card">
         <div class="hero-mascot" id="hero-mascot"></div>

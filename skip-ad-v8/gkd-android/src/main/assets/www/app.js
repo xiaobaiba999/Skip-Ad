@@ -1007,13 +1007,13 @@ const CURRENT_RELEASE = {
   *  ④ 上游对照优化：动作级屏幕尺寸快照、查询节点固定、快照悬浮层回退。 */
   features: [
     "更换新包名恢复新版本安装",
-    "旧用户装新版后可卸旧版",
+    "装新版后提示卸载旧版",
     "默认关朋友圈截屏与日志上传",
     "移除定位权限并加自签名校验",
     "屏幕坐标与查询性能优化",
   ],
-  summary: "v2.2.0 正式版：更换包名为 com.kpws.adshield，绕过旧包名云端误标，恢复新版本正常安装；默认关闭朋友圈截屏与自动日志上传、移除定位权限、加入官方签名校验；屏幕几何快照、查询节点固定与悬浮层回退优化。",
-  notes: "【安装修复】旧包名 com.zai.adshield 被厂商/反诈云端名单误标，新版本无法安装。v2.2.0 更换新包名 com.kpws.adshield（官方签名不变），全新安装不再被拦；v2.1.77 旧用户安装新版后桌面会短暂出现两个「开屏卫士」，确认新版可用后卸载旧版即可，本地白名单/自定义规则/统计需重新设置，规则库自动同步。【风险画像】默认关闭朋友圈连续截屏（改实验开关）、默认关闭自动日志上传、移除定位权限；更新包可保存到下载目录并附分品牌安装拦截自救指引；运行时校验官方签名，非官方改版停用规则引擎。【性能】动作级屏幕尺寸快照兼容智能分辨率；规则查询内固定节点减少重复读取；快照悬浮球无障碍层失败回退应用悬浮层。",
+  summary: "v2.2.0 正式版：更换包名为 com.kpws.adshield，绕过旧包名云端误标，恢复新版本正常安装；装好新版后提示并可一键卸载旧版；默认关闭朋友圈截屏与自动日志上传、移除定位权限、加入官方签名校验；屏幕几何快照、查询节点固定与悬浮层回退优化。",
+  notes: "【安装修复】旧包名 com.zai.adshield 被厂商/反诈云端名单误标，新版本无法安装。v2.2.0 更换新包名 com.kpws.adshield（官方签名不变），全新安装不再被拦；v2.1.77 旧用户安装新版后桌面会短暂出现两个「开屏卫士」，新版启动后会提示并可一键拉起系统卸载旧版，确认新版可用后卸载旧版即可，本地白名单/自定义规则/统计需重新设置，规则库自动同步。【风险画像】默认关闭朋友圈连续截屏（改实验开关）、默认关闭自动日志上传、移除定位权限；更新包可保存到下载目录并附分品牌安装拦截自救指引；运行时校验官方签名，非官方改版停用规则引擎。【性能】动作级屏幕尺寸快照兼容智能分辨率；规则查询内固定节点减少重复读取；快照悬浮球无障碍层失败回退应用悬浮层。",
 };
 
 
@@ -1492,6 +1492,7 @@ function refreshHome() {
   }
   renderHero(running, enabledInSettings, masterOn);
   refreshBattery(running);
+  try { refreshLegacyBanner(false, false); } catch (e) {}
 }
 
 /* v8.2.8：首页 state 应用收口（轮询路径与 __stateCb 推送路径共用） */
@@ -1900,6 +1901,113 @@ $("#btn-battery").addEventListener("click", () => {
   }
   toast("请在系统设置中操作");
 });
+
+/* ══ v2.2.0 换新包名：旧版可卸载提示 ══
+ * 新包名（com.kpws.adshield）与旧包名（com.zai.adshield，v2.1.77 及以前）是两个
+ * 独立应用：装好新版后旧版仍在桌面。这里检测旧包名是否仍安装——首页常驻横幅 +
+ * 首次进入弹窗提示「新版已安装完成，可以卸载旧版了」，一键拉起系统卸载确认页。 */
+let legacyStatus = null;
+let legacyPromptShown = false;
+
+function queryLegacyStatus(force) {
+  if (!HAS_BRIDGE || !AndroidApp.legacyAppStatus) { legacyStatus = { installed: false }; return legacyStatus; }
+  if (legacyStatus && !force) return legacyStatus;
+  try {
+    legacyStatus = JSON.parse(AndroidApp.legacyAppStatus());
+  } catch (e) {
+    legacyStatus = { installed: false };
+  }
+  return legacyStatus;
+}
+
+function legacyLabel(st) {
+  const v = st && st.versionName ? " v" + st.versionName : "";
+  return "旧版「开屏卫士」" + v;
+}
+
+function refreshLegacyBanner(force, allowDialog) {
+  const st = queryLegacyStatus(force);
+  const installed = !!(st && st.installed);
+  const banner = $("#legacy-banner");
+  if (banner) {
+    const show = installed;
+    const want = show ? "show" : "hide";
+    if (banner.dataset.b !== want) {
+      banner.style.display = show ? "" : "none";
+      banner.dataset.b = want;
+    }
+    const tip = $("#legacy-banner-tip");
+    if (tip) setTxtIf(tip, "新版已安装，可以卸载" + legacyLabel(st) + "了");
+  }
+  const dlg = document.getElementById("legacy-uninstall-dialog");
+  if (!installed) {
+    if (dlg) { if (dlgGuardVV && dlgGuardVV.wrap === dlg) dlgClose(); else dismissDlgEl(dlg); }
+    return;
+  }
+  if (dlg) return;
+  if (!legacyPromptShown && allowDialog !== false && !document.getElementById("splash-tip-modal")) {
+    legacyPromptShown = true;
+    showLegacyUninstallDialog(st);
+  }
+}
+
+function openLegacyUninstall() {
+  if (!HAS_BRIDGE || !AndroidApp.uninstallLegacyApp) {
+    toast("请到系统设置 → 应用 中卸载旧版「开屏卫士」");
+    return;
+  }
+  try {
+    const r = JSON.parse(AndroidApp.uninstallLegacyApp());
+    if (r && r.ok) {
+      const dlg = document.getElementById("legacy-uninstall-dialog");
+      if (dlg) { if (dlgGuardVV && dlgGuardVV.wrap === dlg) dlgClose(); else dismissDlgEl(dlg); }
+      toast("请在系统卸载确认框中卸载旧版，新版不受影响");
+      return;
+    }
+    if (r && r.reason === "not_installed") {
+      legacyStatus = { installed: false };
+      refreshLegacyBanner(true, false);
+      return;
+    }
+    toast((r && r.error) || "请到系统设置 → 应用 中手动卸载旧版");
+  } catch (e) {
+    toast("请到系统设置 → 应用 中手动卸载旧版");
+  }
+}
+
+function showLegacyUninstallDialog(st) {
+  const existed = document.getElementById("legacy-uninstall-dialog");
+  if (existed) existed.remove();
+  dlgOpen("legacy-uninstall-dialog",
+    '<div class="dlg-card" aria-label="旧版可以卸载了">' +
+      '<div class="dlg-head">' +
+        '<div class="dlg-title">新版已安装完成</div>' +
+        '<div class="dlg-sub">检测到手机里还留着' + legacyLabel(st) + '，现在可以卸载旧版了</div>' +
+      "</div>" +
+      '<div class="dlg-body">' +
+        '<div class="a11y-help-step">① 卸载旧版不影响新版使用；新版本地为全新应用，白名单/自定义规则/统计需重新设置，规则库会自动同步</div>' +
+        '<div class="a11y-help-step">② 请确认桌面已打开过新版「开屏卫士」并开启无障碍，再卸载旧版</div>' +
+      "</div>" +
+      '<div class="dlg-foot">' +
+        '<button type="button" class="btn btn-ghost" data-act="later">稍后再卸</button>' +
+        '<button type="button" class="btn btn-primary" data-act="uninstall">卸载旧版</button>' +
+      "</div>" +
+    "</div>");
+  const w = document.getElementById("legacy-uninstall-dialog");
+  if (w) {
+    w.addEventListener("click", ev => {
+      const a = ev.target.closest ? ev.target.closest("[data-act]") : null;
+      const act = a ? a.getAttribute("data-act") : "";
+      if (act === "uninstall") { openLegacyUninstall(); return; }
+      if (act === "later" || ev.target === w) {
+        if (dlgGuardVV && dlgGuardVV.wrap === w) dlgClose(); else dismissDlgEl(w);
+      }
+    });
+  }
+}
+
+const legacyBannerBtn = $("#btn-uninstall-legacy");
+if (legacyBannerBtn) legacyBannerBtn.addEventListener("click", openLegacyUninstall);
 
 /* ══════════ v5.8.0 保活体检（防呆简化版）══════════
  * 用户实锤：「保活体验太多描述一大串，优化怎么简单怎么来」——
@@ -3530,6 +3638,8 @@ function closeSplashTip() {
     /* v2.1.38：释放路径统一走 updNotifyFound（四闸命中就地渲染/排队，不丢弃） */
     try { updNotifyFound(pend.d, pend.latest); } catch (e) {}
   }
+  /* v2.2.0：开屏提示关闭后补弹「旧版可卸载」提示（提示在场时让位，横幅不受影响） */
+  try { if (typeof refreshLegacyBanner === "function") refreshLegacyBanner(false); } catch (e) {}
 }
 function showSplashTip() {
   if ($("#splash-tip-modal")) return;
@@ -5935,6 +6045,8 @@ function heroNormalizeOnce() {
     if (document.visibilityState === "visible") {
       refreshHome();
       renderKeepAlive();
+      /* v2.2.0：回前台（含从系统卸载页返回）重新检测旧版是否仍安装 */
+      try { refreshLegacyBanner(true); } catch (e) {}
       /* v2.1.21（2026-12-12 v2.1.42 口径更新）：回前台即时重算深色模式
        * （后台期间 60s 节拍冻结，跨过跟随系统/自定义时段变化的会话回前台
        * 即刻收敛正确主题） */
@@ -6004,6 +6116,9 @@ function heroNormalizeOnce() {
   // v2.1.2：补版本页前台闸（与回前台路径同口径）——tab 记忆恢复到版本页的
   // 会话不再叠加开屏提示；首屏重活均已让出，同步恢复不拖哨兵。
   setTimeout(() => { if (tipDue() && !updBannerActive && !updDlActive && activePage() !== "version") showSplashTip(); }, 800);
+  /* v2.2.0：进入后检测旧包名版是否仍在——亮横幅并按需弹窗；开屏提示在场时
+   * 弹窗让位，关掉开屏提示（closeSplashTip）后再补弹，避免两层提示叠加。 */
+  setTimeout(() => { try { refreshLegacyBanner(true); } catch (e) {} }, 1200);
   // v2.1.2 tab 记忆读侧：看门狗 reload / 退出重进后回到用户最后所在页
   // （「一直往首页跳」根治——下载中 reload 直接回到版本页+进度接续）。
   try { restoreLastPage(); } catch (e) {}
